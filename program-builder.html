@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Program Builder — Anteraja LMS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./lms-design-system.css?v=20261105b">
+<link rel="stylesheet" href="./lms-glass.css?v=20261111b">
+
+<style>
+  .avatar { width: 28px; height: 28px; border-radius: 50%; }
+  .user-chip { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text-2); }
+  .wrap.wide { max-width: 1180px; }
+  .page-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+  .page-head .acts { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .page-head select, .page-head input { margin: 0; width: auto; }
+  .muted { color: var(--text-3); font-size: 12px; }
+
+  .pgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 14px; }
+  .pcard { background: rgba(255,255,255,.62); border: 1px solid var(--border); border-radius: 16px; padding: 16px 18px; display: flex; flex-direction: column; gap: 8px; }
+  .pcard h3 { margin: 0; font-size: 16px; }
+  .pcard .meta { display: flex; gap: 6px; flex-wrap: wrap; }
+  .pcard .acts { display: flex; gap: 6px; margin-top: auto; padding-top: 6px; flex-wrap: wrap; }
+  .chip { display: inline-flex; align-items: center; gap: 5px; font-size: 11.5px; font-weight: 600; padding: 3px 9px; border-radius: 99px; background: rgba(120,120,128,.12); color: var(--text-2); }
+  .chip.draft { background: rgba(245,158,11,.15); color: #B45309; }
+  .chip.active { background: rgba(22,163,74,.12); color: #15803D; }
+  .chip.archived { background: rgba(120,120,128,.15); color: var(--text-3); }
+  .sec { padding: 16px 20px; border-bottom: 1px solid var(--border); }
+  .sec:last-child { border-bottom: none; }
+  .sec h4 { margin: 0 0 4px; font-size: 14px; }
+  .sec p.d { margin: 0 0 12px; font-size: 12.5px; color: var(--text-3); }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .fl label { display: block; font-size: 12px; font-weight: 600; color: var(--text-2); margin-bottom: 4px; }
+  .fl input, .fl select, .fl textarea { margin: 0; }
+  .opts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .opt { display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border: 1px solid var(--border); border-radius: 12px; cursor: pointer; background: rgba(255,255,255,.5); font-size: 13px; }
+  .opt input { margin: 3px 0 0; width: auto; accent-color: var(--pink); }
+  .opt span { display: block; font-size: 11.5px; color: var(--text-3); margin-top: 2px; }
+  .opt.on { border-color: var(--pink); background: var(--pink-bg); }
+  .tags { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; padding: 6px 8px; border: 1px solid var(--border); border-radius: 10px; background: rgba(255,255,255,.7); min-height: 40px; }
+  .tags input { border: none !important; background: transparent !important; margin: 0; flex: 1; min-width: 140px; padding: 4px !important; box-shadow: none !important; }
+  .tag { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; padding: 3px 4px 3px 9px; border-radius: 99px; background: var(--pink-bg); color: var(--pink-dark); font-weight: 600; }
+  .tag button { border: none; background: none; cursor: pointer; color: inherit; font-size: 14px; padding: 0 3px; }
+  .stage { border: 1px solid var(--border); border-radius: 14px; background: rgba(255,255,255,.5); margin-bottom: 12px; }
+  .stage-h { display: flex; gap: 10px; align-items: center; padding: 12px 14px; border-bottom: 1px solid var(--border); flex-wrap: wrap; }
+  .stage-h .no { width: 26px; height: 26px; border-radius: 50%; background: var(--pink); color: #fff; font-weight: 700; font-size: 12px; display: flex; align-items: center; justify-content: center; flex: none; }
+  .stage-h input { margin: 0; }
+  .stage-h .nm { flex: 1; min-width: 200px; font-weight: 700; }
+  .stage-h .sm { width: 90px; }
+  .stage-h .lbl { font-size: 12px; color: var(--text-3); }
+  .icon-btn { border: 1px solid var(--border); background: rgba(255,255,255,.7); border-radius: 8px; width: 30px; height: 30px; cursor: pointer; color: var(--text-2); font-size: 14px; }
+  .icon-btn:hover { color: var(--pink-dark); border-color: var(--pink); }
+  .icon-btn:disabled { opacity: .35; cursor: default; }
+  .items { padding: 6px 14px 12px; }
+  .irow { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto auto; gap: 10px; align-items: center; padding: 9px 0; border-bottom: 1px dashed var(--border); font-size: 13px; }
+  .irow:last-child { border-bottom: none; }
+  .irow .ic { width: 28px; height: 28px; border-radius: 8px; background: var(--pink-bg); color: var(--pink-dark); display: flex; align-items: center; justify-content: center; }
+  .irow .t b { display: block; }
+  .irow .t span { font-size: 11.5px; color: var(--text-3); }
+  .empty-items { font-size: 12.5px; color: var(--text-3); padding: 10px 0; }
+  .modal-bg { position: fixed; inset: 0; background: rgba(20,20,30,.35); z-index: 60; display: none; align-items: flex-start; justify-content: center; padding: 40px 16px; overflow-y: auto; }
+  .modal-bg.open { display: flex; }
+  .modal { background: #fff; border-radius: 18px; width: 640px; max-width: 100%; box-shadow: 0 20px 60px rgba(0,0,0,.2); }
+  .modal-h { padding: 16px 20px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+  .modal-h h3 { margin: 0; font-size: 16px; }
+  .modal-b { padding: 16px 20px; display: grid; gap: 12px; }
+  .modal-f { padding: 12px 20px; border-top: 1px solid var(--border); display: flex; justify-content: flex-end; gap: 8px; }
+  .types { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .type { border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; cursor: pointer; font-size: 13px; }
+  .type b { display: block; margin-bottom: 2px; }
+  .type span { font-size: 11.5px; color: var(--text-3); }
+  .type.on { border-color: var(--pink); background: var(--pink-bg); }
+  .chk { display: flex; gap: 8px; align-items: center; font-size: 13px; }
+  .chk input { margin: 0; width: auto; accent-color: var(--pink); }
+  .savebar { position: sticky; bottom: 0; z-index: 30; display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 12px 20px; margin-top: 16px; background: rgba(255,255,255,.88); backdrop-filter: blur(14px); border: 1px solid var(--border); border-radius: 14px; }
+  .back { font-size: 13px; color: var(--text-2); text-decoration: none; }
+  .back:hover { color: var(--pink-dark); }
+  .hint-box { font-size: 12.5px; background: rgba(59,130,246,.07); border: 1px solid rgba(59,130,246,.25); color: #1E3A8A; border-radius: 10px; padding: 10px 12px; }
+  @media (max-width: 900px) { .grid2, .grid4, .opts, .types { grid-template-columns: 1fr; } }
+
+</style>
+<link rel="expect" href="#lms-nav-ready" blocking="render">
+</head>
+<body><script>/* sidebar LMS dari cache — inline supaya ikut paint pertama (tanpa kedip) */(function () { try { var c = JSON.parse(sessionStorage.getItem('lmsNavCache') || 'null'); if (!c || !c.html) return; var st = document.createElement('style'); st.id = 'lms-shell-css'; st.textContent = c.css; document.head.appendChild(st); var box = document.createElement('div'); box.innerHTML = c.html; var nav = box.firstElementChild; if (c.sig) nav.setAttribute('data-sig', c.sig); var cur = location.pathname.split('/').pop() || 'index.html'; nav.querySelectorAll('a.as-item').forEach(function (a) { a.classList.toggle('active', a.getAttribute('href') === cur); }); document.body.prepend(nav); document.body.classList.add('has-admin-sidebar'); } catch (e) {} })();</script><i id="lms-nav-ready" hidden></i><script>/* loading screen LMS — tampil sampai halaman siap (appShell muncul / gate berisi pesan) */(function(){var id=document.documentElement.lang==='id';/* cek versi: kalau browser masih menyimpan halaman versi lama, muat ulang sekali */var BUILD='20261201-103813';try{fetch('build.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=(v||'').trim();if(v&&v!==BUILD&&sessionStorage.getItem('tmsBuildReload')!==v){sessionStorage.setItem('tmsBuildReload',v);location.reload()}}).catch(function(){})}catch(e){}var css='body.tms-loading #gate{display:none!important}.tms-loader{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;z-index:36;transition:opacity .35s ease;background:rgba(246,246,250,.35);-webkit-backdrop-filter:blur(18px) saturate(1.1);backdrop-filter:blur(18px) saturate(1.1)}body.has-admin-sidebar .tms-loader{left:232px}.tms-loader.out{opacity:0;pointer-events:none}.tms-loader .bx{display:flex;flex-direction:column;align-items:center;gap:14px;padding:28px 34px;border-radius:20px;background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.7);box-shadow:0 12px 40px rgba(0,0,0,.08);min-width:240px}.tms-loader .t{font-weight:700;font-size:15px;color:#1d1d1f}.tms-loader .s{font-size:12.5px;color:#86868b;text-align:center;max-width:260px}.tms-loader .s:empty{display:none}.tms-loader .bar{width:200px;height:5px;border-radius:99px;background:rgba(230,0,122,.12);overflow:hidden}.tms-loader .bar i{display:block;width:40%;height:100%;border-radius:99px;background:#E6007A;animation:tmsBar 1.1s ease-in-out infinite}@keyframes tmsBar{0%{transform:translateX(-100%)}100%{transform:translateX(250%)}}@media (max-width:900px){body.has-admin-sidebar .tms-loader{left:0}}@media (prefers-reduced-motion:reduce){.tms-loader .bar i{animation-duration:2.4s}}';var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);document.body.classList.add('tms-loading');var L=document.createElement('div');L.className='tms-loader';L.setAttribute('role','status');L.innerHTML='<div class="bx"><div class="t">'+(id?'Memuat data…':'Loading data…')+'</div><div class="bar"><i></i></div><div class="s"></div></div>';document.body.appendChild(L);var sub=L.querySelector('.s');var t1=setTimeout(function(){sub.textContent=id?'Sebentar lagi…':'Almost there…'},3500);var t2=setTimeout(function(){sub.textContent=id?'Lebih lama dari biasanya. Cek koneksi, lalu refresh kalau tidak kunjung muncul.':'Taking longer than usual. Check your connection, then refresh if nothing appears.'},15000);window.tmsReady=window.appReady=function(){window.__tmsReady=true;check()};function ready(){var g=document.getElementById('gate'),gt=document.getElementById('gateTitle');if(window.__tmsReady)return true;if(g&&g.style.display!=='none'&&gt&&gt.textContent.trim()&&!/^(loading|memuat)/i.test(gt.textContent.trim()))return true;return false}var mo;function check(){if(!ready())return;mo&&mo.disconnect();clearTimeout(t1);clearTimeout(t2);document.body.classList.remove('tms-loading');L.classList.add('out');setTimeout(function(){L.remove()},380)}mo=new MutationObserver(check);mo.observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['style','class'],characterData:true});})();</script>
+
+<div id="gate" class="locked-state" style="display:none;">
+  <p class="text-h2" id="gateTitle" style="margin-bottom:8px;">Loading...</p>
+  <p class="text-sub" id="gateSub"></p>
+</div>
+
+<div id="appShell" style="display:none;">
+  <div class="topbar">
+    <div style="display:flex; align-items:center; gap:16px;">
+      <a href="index.html" class="sidebar-logo" style="margin:0; text-decoration:none;">anteraja LMS</a>
+    </div>
+    <div class="user-chip"><img class="avatar" id="userAvatar" src=""><span id="userName"></span></div>
+  </div>
+  <div class="wrap wide">
+    <div id="listView">
+      <div class="page-head"><h1 class="text-h1" style="margin:0;">Program Builder</h1>
+        <div class="acts"><button class="btn btn-primary btn-sm" id="newBtn">+ New Program</button></div></div>
+      <p class="text-sub" style="margin:-6px 0 16px;">Build any training program from standard building blocks — stages, modules (online &amp; offline), checklists, submissions, assessments and activity logs — without changing the system.</p>
+      <div class="pgrid" id="plist"></div>
+    </div>
+
+    <div id="editView" style="display:none;">
+      <a href="program-builder.html" class="back">← All Programs</a>
+      <div class="page-head" style="margin-top:8px;"><h1 class="text-h1" style="margin:0;" id="edTitle">New Program</h1>
+        <div class="acts"><a class="btn btn-outline btn-sm" id="monLink" href="#">Open Monitoring</a></div></div>
+
+      <div class="panel" style="margin-bottom:16px;">
+        <div class="sec"><h4>1. Program Details</h4>
+          <div class="grid2"><div class="fl"><label>Program name *</label><input type="text" id="fNama" placeholder="e.g. Courier Levelling Program"></div>
+            <div class="fl"><label>Status</label><select id="fStatus"><option value="draft">Draft — not visible to participants</option><option value="active">Active — running</option><option value="archived">Archived — closed</option></select></div></div>
+          <div class="fl" style="margin-top:10px;"><label>Description (shown to participants)</label><textarea id="fDesk" rows="2" placeholder="What the program is for and how it works"></textarea></div>
+          <div class="fl" style="margin-top:10px;"><label>Program PIC (emails) — can monitor, review and approve</label><div class="tags" id="tPic"></div></div>
+        </div>
+
+        <div class="sec"><h4>2. Participants</h4><p class="d">How people join the program.</p>
+          <div class="opts" id="enrollOpts"></div>
+          <div id="ruleBox" style="margin-top:12px;"><div class="hint-box" style="margin-bottom:10px;">Active employees matching <b>all</b> filled fields join automatically when you click <b>Sync Participants</b> in Monitoring. Leave a field empty to allow all.</div>
+            <div class="grid2"><div class="fl"><label>Job title (Jabatan)</label><div class="tags" id="tJab"></div></div><div class="fl"><label>Job level</label><div class="tags" id="tLvl"></div></div>
+              <div class="fl"><label>Division</label><div class="tags" id="tDiv"></div></div><div class="fl"><label>Location</label><div class="tags" id="tLok"></div></div></div>
+            <div class="muted" id="ruleCount" style="margin-top:8px;"></div></div>
+          <div id="selfBox" style="margin-top:12px; display:none;"><label class="chk"><input type="checkbox" id="fSelfApp"> Registration needs approval by the PIC</label></div>
+          <h4 style="margin:16px 0 8px;">Timing</h4>
+          <div class="opts" id="timeOpts"></div>
+          <div class="grid2" id="batchBox" style="margin-top:10px;"><div class="fl"><label>Batch start date</label><input type="date" id="fStart"></div><div class="fl"><label>End date (optional)</label><input type="date" id="fEnd"></div></div>
+        </div>
+
+        <div class="sec"><h4>3. Structure</h4><p class="d">How participants move through the program.</p>
+          <div class="opts" id="stageOpts"></div>
+          <div class="grid2" id="structExtra" style="margin-top:12px;"><div class="fl"><label>Call each stage</label><input type="text" id="fLabel" list="labelList" placeholder="Stage / Level / Phase"><datalist id="labelList"><option>Stage</option><option>Level</option><option>Phase</option><option>Module</option><option>Rotation</option></datalist></div>
+            <div class="fl" id="approverBox"><label>Moving to the next stage is approved by</label><select id="fApprover"><option value="pic">Program PIC (or admin)</option><option value="atasan">Direct supervisor</option><option value="auto">Automatic — no approval</option></select></div></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head"><h3 class="text-h2" style="margin:0;">4. Stages &amp; Items</h3><span class="text-meta" id="stCount"></span></div>
+        <div style="padding:14px 20px 6px;" id="stagesBox"></div>
+        <div style="padding:0 20px 16px;" id="addStageWrap"><button class="btn btn-outline btn-sm" id="addStage">+ Add Stage</button></div>
+      </div>
+
+      <div class="savebar"><span class="muted" id="dirtyNote">No unsaved changes.</span><div style="display:flex; gap:8px;"><button class="btn btn-outline btn-sm" id="dupBtn">Duplicate</button><button class="btn btn-primary" id="saveBtn">Save Program</button></div></div>
+    </div>
+
+    <div class="modal-bg" id="itemModal"><div class="modal">
+      <div class="modal-h"><h3 id="imTitle">Add Item</h3><button class="icon-btn" id="imClose">×</button></div>
+      <div class="modal-b" id="imBody"></div>
+      <div class="modal-f"><button class="btn btn-outline btn-sm" id="imCancel">Cancel</button><button class="btn btn-primary btn-sm" id="imSave">Save Item</button></div>
+    </div></div>
+
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script type="module">
+  import { onAuth, ensureUserProfile } from './firebase-shared.js';
+  const F = id => document.getElementById(id);
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const toast = msg => { const t = F('toast'); t.textContent = msg; t.style.display = 'block'; clearTimeout(toast._t); toast._t = setTimeout(() => t.style.display = 'none', 3200); };
+  function showErr(msg){ let b = document.getElementById('pgErr'); if(!b){ b = document.createElement('div'); b.id = 'pgErr'; b.style.cssText = 'background:#FEF2F2;border:1px solid #FCA5A5;color:#991B1B;border-radius:12px;padding:12px 16px;margin-bottom:16px;font-size:13px;'; document.querySelector('#appShell .wrap')?.prepend(b); } b.textContent = msg; }
+  import { db } from './firebase-shared.js';
+  import { iconSvg } from './lms-icons.js';
+  import { collection, getDocs, doc, getDoc, setDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/12.16.0/firebase-firestore.js";
+  import { ITEM_TYPES, VERIFIERS, STAGE_MODES, TIME_MODES, ENROLL_MODES, DEFAULT_PASSING, newProgram, newStage, newItem, normProgram, matchesRule, isActiveEmp } from './program-engine.js?v=20261201a';
+
+  let me, programs = [], enrolls = [], modules = [], emps = [], prog = null, progId = null, dirty = false, editing = null;
+  const grab = async name => { try{ const s = await getDocs(collection(db, name)); const o = []; s.forEach(d => o.push({ id: d.id, ...d.data() })); return o; } catch(err){ console.error('Gagal baca', name, err.code, err.message); showErr(`Could not read ${name}: ${err.code || err.message}. If it says permission-denied, publish the latest Firestore rules.`); return []; } };
+  const setDirty = v => { dirty = v; F('dirtyNote').textContent = v ? 'You have unsaved changes.' : 'No unsaved changes.'; F('dirtyNote').style.color = v ? '#B45309' : ''; };
+  window.addEventListener('beforeunload', e => { if(dirty){ e.preventDefault(); e.returnValue = ''; } });
+  const slug = s => String(s).toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40) || 'program';
+  const modName = id => modules.find(m => m.id === id)?.judul || '(module not found)';
+
+  /* ===== Daftar program ===== */
+  function renderList(){
+    const cnt = id => enrolls.filter(e => e.programId === id && e.status !== 'withdrawn').length;
+    F('plist').innerHTML = programs.length ? programs.map(p => { const n = normProgram(p), items = n.stages.reduce((k, s) => k + s.items.length, 0);
+      return `<div class="pcard"><div class="meta"><span class="chip ${esc(n.status)}">${{ draft: 'Draft', active: 'Active', archived: 'Archived' }[n.status] || n.status}</span><span class="chip">${esc(STAGE_MODES[n.stageMode].label)}</span></div>
+        <h3>${esc(n.nama || '(untitled)')}</h3><div class="muted">${esc(n.deskripsi || '').slice(0, 140)}</div>
+        <div class="meta"><span class="chip">${n.stageMode === 'flat' ? '1 list' : `${n.stages.length} ${esc(n.tahapLabel || 'stage')}${n.stages.length === 1 ? '' : 's'}`}</span><span class="chip">${items} items</span><span class="chip">${cnt(p.id)} participants</span></div>
+        <div class="acts"><a class="btn btn-primary btn-sm" href="program-builder.html?id=${encodeURIComponent(p.id)}">Edit</a><a class="btn btn-outline btn-sm" href="program-monitor.html?id=${encodeURIComponent(p.id)}">Monitoring</a><button class="btn btn-outline btn-sm" data-dup="${esc(p.id)}">Duplicate</button></div></div>`; }).join('')
+      : '<div class="empty-state" style="grid-column:1/-1; padding:36px;"><p>No programs yet. Click <b>+ New Program</b> to build the first one.</p></div>';
+    F('plist').querySelectorAll('[data-dup]').forEach(b => b.addEventListener('click', () => duplicate(programs.find(p => p.id === b.dataset.dup))));
+  }
+  async function duplicate(src){
+    const n = JSON.parse(JSON.stringify(normProgram(src))); delete n.id; n.nama = (n.nama || 'Program') + ' (Copy)'; n.status = 'draft';
+    const id = slug(n.nama) + '-' + Math.random().toString(36).slice(2, 6);
+    try{ await setDoc(doc(db, 'programs', id), { ...n, createdAt: serverTimestamp(), createdBy: me.email, updatedAt: serverTimestamp(), updatedBy: me.email }); toast('Program duplicated as draft.'); location.href = 'program-builder.html?id=' + encodeURIComponent(id); }
+    catch(err){ console.error('Gagal duplikat program', err.code, err.message); toast('Duplicate failed: ' + err.message); }
+  }
+
+  /* ===== Editor ===== */
+  function opts(boxId, map, cur, onPick, descs){
+    F(boxId).innerHTML = Object.entries(map).map(([k, v]) => `<label class="opt ${k === cur ? 'on' : ''}"><input type="radio" name="${boxId}" value="${k}" ${k === cur ? 'checked' : ''}><div><b>${esc(typeof v === 'string' ? v.split(' — ')[0] : v.label)}</b><span>${esc(typeof v === 'string' ? (v.split(' — ')[1] || '') : v.desc)}</span></div></label>`).join('');
+    F(boxId).querySelectorAll('input').forEach(i => i.addEventListener('change', () => { onPick(i.value); setDirty(true); renderEditor(); }));
+  }
+  function tagInput(boxId, arr, suggestions, onChange){
+    const box = F(boxId); const lid = boxId + 'L';
+    box.innerHTML = arr.map((t, i) => `<span class="tag">${esc(t)}<button data-i="${i}" title="Remove">×</button></span>`).join('') + `<input type="text" list="${lid}" placeholder="${arr.length ? '' : 'Type and press Enter (empty = all)'}"><datalist id="${lid}">${(suggestions || []).map(s => `<option value="${esc(s)}">`).join('')}</datalist>`;
+    const inp = box.querySelector('input');
+    const add = () => { const v = inp.value.trim().replace(/,$/, ''); if(v && !arr.some(x => x.toLowerCase() === v.toLowerCase())){ arr.push(v); onChange(); setDirty(true); tagInput(boxId, arr, suggestions, onChange); box.querySelector('input').focus(); } else inp.value = ''; };
+    inp.addEventListener('keydown', e => { if(e.key === 'Enter' || e.key === ','){ e.preventDefault(); add(); } else if(e.key === 'Backspace' && !inp.value && arr.length){ arr.pop(); onChange(); setDirty(true); tagInput(boxId, arr, suggestions, onChange); box.querySelector('input').focus(); } });
+    inp.addEventListener('change', () => { if(suggestions?.includes(inp.value)) add(); });
+    inp.addEventListener('blur', () => { if(inp.value.trim()) add(); });
+    box.querySelectorAll('[data-i]').forEach(b => b.addEventListener('click', () => { arr.splice(Number(b.dataset.i), 1); onChange(); setDirty(true); tagInput(boxId, arr, suggestions, onChange); }));
+  }
+  const uniq = k => [...new Set(emps.filter(isActiveEmp).map(e => e[k]).filter(Boolean))].sort();
+  function ruleCount(){ const n = emps.filter(e => isActiveEmp(e) && matchesRule(e, prog.enroll.rule)).length; F('ruleCount').textContent = `${n} active employees match this rule now.`; }
+
+  function renderEditor(){
+    F('edTitle').textContent = prog.nama || 'New Program';
+    F('monLink').style.display = progId ? '' : 'none'; if(progId) F('monLink').href = 'program-monitor.html?id=' + encodeURIComponent(progId);
+    opts('enrollOpts', ENROLL_MODES, prog.enroll.mode, v => prog.enroll.mode = v);
+    F('ruleBox').style.display = prog.enroll.mode === 'rule' || prog.enroll.mode === 'self' ? '' : 'none';
+    F('selfBox').style.display = prog.enroll.mode === 'self' ? '' : 'none';
+    F('ruleBox').querySelector('.hint-box').innerHTML = prog.enroll.mode === 'self' ? 'Only employees matching <b>all</b> filled fields can see and register for this program. Leave empty to open it to everyone.' : 'Active employees matching <b>all</b> filled fields join automatically when you click <b>Sync Participants</b> in Monitoring. Leave a field empty to allow all.';
+    opts('timeOpts', TIME_MODES, prog.timeMode, v => prog.timeMode = v);
+    F('batchBox').style.display = prog.timeMode === 'batch' ? '' : 'none';
+    opts('stageOpts', STAGE_MODES, prog.stageMode, v => { prog.stageMode = v; if(v === 'condition' && prog.tahapLabel === 'Stage'){ prog.tahapLabel = 'Level'; F('fLabel').value = 'Level'; } if(v !== 'flat' && prog.stages.length < 2){ prog.stages.push(newStage()); } });
+    F('structExtra').style.display = prog.stageMode === 'flat' ? 'none' : '';
+    F('approverBox').style.display = prog.stageMode === 'condition' ? '' : 'none';
+    renderStages();
+  }
+  const L = () => prog.tahapLabel || 'Stage';
+  function itemMeta(it){
+    const bits = [ITEM_TYPES[it.tipe]?.label || it.tipe];
+    if(it.tipe === 'module'){ const m = modules.find(x => x.id === it.moduleId); bits.push(m ? ((m.mode || 'online') === 'online' ? 'Online' : 'Offline / classroom') : 'module not found'); if(it.passing) bits.push(`pass ≥ ${it.passing}`); }
+    else bits.push('Verified by: ' + (VERIFIERS[it.verifier] || it.verifier));
+    if(it.tipe === 'log') bits.push(`${it.minSesi} session${it.minSesi == 1 ? '' : 's'}`);
+    if(it.tipe === 'assessment') bits.push(`score 0–${it.skorMaks}, pass ≥ ${it.passing ?? (it.skorMaks <= 5 ? 3 : DEFAULT_PASSING)}`);
+    if(!it.wajib) bits.push('optional');
+    if(Number(it.openDay) > 0) bits.push(`opens day ${it.openDay}`);
+    if(Number(it.dueDay) > 0) bits.push(`due day ${it.dueDay}`);
+    if(it.prereq?.length) bits.push('after ' + it.prereq.length + ' item(s)');
+    return bits.join(' · ');
+  }
+  function renderStages(){
+    const flat = prog.stageMode === 'flat';
+    F('addStageWrap').style.display = flat ? 'none' : '';
+    const nItems = prog.stages.reduce((k, s) => k + s.items.length, 0);
+    F('stCount').textContent = flat ? `${nItems} items` : `${prog.stages.length} ${L().toLowerCase()}s · ${nItems} items`;
+    F('stagesBox').innerHTML = prog.stages.map((s, si) => `<div class="stage" data-s="${si}">
+      ${flat ? '' : `<div class="stage-h"><span class="no">${si + 1}</span><input type="text" class="nm" data-f="nama" value="${esc(s.nama)}" placeholder="${esc(L())} ${si + 1} name">
+        ${prog.stageMode === 'time' ? `<span class="lbl">opens on day</span><input type="number" min="0" class="sm" data-f="openDay" value="${Number(s.openDay) || 0}">` : ''}
+        ${prog.stageMode === 'condition' ? `<span class="lbl">min. days in ${esc(L().toLowerCase())}</span><input type="number" min="0" class="sm" data-f="minDays" value="${Number(s.minDays) || 0}">` : ''}
+        <button class="icon-btn" data-mv="-1" ${si === 0 ? 'disabled' : ''} title="Move up">↑</button><button class="icon-btn" data-mv="1" ${si === prog.stages.length - 1 ? 'disabled' : ''} title="Move down">↓</button><button class="icon-btn" data-del title="Delete">×</button></div>`}
+      <div class="items">${s.items.length ? s.items.map((it, ii) => `<div class="irow" data-i="${ii}"><span class="ic">${iconSvg(ITEM_TYPES[it.tipe]?.icon || 'check', { size: 15 })}</span>
+          <div class="t"><b>${esc(it.judul || (it.tipe === 'module' ? modName(it.moduleId) : '(untitled)'))}</b><span>${esc(itemMeta(it))}</span></div>
+          <div style="display:flex; gap:4px;"><button class="icon-btn" data-imv="-1" ${ii === 0 ? 'disabled' : ''}>↑</button><button class="icon-btn" data-imv="1" ${ii === s.items.length - 1 ? 'disabled' : ''}>↓</button></div>
+          <div style="display:flex; gap:4px;"><button class="btn btn-outline btn-sm" data-ied>Edit</button><button class="icon-btn" data-idel title="Delete">×</button></div></div>`).join('') : '<div class="empty-items">No items yet.</div>'}
+        <button class="btn btn-outline btn-sm" data-add style="margin-top:8px;">+ Add Item</button></div></div>`).join('');
+    F('stagesBox').querySelectorAll('.stage').forEach(box => {
+      const si = Number(box.dataset.s), s = prog.stages[si];
+      box.querySelectorAll('.stage-h [data-f]').forEach(inp => inp.addEventListener('input', () => { s[inp.dataset.f] = inp.type === 'number' ? Number(inp.value) || 0 : inp.value; setDirty(true); }));
+      box.querySelectorAll('[data-mv]').forEach(b => b.addEventListener('click', () => { const j = si + Number(b.dataset.mv); [prog.stages[si], prog.stages[j]] = [prog.stages[j], prog.stages[si]]; setDirty(true); renderStages(); }));
+      box.querySelector('[data-del]')?.addEventListener('click', () => { if(prog.stages.length < 2) return toast('A program needs at least one stage.'); if(s.items.length && !confirm(`Delete "${s.nama || L() + ' ' + (si + 1)}" and its ${s.items.length} items?`)) return; prog.stages.splice(si, 1); setDirty(true); renderStages(); });
+      box.querySelector('[data-add]').addEventListener('click', () => openItem(si, null));
+      box.querySelectorAll('.irow').forEach(row => { const ii = Number(row.dataset.i);
+        row.querySelector('[data-ied]').addEventListener('click', () => openItem(si, ii));
+        row.querySelector('[data-idel]').addEventListener('click', () => { if(!confirm('Delete this item?')) return; const id = s.items[ii].id; s.items.splice(ii, 1); s.items.forEach(x => x.prereq = (x.prereq || []).filter(p => p !== id)); setDirty(true); renderStages(); });
+        row.querySelectorAll('[data-imv]').forEach(b => b.addEventListener('click', () => { const j = ii + Number(b.dataset.imv); [s.items[ii], s.items[j]] = [s.items[j], s.items[ii]]; setDirty(true); renderStages(); }));
+      });
+    });
+  }
+
+  /* ===== Modal item ===== */
+  function openItem(si, ii){
+    const s = prog.stages[si];
+    editing = { si, ii, it: JSON.parse(JSON.stringify(ii == null ? newItem('module') : s.items[ii])) };
+    F('imTitle').textContent = ii == null ? 'Add Item' : 'Edit Item';
+    renderItemForm(); F('itemModal').classList.add('open');
+  }
+  function renderItemForm(){
+    const it = editing.it, s = prog.stages[editing.si], others = s.items.filter(x => x.id !== it.id);
+    const pub = modules.filter(m => m.status === 'published' || m.id === it.moduleId).sort((a, b) => String(a.judul).localeCompare(String(b.judul)));
+    const ver = keys => `<div class="fl"><label>Verified by</label><select data-k="verifier">${keys.map(k => `<option value="${k}" ${it.verifier === k ? 'selected' : ''}>${esc(VERIFIERS[k])}</option>`).join('')}</select></div>`;
+    const mod = modules.find(m => m.id === it.moduleId), off = mod && (mod.mode || 'online') !== 'online';
+    let specific = '';
+    if(it.tipe === 'module') specific = `<div class="fl"><label>Module *</label><select data-k="moduleId"><option value="">— choose from Module Library —</option>${pub.map(m => `<option value="${esc(m.id)}" ${m.id === it.moduleId ? 'selected' : ''}>${esc(m.judul)} · ${(m.mode || 'online') === 'online' ? 'Online' : 'Offline'}${m.status !== 'published' ? ' (not published)' : ''}</option>`).join('')}</select></div>
+        <div class="grid2"><div class="fl"><label>Passing score for this program</label><input type="number" min="0" max="100" data-k="passing" value="${it.passing ?? ''}" placeholder="Default ${DEFAULT_PASSING}"></div><div></div></div>
+        ${off ? `<div class="hint-box">Classroom module: done when the participant <b>attends all sessions</b>${it.offline.needPostTest ? ' <b>and passes the post-test</b>' : ''} (attendance &amp; post-test via the training form).</div>
+          <label class="chk"><input type="checkbox" data-ko="needPostTest" ${it.offline.needPostTest ? 'checked' : ''}> Must also pass the offline post-test</label>
+          <label class="chk"><input type="checkbox" data-ko="autoRoster" ${it.offline.autoRoster ? 'checked' : ''}> Register participants to the class roster automatically when they reach this ${esc(L().toLowerCase())}</label>` : mod ? '<div class="hint-box">Online module: done when the participant passes the post-test in the LMS.</div>' : ''}`;
+    if(it.tipe === 'checklist') specific = `<div class="grid2">${ver(['atasan', 'pic', 'self'])}<div class="fl"><label>Evidence</label><label class="chk" style="margin-top:8px;"><input type="checkbox" data-k="butuhBukti" ${it.butuhBukti ? 'checked' : ''}> Participant must add a note / link as evidence</label></div></div>`;
+    if(it.tipe === 'submission') specific = `<div class="grid2">${ver(['atasan', 'pic'])}<div></div></div>`;
+    if(it.tipe === 'assessment') specific = `<div class="grid2">${ver(['atasan', 'pic'])}<div class="fl"><label>Score scale</label><select data-k="skorMaks"><option value="100" ${it.skorMaks == 100 ? 'selected' : ''}>0–100</option><option value="5" ${it.skorMaks == 5 ? 'selected' : ''}>1–5</option></select></div></div>
+        <div class="grid2"><div class="fl"><label>Passing score</label><input type="number" min="0" data-k="passing" value="${it.passing ?? ''}" placeholder="Default ${it.skorMaks <= 5 ? 3 : DEFAULT_PASSING}"></div><div></div></div>`;
+    if(it.tipe === 'log') specific = `<div class="grid2">${ver(['atasan', 'pic', 'self'])}<div class="fl"><label>Sessions required</label><input type="number" min="1" data-k="minSesi" value="${it.minSesi || 1}"></div></div>`;
+    F('imBody').innerHTML = `<div class="fl"><label>Item type</label><div class="types">${Object.entries(ITEM_TYPES).map(([k, t]) => `<div class="type ${k === it.tipe ? 'on' : ''}" data-type="${k}"><b>${esc(t.label)}</b><span>${esc(t.desc)}</span></div>`).join('')}</div></div>
+      <div class="fl"><label>Title ${it.tipe === 'module' ? '(empty = module name)' : '*'}</label><input type="text" data-k="judul" value="${esc(it.judul)}" placeholder="${it.tipe === 'module' ? esc(mod?.judul || '') : 'e.g. Visit 3 hubs and write observations'}"></div>
+      <div class="fl"><label>Instructions for the participant</label><textarea data-k="deskripsi" rows="2">${esc(it.deskripsi)}</textarea></div>
+      ${specific}
+      <div class="grid4"><div class="fl"><label>Required?</label><select data-k="wajib"><option value="1" ${it.wajib ? 'selected' : ''}>Required</option><option value="0" ${!it.wajib ? 'selected' : ''}>Optional</option></select></div>
+        <div class="fl"><label>Opens on day</label><input type="number" min="0" data-k="openDay" value="${Number(it.openDay) || 0}"></div>
+        <div class="fl"><label>Due on day</label><input type="number" min="0" data-k="dueDay" value="${Number(it.dueDay) || 0}" placeholder="0 = none"></div><div></div></div>
+      <div class="muted" style="margin-top:-6px;">Days count from the start of the ${prog.stageMode === 'flat' ? 'program for each participant' : esc(L().toLowerCase())}${prog.stageMode === 'time' ? ' (after the stage opens)' : ''}. Due day 0 = no deadline.</div>
+      ${others.length ? `<div class="fl"><label>Unlocks after (prerequisites)</label><div style="display:grid; gap:4px;">${others.map(o => `<label class="chk"><input type="checkbox" data-pre="${esc(o.id)}" ${(it.prereq || []).includes(o.id) ? 'checked' : ''}>${esc(o.judul || (o.tipe === 'module' ? modName(o.moduleId) : '(untitled)'))}</label>`).join('')}</div></div>` : ''}`;
+    F('imBody').querySelectorAll('[data-type]').forEach(t => t.addEventListener('click', () => { const n = newItem(t.dataset.type); Object.assign(it, { tipe: t.dataset.type, verifier: n.verifier }); renderItemForm(); }));
+    F('imBody').querySelectorAll('[data-k]').forEach(inp => inp.addEventListener(inp.tagName === 'SELECT' || inp.type === 'checkbox' ? 'change' : 'input', () => {
+      const k = inp.dataset.k;
+      if(inp.type === 'checkbox') it[k] = inp.checked;
+      else if(k === 'wajib') it.wajib = inp.value === '1';
+      else if(['passing'].includes(k)) it[k] = inp.value === '' ? null : Number(inp.value);
+      else if(['openDay', 'dueDay', 'minSesi', 'skorMaks'].includes(k)) it[k] = Number(inp.value) || 0;
+      else it[k] = inp.value;
+      if(k === 'moduleId' || k === 'skorMaks') renderItemForm();
+    }));
+    F('imBody').querySelectorAll('[data-ko]').forEach(c => c.addEventListener('change', () => { it.offline[c.dataset.ko] = c.checked; renderItemForm(); }));
+    F('imBody').querySelectorAll('[data-pre]').forEach(c => c.addEventListener('change', () => { it.prereq = [...F('imBody').querySelectorAll('[data-pre]:checked')].map(x => x.dataset.pre); }));
+  }
+  function saveItem(){
+    const it = editing.it;
+    if(it.tipe === 'module' && !it.moduleId) return toast('Choose a module.');
+    if(it.tipe !== 'module' && !it.judul.trim()) return toast('Give the item a title.');
+    if(Number(it.dueDay) > 0 && Number(it.dueDay) < Number(it.openDay)) return toast('Due day cannot be before the open day.');
+    it.judul = it.judul.trim();
+    if(it.tipe === 'module') it.modMode = (modules.find(m => m.id === it.moduleId)?.mode || 'online') === 'online' ? 'online' : 'offline'; // dipakai auto-roster kelas offline
+    const s = prog.stages[editing.si];
+    if(editing.ii == null) s.items.push(it); else s.items[editing.ii] = it;
+    closeItem(); setDirty(true); renderStages();
+  }
+  const closeItem = () => { F('itemModal').classList.remove('open'); editing = null; };
+
+  async function save(){
+    prog.nama = F('fNama').value.trim(); prog.deskripsi = F('fDesk').value.trim(); prog.status = F('fStatus').value;
+    prog.tahapLabel = F('fLabel').value.trim() || 'Stage'; prog.roles.approver = F('fApprover').value; prog.enroll.selfApproval = F('fSelfApp').checked;
+    prog.startDate = F('fStart').value; prog.endDate = F('fEnd').value;
+    if(!prog.nama) return toast('Give the program a name.');
+    if(prog.stageMode === 'flat') prog.stages = prog.stages.slice(0, 1);
+    const nItems = prog.stages.reduce((k, s) => k + s.items.length, 0);
+    if(prog.status === 'active' && !nItems) return toast('Add at least one item before activating the program.');
+    if(prog.status === 'active' && prog.timeMode === 'batch' && !prog.startDate) return toast('Set the batch start date.');
+    if(prog.stageMode === 'condition' && prog.stages.length < 2) return toast('Levelling needs at least 2 stages.');
+    const emptyStage = prog.stages.findIndex(s => !s.items.length); if(prog.status === 'active' && emptyStage >= 0) return toast(`${L()} ${emptyStage + 1} has no items yet.`);
+    prog.stages.forEach((s, i) => { if(!s.nama.trim()) s.nama = `${L()} ${i + 1}`; s.items.forEach(it => { if(it.tipe === 'module') it.modMode = (modules.find(m => m.id === it.moduleId)?.mode || 'online') === 'online' ? 'online' : 'offline'; }); });
+    const id = progId || (slug(prog.nama) + '-' + Math.random().toString(36).slice(2, 6));
+    try{
+      F('saveBtn').disabled = true;
+      const out = JSON.parse(JSON.stringify(prog)); delete out.id;
+      await setDoc(doc(db, 'programs', id), { ...out, updatedAt: serverTimestamp(), updatedBy: me.email, ...(progId ? {} : { createdAt: serverTimestamp(), createdBy: me.email }) }, { merge: true });
+      setDirty(false); toast('Program saved.');
+      if(!progId){ progId = id; history.replaceState(null, '', 'program-builder.html?id=' + encodeURIComponent(id)); renderEditor(); }
+    } catch(err){ console.error('Gagal simpan program', err.code, err.message); toast('Save failed: ' + err.message); }
+    finally { F('saveBtn').disabled = false; }
+  }
+
+  async function init(profile){
+    me = profile;
+    const qs = new URLSearchParams(location.search);
+    [programs, enrolls, modules, emps] = await Promise.all([grab('programs'), grab('programEnroll'), grab('modules'), grab('employees')]);
+    emps = emps.map(e => ({ ...e, nik: e.id }));
+    programs.sort((a, b) => ({ active: 0, draft: 1, archived: 2 }[a.status] ?? 3) - ({ active: 0, draft: 1, archived: 2 }[b.status] ?? 3) || String(a.nama).localeCompare(String(b.nama)));
+    F('newBtn').addEventListener('click', () => location.href = 'program-builder.html?new=1');
+    if(!qs.get('id') && !qs.get('new')){ F('listView').style.display = ''; renderList(); return; }
+    F('listView').style.display = 'none'; F('editView').style.display = '';
+    if(qs.get('id')){
+      progId = qs.get('id'); const p = programs.find(x => x.id === progId);
+      if(!p){ F('editView').innerHTML = '<div class="empty-state" style="padding:32px;"><p>Program not found. <a href="program-builder.html">Back to all programs</a>.</p></div>'; return; }
+      prog = normProgram(p);
+    } else prog = newProgram();
+    F('fNama').value = prog.nama; F('fDesk').value = prog.deskripsi; F('fStatus').value = prog.status; F('fLabel').value = prog.tahapLabel; F('fApprover').value = prog.roles.approver;
+    F('fSelfApp').checked = !!prog.enroll.selfApproval; F('fStart').value = prog.startDate || ''; F('fEnd').value = prog.endDate || '';
+    ['fNama', 'fDesk', 'fLabel', 'fStart', 'fEnd'].forEach(id => F(id).addEventListener('input', () => { setDirty(true); if(id === 'fNama') F('edTitle').textContent = F('fNama').value || 'New Program'; if(id === 'fLabel'){ prog.tahapLabel = F('fLabel').value.trim() || 'Stage'; renderStages(); } }));
+    ['fStatus', 'fApprover', 'fSelfApp'].forEach(id => F(id).addEventListener('change', () => setDirty(true)));
+    tagInput('tPic', prog.roles.picEmails, emps.filter(isActiveEmp).map(e => e.email).filter(Boolean), () => {});
+    const R = prog.enroll.rule;
+    tagInput('tJab', R.jabatan, uniq('jabatan'), ruleCount); tagInput('tLvl', R.level, uniq('level'), ruleCount); tagInput('tDiv', R.divisi, uniq('divisi'), ruleCount); tagInput('tLok', R.lokasi, uniq('lokasi'), ruleCount); ruleCount();
+    F('addStage').addEventListener('click', () => { prog.stages.push(newStage()); setDirty(true); renderStages(); });
+    F('imClose').addEventListener('click', closeItem); F('imCancel').addEventListener('click', closeItem); F('imSave').addEventListener('click', saveItem);
+    F('itemModal').addEventListener('click', e => { if(e.target === F('itemModal')) closeItem(); });
+    F('saveBtn').addEventListener('click', save);
+    F('dupBtn').addEventListener('click', () => { if(dirty) return toast('Save your changes first.'); if(!progId) return toast('Save the program first.'); duplicate({ ...prog, id: progId }); });
+    renderEditor();
+  }
+
+  onAuth(async (user) => { try {
+    const gate = F('gate'), shell = F('appShell');
+    if(!user){ gate.style.display = 'block'; shell.style.display = 'none'; F('gateTitle').textContent = 'Please sign in'; F('gateSub').innerHTML = '<a href="index.html">Sign in here</a>.'; return; }
+    const profile = await ensureUserProfile(user);
+    if(!['admin'].includes(profile.role)){ gate.style.display = 'block'; shell.style.display = 'none'; F('gateTitle').textContent = 'Access denied'; F('gateSub').textContent = 'This page is for admins only.'; return; }
+    gate.style.display = 'none'; shell.style.display = 'block';
+    F('userAvatar').src = profile.photoURL || ''; F('userName').textContent = profile.displayName || user.email;
+    await init(profile, user);
+  } catch(err) { console.error('Program page error', err); showErr(("Something went wrong: ") + (err.message || err)); }
+  finally { window.appReady?.(); } });
+</script>
+<script type="module" src="./admin-shell.js?v=20261201a"></script>
+<script src="./lms-motion.js?v=20261109" defer></script>
+</body>
+</html>

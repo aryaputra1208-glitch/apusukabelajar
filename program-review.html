@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Perlu Ditinjau — Anteraja LMS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./lms-design-system.css?v=20261105b">
+<link rel="stylesheet" href="./lms-glass.css?v=20261111b">
+
+<style>
+  .avatar { width: 28px; height: 28px; border-radius: 50%; }
+  .user-chip { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text-2); }
+  .wrap.wide { max-width: 1180px; }
+  .page-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+  .page-head .acts { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .page-head select, .page-head input { margin: 0; width: auto; }
+  .muted { color: var(--text-3); font-size: 12px; }
+
+  .tabs { display: flex; gap: 6px; margin-bottom: 14px; flex-wrap: wrap; }
+  .tab { padding: 8px 16px; border-radius: 12px; font-size: 13px; font-weight: 600; cursor: pointer; border: 1px solid var(--border); background: rgba(255,255,255,.6); color: var(--text-2); }
+  .tab.on { background: var(--pink); border-color: var(--pink); color: #fff; }
+  .tab .c { display: inline-block; min-width: 20px; padding: 0 6px; margin-left: 6px; border-radius: 99px; background: rgba(0,0,0,.08); font-size: 11px; text-align: center; }
+  .tab.on .c { background: rgba(255,255,255,.25); }
+  .filters { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+  .filters select, .filters input { margin: 0; width: auto; }
+  .card { background: rgba(255,255,255,.65); border: 1px solid var(--border); border-radius: 14px; padding: 14px 18px; margin-bottom: 10px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 14px; }
+  .card h4 { margin: 0 0 2px; font-size: 14px; }
+  .card .m { font-size: 12px; color: var(--text-3); }
+  .card .body { font-size: 13px; color: var(--text-2); margin-top: 8px; white-space: pre-line; }
+  .card .body a { color: var(--pink-dark); font-weight: 600; word-break: break-all; }
+  .card .acts { display: flex; flex-direction: column; gap: 6px; align-items: stretch; min-width: 170px; }
+  .card .acts input, .card .acts textarea { margin: 0; }
+  .pill { display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 9px; border-radius: 99px; background: var(--pink-bg); color: var(--pink-dark); }
+  .ok-list { font-size: 12px; color: var(--text-2); margin-top: 6px; }
+  @media (max-width: 760px) { .card { grid-template-columns: 1fr; } }
+
+</style>
+<link rel="expect" href="#lms-nav-ready" blocking="render">
+</head>
+<body><script>/* sidebar LMS dari cache — inline supaya ikut paint pertama (tanpa kedip) */(function () { try { var c = JSON.parse(sessionStorage.getItem('lmsNavCache') || 'null'); if (!c || !c.html) return; var st = document.createElement('style'); st.id = 'lms-shell-css'; st.textContent = c.css; document.head.appendChild(st); var box = document.createElement('div'); box.innerHTML = c.html; var nav = box.firstElementChild; if (c.sig) nav.setAttribute('data-sig', c.sig); var cur = location.pathname.split('/').pop() || 'index.html'; nav.querySelectorAll('a.as-item').forEach(function (a) { a.classList.toggle('active', a.getAttribute('href') === cur); }); document.body.prepend(nav); document.body.classList.add('has-admin-sidebar'); } catch (e) {} })();</script><i id="lms-nav-ready" hidden></i><script>/* loading screen LMS — tampil sampai halaman siap (appShell muncul / gate berisi pesan) */(function(){var id=document.documentElement.lang==='id';/* cek versi: kalau browser masih menyimpan halaman versi lama, muat ulang sekali */var BUILD='20261201-103813';try{fetch('build.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=(v||'').trim();if(v&&v!==BUILD&&sessionStorage.getItem('tmsBuildReload')!==v){sessionStorage.setItem('tmsBuildReload',v);location.reload()}}).catch(function(){})}catch(e){}var css='body.tms-loading #gate{display:none!important}.tms-loader{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;z-index:36;transition:opacity .35s ease;background:rgba(246,246,250,.35);-webkit-backdrop-filter:blur(18px) saturate(1.1);backdrop-filter:blur(18px) saturate(1.1)}body.has-admin-sidebar .tms-loader{left:232px}.tms-loader.out{opacity:0;pointer-events:none}.tms-loader .bx{display:flex;flex-direction:column;align-items:center;gap:14px;padding:28px 34px;border-radius:20px;background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.7);box-shadow:0 12px 40px rgba(0,0,0,.08);min-width:240px}.tms-loader .t{font-weight:700;font-size:15px;color:#1d1d1f}.tms-loader .s{font-size:12.5px;color:#86868b;text-align:center;max-width:260px}.tms-loader .s:empty{display:none}.tms-loader .bar{width:200px;height:5px;border-radius:99px;background:rgba(230,0,122,.12);overflow:hidden}.tms-loader .bar i{display:block;width:40%;height:100%;border-radius:99px;background:#E6007A;animation:tmsBar 1.1s ease-in-out infinite}@keyframes tmsBar{0%{transform:translateX(-100%)}100%{transform:translateX(250%)}}@media (max-width:900px){body.has-admin-sidebar .tms-loader{left:0}}@media (prefers-reduced-motion:reduce){.tms-loader .bar i{animation-duration:2.4s}}';var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);document.body.classList.add('tms-loading');var L=document.createElement('div');L.className='tms-loader';L.setAttribute('role','status');L.innerHTML='<div class="bx"><div class="t">'+(id?'Memuat data…':'Loading data…')+'</div><div class="bar"><i></i></div><div class="s"></div></div>';document.body.appendChild(L);var sub=L.querySelector('.s');var t1=setTimeout(function(){sub.textContent=id?'Sebentar lagi…':'Almost there…'},3500);var t2=setTimeout(function(){sub.textContent=id?'Lebih lama dari biasanya. Cek koneksi, lalu refresh kalau tidak kunjung muncul.':'Taking longer than usual. Check your connection, then refresh if nothing appears.'},15000);window.tmsReady=window.appReady=function(){window.__tmsReady=true;check()};function ready(){var g=document.getElementById('gate'),gt=document.getElementById('gateTitle');if(window.__tmsReady)return true;if(g&&g.style.display!=='none'&&gt&&gt.textContent.trim()&&!/^(loading|memuat)/i.test(gt.textContent.trim()))return true;return false}var mo;function check(){if(!ready())return;mo&&mo.disconnect();clearTimeout(t1);clearTimeout(t2);document.body.classList.remove('tms-loading');L.classList.add('out');setTimeout(function(){L.remove()},380)}mo=new MutationObserver(check);mo.observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['style','class'],characterData:true});})();</script>
+
+<div id="gate" class="locked-state" style="display:none;">
+  <p class="text-h2" id="gateTitle" style="margin-bottom:8px;">Loading...</p>
+  <p class="text-sub" id="gateSub"></p>
+</div>
+
+<div id="appShell" style="display:none;">
+  <div class="topbar">
+    <div style="display:flex; align-items:center; gap:16px;">
+      <a href="index.html" class="sidebar-logo" style="margin:0; text-decoration:none;">anteraja LMS</a>
+    </div>
+    <div class="user-chip"><img class="avatar" id="userAvatar" src=""><span id="userName"></span></div>
+  </div>
+  <div class="wrap wide">
+    <div class="page-head"><h1 class="text-h1" style="margin:0;">Perlu Ditinjau</h1></div>
+    <p class="text-sub" style="margin:-6px 0 14px;">Tugas, penilaian dan persetujuan dari program yang diikuti tim Anda.</p>
+    <div class="tabs" id="tabs"></div>
+    <div class="filters"><select id="fProg"></select><input type="text" id="fQ" placeholder="Cari nama / NIK"></div>
+    <div id="list"></div>
+
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script type="module">
+  import { onAuth, ensureUserProfile } from './firebase-shared.js';
+  const F = id => document.getElementById(id);
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const toast = msg => { const t = F('toast'); t.textContent = msg; t.style.display = 'block'; clearTimeout(toast._t); toast._t = setTimeout(() => t.style.display = 'none', 3200); };
+  function showErr(msg){ let b = document.getElementById('pgErr'); if(!b){ b = document.createElement('div'); b.id = 'pgErr'; b.style.cssText = 'background:#FEF2F2;border:1px solid #FCA5A5;color:#991B1B;border-radius:12px;padding:12px 16px;margin-bottom:16px;font-size:13px;'; document.querySelector('#appShell .wrap')?.prepend(b); } b.textContent = msg; }
+  import { db } from './firebase-shared.js';
+  import { collection, getDocs, doc, updateDoc, addDoc, query, where, serverTimestamp } from "https://www.gstatic.com/firebasejs/12.16.0/firebase-firestore.js";
+  import { normProgram, computeEnrollment, buildCtx, enrollId, canReviewItem, canApproveMove, ITEM_TYPES, ST, DEFAULT_PASSING, todayISO } from './program-engine.js?v=20261201a';
+  import { moveStage, setStatus } from './program-actions.js?v=20261201a';
+
+  let me, isAdmin = false, programs = {}, enrolls = [], records = [], raw = {}, empByNik = {}, uidOfEmail = {}, tab = 'items';
+  const q = async (ref, label) => { try{ const s = await getDocs(ref); const o = []; s.forEach(d => o.push({ _id: d.id, id: d.id, ...d.data() })); return o; } catch(err){ console.error('Gagal baca', label, err.code, err.message); return []; } };
+  const fmtD = iso => iso ? new Date(iso + 'T00:00:00').toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' }) : '';
+  const itemOf = (P, id) => P.stages.flatMap(s => s.items).find(i => i.id === id);
+  const stageOfItem = (P, id) => P.stages.find(s => s.items.some(i => i.id === id));
+
+  function build(){
+    const Q = F('fQ').value.trim().toLowerCase(), fp = F('fProg').value;
+    const keep = en => (!fp || en.programId === fp) && (!Q || [en.nama, en.nik].some(x => String(x || '').toLowerCase().includes(Q)));
+    const act = enrolls.filter(en => en.status === 'active' && programs[en.programId] && keep(en));
+    // 1. item yang menunggu ditinjau
+    const items = records.filter(r => r.status === 'submitted').map(r => { const en = enrolls.find(e => enrollId(e.programId, e.nik) === r.enrollId); const P = programs[r.programId] && normProgram(programs[r.programId]); const it = P && itemOf(P, r.itemId);
+      return en && it && en.status === 'active' && keep(en) && canReviewItem(it, P, en, me.email, isAdmin, empByNik) ? { r, en, P, it } : null; }).filter(Boolean)
+      .sort((a, b) => String(a.r.at).localeCompare(String(b.r.at)));
+    // 2. penilaian & 3. persetujuan
+    const grades = [], moves = [];
+    act.forEach(en => {
+      const P = normProgram(programs[en.programId]);
+      const c = computeEnrollment(P, en, records.filter(r => r.enrollId === enrollId(en.programId, en.nik)), buildCtx(raw, en, uidOfEmail));
+      c.stages.forEach(s => s.items.forEach(o => { if(o.item.tipe === 'assessment' && [ST.TODO, ST.FAILED].includes(o.st) && canReviewItem(o.item, P, en, me.email, isAdmin, empByNik)) grades.push({ en, P, o, s }); }));
+      if((c.ready || (c.complete && P.stageMode === 'condition')) && P.roles.approver !== 'auto' && canApproveMove(P, en, me.email, isAdmin, empByNik)) moves.push({ en, P, c });
+    });
+    return { items, grades, moves };
+  }
+  function render(){
+    const d = build();
+    const T = { items: ['Tinjau Tugas', d.items.length], grades: ['Beri Nilai', d.grades.length], moves: ['Persetujuan Naik / Selesai', d.moves.length] };
+    F('tabs').innerHTML = Object.entries(T).map(([k, [l, n]]) => `<div class="tab ${k === tab ? 'on' : ''}" data-t="${k}">${l}<span class="c">${n}</span></div>`).join('');
+    F('tabs').querySelectorAll('[data-t]').forEach(t => t.addEventListener('click', () => { tab = t.dataset.t; render(); }));
+    const empty = msg => `<div class="empty-state" style="padding:30px;"><p>${msg}</p></div>`;
+    if(tab === 'items') F('list').innerHTML = d.items.map(({ r, en, P, it }) => `<div class="card" data-rid="${esc(r._id)}"><div>
+        <span class="pill">${esc(ITEM_TYPES[it.tipe].labelId)}</span><h4 style="margin-top:6px;">${esc(it.judul)}</h4>
+        <div class="m">${esc(en.nama)} · ${esc(en.nik)} · ${esc(P.nama)}${P.stageMode === 'flat' ? '' : ' · ' + esc(stageOfItem(P, it.id)?.nama || '')} · dikirim ${fmtD(r.at)}${it.tipe === 'log' ? ' · sesi ' + fmtD(r.tanggal) : ''}</div>
+        <div class="body">${r.link ? `<a href="${esc(r.link)}" target="_blank" rel="noopener">${esc(r.link)}</a>\n` : ''}${esc(r.catatan || '')}</div>${it.deskripsi ? `<div class="m" style="margin-top:6px;">Instruksi: ${esc(it.deskripsi)}</div>` : ''}</div>
+        <div class="acts"><button class="btn btn-primary btn-sm" data-ok>Setujui</button><textarea rows="2" placeholder="Catatan revisi" data-note></textarea><button class="btn btn-outline btn-sm" data-rev>Minta revisi</button></div></div>`).join('') || empty('Tidak ada tugas yang menunggu ditinjau.');
+    if(tab === 'grades') F('list').innerHTML = d.grades.map(({ en, P, o, s }, i) => `<div class="card" data-g="${i}"><div>
+        <span class="pill">Penilaian</span><h4 style="margin-top:6px;">${esc(o.item.judul)}</h4>
+        <div class="m">${esc(en.nama)} · ${esc(en.nik)} · ${esc(P.nama)}${P.stageMode === 'flat' ? '' : ' · ' + esc(s.stage.nama)}${o.st === ST.FAILED ? ` · nilai terakhir ${o.score} (belum lulus)` : ''}${o.due ? ' · tenggat ' + fmtD(o.due) : ''}</div>
+        ${o.item.deskripsi ? `<div class="body">${esc(o.item.deskripsi)}</div>` : ''}<div class="m" style="margin-top:6px;">Skala 0–${o.item.skorMaks}, lulus ≥ ${o.item.passing ?? (o.item.skorMaks <= 5 ? 3 : DEFAULT_PASSING)}</div></div>
+        <div class="acts"><input type="number" min="0" max="${o.item.skorMaks}" step="${o.item.skorMaks <= 5 ? '0.5' : '1'}" placeholder="Nilai" data-score><textarea rows="2" placeholder="Catatan (opsional)" data-note></textarea><button class="btn btn-primary btn-sm" data-save>Simpan nilai</button></div></div>`).join('') || empty('Tidak ada penilaian yang perlu diisi.');
+    if(tab === 'moves') F('list').innerHTML = d.moves.map(({ en, P, c }, i) => { const last = c.cur === P.stages.length - 1 || !c.ready;
+        return `<div class="card" data-m="${i}"><div><span class="pill">${last ? 'Selesai program' : 'Naik ' + esc(P.tahapLabel.toLowerCase())}</span><h4 style="margin-top:6px;">${esc(en.nama)} · ${esc(en.nik)}</h4>
+        <div class="m">${esc(P.nama)} · ${esc(P.stages[c.cur].nama)} sejak ${fmtD(en.stageStart)} (${c.daysInStage} hari)</div>
+        <div class="ok-list">Semua ${c.stages[c.cur].wajib} item wajib selesai: ${c.stages[c.cur].items.filter(o => o.item.wajib).map(o => esc(o.item.judul || raw.modById[o.item.moduleId]?.judul || '')).join(', ')}</div></div>
+        <div class="acts"><button class="btn btn-primary btn-sm" data-go>${last ? 'Nyatakan selesai' : 'Setujui naik ke ' + esc(P.stages[c.cur + 1].nama)}</button><textarea rows="2" placeholder="Catatan (opsional)" data-note></textarea></div></div>`; }).join('') || empty('Tidak ada peserta yang menunggu persetujuan.');
+    bind(d);
+  }
+  function bind(d){
+    F('list').querySelectorAll('[data-rid]').forEach(card => {
+      const r = records.find(x => x._id === card.dataset.rid), note = () => card.querySelector('[data-note]').value.trim();
+      const upd = async (status) => { if(status === 'rejected' && !note()) return toast('Tulis catatan revisi untuk peserta.');
+        try{ const u = { status, reviewedBy: me.email, reviewedAt: todayISO(), reviewNote: note() }; await updateDoc(doc(db, 'programRecords', r._id), u); Object.assign(r, u); toast(status === 'approved' ? 'Disetujui.' : 'Dikembalikan untuk revisi.'); render(); }
+        catch(err){ console.error('Gagal tinjau', err.code, err.message); toast('Gagal: ' + err.message); } };
+      card.querySelector('[data-ok]').addEventListener('click', () => upd('approved'));
+      card.querySelector('[data-rev]').addEventListener('click', () => upd('rejected'));
+    });
+    F('list').querySelectorAll('[data-g]').forEach(card => card.querySelector('[data-save]').addEventListener('click', async () => {
+      const { en, P, o, s } = d.grades[Number(card.dataset.g)]; const v = card.querySelector('[data-score]').value;
+      if(v === '' || isNaN(Number(v)) || Number(v) < 0 || Number(v) > o.item.skorMaks) return toast(`Isi nilai 0–${o.item.skorMaks}.`);
+      const rec = { programId: en.programId, enrollId: enrollId(en.programId, en.nik), nik: en.nik, email: en.email, nama: en.nama, stageId: s.stage.id, itemId: o.item.id, tipe: 'assessment', status: 'done', nilai: Number(v), catatan: card.querySelector('[data-note]').value.trim(), at: todayISO(), by: me.email, viewerEmails: en.viewerEmails || [], reviewers: [] };
+      try{ const ref = await addDoc(collection(db, 'programRecords'), { ...rec, createdAt: serverTimestamp() }); records.push({ ...rec, _id: ref.id, id: ref.id }); toast(`Nilai ${v} tersimpan untuk ${en.nama}.`); render(); }
+      catch(err){ console.error('Gagal simpan nilai', err.code, err.message); toast('Gagal: ' + err.message); }
+    }));
+    F('list').querySelectorAll('[data-m]').forEach(card => card.querySelector('[data-go]').addEventListener('click', async () => {
+      const { en, P, c } = d.moves[Number(card.dataset.m)], note = card.querySelector('[data-note]').value.trim();
+      try{
+        if(c.ready && c.cur < P.stages.length - 1){ await moveStage(P, en, c.cur + 1, me.email, note); toast(`${en.nama} naik ke ${P.stages[c.cur + 1].nama}.`); }
+        else { await setStatus(en, 'completed', me.email, note); toast(`${en.nama} dinyatakan selesai.`); }
+        render();
+      } catch(err){ console.error('Gagal persetujuan', err.code, err.message); toast('Gagal: ' + err.message); }
+    }));
+  }
+
+  async function init(profile, u){
+    me = profile; isAdmin = profile.role === 'admin';
+    const email = String(u.email || '').toLowerCase();
+    const enRef = isAdmin ? collection(db, 'programEnroll') : query(collection(db, 'programEnroll'), where('viewerEmails', 'array-contains', email));
+    const recRef = isAdmin ? collection(db, 'programRecords') : query(collection(db, 'programRecords'), where('viewerEmails', 'array-contains', email));
+    const [progs, en, recs, attempts, roster, attendance, sessions, modules, emps, users] = await Promise.all([
+      q(isAdmin ? collection(db, 'programs') : query(collection(db, 'programs'), where('status', '==', 'active')), 'programs'), q(enRef, 'programEnroll'), q(recRef, 'programRecords'),
+      q(collection(db, 'attempts'), 'attempts'), q(collection(db, 'roster'), 'roster'), q(collection(db, 'attendanceLog'), 'attendanceLog'), q(collection(db, 'sessions'), 'sessions'),
+      q(query(collection(db, 'modules'), where('status', '==', 'published')), 'modules'),
+      isAdmin ? q(collection(db, 'employees'), 'employees') : Promise.resolve([]), isAdmin ? q(collection(db, 'users'), 'users') : Promise.resolve([])]);
+    progs.forEach(p => programs[p.id] = p); enrolls = en; records = recs;
+    emps.forEach(e => empByNik[e.id] = { ...e, nik: e.id }); users.forEach(x => { if(x.email) uidOfEmail[String(x.email).toLowerCase()] = x.id; });
+    raw = { modules, attempts, roster, attendance, sessions, progress: [], modById: Object.fromEntries(modules.map(m => [m.id, m])) };
+    const ids = [...new Set(enrolls.map(e => e.programId))].filter(id => programs[id]);
+    F('fProg').innerHTML = '<option value="">Semua program</option>' + ids.map(id => `<option value="${esc(id)}">${esc(programs[id].nama)}</option>`).join('');
+    F('fProg').addEventListener('change', render); F('fQ').addEventListener('input', render);
+    const d = build(); tab = d.items.length ? 'items' : d.grades.length ? 'grades' : d.moves.length ? 'moves' : 'items';
+    render();
+  }
+
+  onAuth(async (user) => { try {
+    const gate = F('gate'), shell = F('appShell');
+    if(!user){ gate.style.display = 'block'; shell.style.display = 'none'; F('gateTitle').textContent = 'Silakan masuk'; F('gateSub').innerHTML = '<a href="index.html">Masuk di sini</a>.'; return; }
+    const profile = await ensureUserProfile(user);
+    
+    gate.style.display = 'none'; shell.style.display = 'block';
+    F('userAvatar').src = profile.photoURL || ''; F('userName').textContent = profile.displayName || user.email;
+    await init(profile, user);
+  } catch(err) { console.error('Program page error', err); showErr(("Terjadi kesalahan: ") + (err.message || err)); }
+  finally { window.appReady?.(); } });
+</script>
+<script type="module" src="./admin-shell.js?v=20261201a"></script>
+<script src="./lms-motion.js?v=20261109" defer></script>
+</body>
+</html>

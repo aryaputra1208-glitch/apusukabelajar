@@ -27,7 +27,7 @@ const CSS = `
 
 const here = () => location.pathname.split('/').pop() || 'index.html';
 
-function navFor(role, { nApproval = 0, nSubmissions = 0, tms = null } = {}) {
+function navFor(role, { nApproval = 0, nSubmissions = 0, tms = null, prog = {} } = {}) {
   if (role === 'admin') return [
     { group: 'General', items: [{ href: 'index.html', icon: 'home', label: 'Home' }] },
     { group: 'Content', items: [
@@ -40,6 +40,12 @@ function navFor(role, { nApproval = 0, nSubmissions = 0, tms = null } = {}) {
       { href: 'admin-users.html', icon: 'users', label: 'Manage Users' },
       { href: 'admin-trainer.html', icon: 'user-check', label: 'Manage Trainers' },
       { href: 'trainer-submissions.html', icon: 'file-text', label: 'Grade Submissions', badge: nSubmissions },
+    ] },
+    { group: 'Programs', items: [
+      { href: 'program-builder.html', icon: 'layout-grid', label: 'Program Builder' },
+      { href: 'program-monitor.html', icon: 'users', label: 'Program Monitoring' },
+      { href: 'program-review.html', icon: 'check', label: 'To Review', badge: prog.nReview },
+      ...(prog.mine ? [{ href: 'my-programs.html', icon: 'books', label: 'My Programs' }] : []),
     ] },
     { group: 'Reports', items: [
       { href: 'trainer-analytics.html', icon: 'chart-bar', label: 'Module Analytics' },
@@ -57,6 +63,10 @@ function navFor(role, { nApproval = 0, nSubmissions = 0, tms = null } = {}) {
       { href: 'trainer-submissions.html', icon: 'file-text', label: 'Grade Submissions', badge: nSubmissions },
       { href: 'trainer-analytics.html', icon: 'chart-bar', label: 'Module Analytics' },
     ] },
+    { group: 'Programs', items: [
+      ...(prog.mine ? [{ href: 'my-programs.html', icon: 'books', label: 'My Programs' }] : []),
+      ...(prog.reviewer ? [{ href: 'program-review.html', icon: 'check', label: 'To Review', badge: prog.nReview }] : []),
+    ] },
     { group: 'Other Apps', items: tms ? [{ href: tms.href, icon: 'arrow-right', label: tms.label }] : [] },
   ];
   // trainee: halaman trainee berbahasa Indonesia
@@ -64,6 +74,8 @@ function navFor(role, { nApproval = 0, nSubmissions = 0, tms = null } = {}) {
     { group: 'Umum', items: [
       { href: 'index.html', icon: 'home', label: 'Beranda' },
       { href: 'trainee-library.html', icon: 'books', label: 'Library Modul' },
+      ...(prog.mine ? [{ href: 'my-programs.html', icon: 'layout-grid', label: 'Program Saya' }] : []),
+      ...(prog.reviewer ? [{ href: 'program-review.html', icon: 'check', label: 'Perlu Ditinjau', badge: prog.nReview }] : []),
     ] },
     { group: 'Aplikasi Lain', items: tms ? [{ href: tms.href, icon: 'arrow-right', label: tms.label }] : [] },
   ];
@@ -111,18 +123,30 @@ onAuth(async (user) => {
     let role = prof.exists() ? prof.data().role : null;
     if (!role) return; // profil belum dibuat (halaman yang membuatnya akan memanggil ensureUserProfile)
     if (role === 'admin' && !wl?.exists()) role = 'trainee';
+    // Program: menu "Program Saya" (terdaftar / ada program terbuka) & "Perlu Ditinjau" (atasan/PIC peserta)
+    const progInfo = async (admin) => {
+      const [mine, open, rev] = await Promise.all([
+        count(query(collection(db, 'programEnroll'), where('email', '==', email), limit(1)), 'program mine'),
+        admin ? 0 : count(query(collection(db, 'programs'), where('status', '==', 'active'), where('enroll.mode', '==', 'self'), limit(1)), 'program open'),
+        (async () => { try { const s = await getDocs(admin ? query(collection(db, 'programRecords'), where('status', '==', 'submitted')) : query(collection(db, 'programRecords'), where('reviewers', 'array-contains', email)));
+          let n = 0; s.forEach(d => { if (d.data().status === 'submitted') n++; }); return { n, any: admin || s.size > 0 }; } catch (err) { console.error('Sidebar LMS: gagal cek', 'program review', err.code, err.message); return { n: 0, any: false }; } })(),
+      ]);
+      const viewer = admin ? 1 : await count(query(collection(db, 'programEnroll'), where('viewerEmails', 'array-contains', email), limit(1)), 'program viewer');
+      return { mine: mine > 0 || open > 0, reviewer: viewer > 0 || rev.any, nReview: rev.n };
+    };
     let opts = {};
     if (role === 'admin') {
       const [nApproval, nSubmissions] = await Promise.all([
         count(query(collection(db, 'modules'), where('status', '==', 'pending_approval')), 'approval'),
         count(query(collection(db, 'submissions'), where('score', '==', null)), 'submissions'),
       ]);
-      opts = { nApproval, nSubmissions };
+      opts = { nApproval, nSubmissions, prog: await progInfo(true) };
     } else {
       const [isViewer, hasIdp] = await Promise.all([
         count(query(collection(db, 'assessments'), where('viewerEmails', 'array-contains', email), limit(1)), 'viewer'),
         count(query(collection(db, 'developmentPlans'), where('email', '==', email), limit(1)), 'idp'),
       ]);
+      opts.prog = await progInfo(false);
       const id = role === 'trainee';
       opts.tms = isViewer ? { href: 'tms/index.html', label: id ? 'TMS: Tim Anda' : 'TMS: Your Team' }
                : hasIdp ? { href: 'tms/my-idp.html', label: id ? 'IDP Saya' : 'My IDP' } : null;

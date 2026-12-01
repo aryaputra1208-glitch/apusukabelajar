@@ -138,6 +138,45 @@ service cloud.firestore {
     match /technicalRatings/{id} {
       allow read, write: if isSignedIn() && myRole() == 'admin';
     }
+    // ===== PROGRAM BUILDER (LMS) =====
+    // Definisi program: dibaca semua akun LMS (peserta perlu melihat programnya), ditulis admin.
+    match /programs/{pid} {
+      allow read: if hasLmsProfile();
+      allow write: if isSignedIn() && myRole() == 'admin';
+    }
+    // Peserta program. viewerEmails = atasan langsung + PIC program (boleh melihat, meninjau & menyetujui).
+    match /programEnroll/{eid} {
+      allow read: if isSignedIn() && (
+        myRole() == 'admin' || resource.data.email == myEmail() || myEmail() in resource.data.viewerEmails
+      );
+      // admin mendaftarkan; karyawan boleh daftar sendiri HANYA ke program yang mode pendaftarannya 'self'
+      allow create: if isSignedIn() && (
+        myRole() == 'admin' ||
+        (request.resource.data.email == myEmail()
+          && get(/databases/$(database)/documents/programs/$(request.resource.data.programId)).data.enroll.mode == 'self'
+          && (request.resource.data.status == 'pending'
+              || get(/databases/$(database)/documents/programs/$(request.resource.data.programId)).data.enroll.selfApproval == false))
+      );
+      // admin & atasan/PIC (naik tahap, selesai); peserta hanya boleh memperbarui progresnya sendiri
+      // (naik otomatis / selesai otomatis). CATATAN untuk IT: di sistem resmi, perpindahan tahap sebaiknya dihitung di server.
+      allow update: if isSignedIn() && (
+        myRole() == 'admin' || myEmail() in resource.data.viewerEmails ||
+        (resource.data.email == myEmail() && resource.data.status == 'active'
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['stageId', 'stageStart', 'history', 'status', 'updatedAt', 'completedAt']))
+      );
+      allow delete: if isSignedIn() && myRole() == 'admin';
+    }
+    // Bukti/aktivitas item program (checklist, submission, log, nilai penilaian)
+    match /programRecords/{rid} {
+      allow read: if isSignedIn() && (
+        myRole() == 'admin' || resource.data.email == myEmail() || myEmail() in resource.data.viewerEmails
+      );
+      allow create: if isSignedIn() && (
+        myRole() == 'admin' || request.resource.data.email == myEmail() || myEmail() in request.resource.data.viewerEmails
+      );
+      allow update: if isSignedIn() && (myRole() == 'admin' || myEmail() in resource.data.viewerEmails);
+      allow delete: if isSignedIn() && myRole() == 'admin';
+    }
     // Data karyawan sensitif: admin semua, karyawan cuma datanya sendiri (dicocokkan by email).
     // Akun anonim tidak punya email -> otomatis ditolak.
     match /employees/{nik} {

@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Program Monitoring — Anteraja LMS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./lms-design-system.css?v=20261105b">
+<link rel="stylesheet" href="./lms-glass.css?v=20261111b">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<style>
+  .avatar { width: 28px; height: 28px; border-radius: 50%; }
+  .user-chip { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text-2); }
+  .wrap.wide { max-width: 1180px; }
+  .page-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+  .page-head .acts { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .page-head select, .page-head input { margin: 0; width: auto; }
+  .muted { color: var(--text-3); font-size: 12px; }
+
+  .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 16px; }
+  .kpi { background: rgba(255,255,255,.62); border: 1px solid var(--border); border-radius: 16px; padding: 14px 16px; }
+  .kpi .n { font-size: 26px; font-weight: 700; color: var(--pink-dark); }
+  .kpi .l { font-size: 13px; font-weight: 600; }
+  .kpi .s { font-size: 11.5px; color: var(--text-3); }
+  .dist { display: flex; gap: 8px; flex-wrap: wrap; padding: 14px 20px; }
+  .dist .d { flex: 1; min-width: 120px; border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; background: rgba(255,255,255,.5); }
+  .dist .d b { font-size: 20px; color: var(--pink-dark); display: block; }
+  .dist .d span { font-size: 12px; color: var(--text-2); }
+  .tools { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; padding: 12px 20px; border-bottom: 1px solid var(--border); }
+  .tools select, .tools input { margin: 0; width: auto; }
+  table.t { width: 100%; border-collapse: collapse; font-size: 13px; }
+  table.t th { text-align: left; font-size: 11px; color: var(--text-3); font-weight: 600; padding: 9px 12px; border-bottom: 1px solid var(--border); }
+  table.t td { padding: 9px 12px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+  table.t tr.row { cursor: pointer; }
+  table.t tr.row:hover td { background: rgba(230,0,122,.03); }
+  table.t tr.row.open td { background: rgba(230,0,122,.06); }
+  .bar { display: flex; align-items: center; gap: 8px; min-width: 130px; }
+  .bar .trk { flex: 1; height: 8px; border-radius: 99px; background: rgba(120,120,128,.14); overflow: hidden; }
+  .bar .trk i { display: block; height: 100%; background: #16A34A; border-radius: 99px; }
+  .bar b { font-size: 12px; min-width: 34px; text-align: right; }
+  .pill { display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 9px; border-radius: 99px; white-space: nowrap; }
+  .pill.g { background: rgba(22,163,74,.12); color: #15803D; } .pill.a { background: rgba(245,158,11,.15); color: #B45309; }
+  .pill.b { background: rgba(59,130,246,.12); color: #1D4ED8; } .pill.x { background: rgba(120,120,128,.14); color: var(--text-2); }
+  .pill.r { background: rgba(220,38,38,.1); color: #B91C1C; }
+  .det > td { background: rgba(255,255,255,.55); padding: 8px 16px 16px !important; }
+  .stg { margin-top: 10px; }
+  .stg h5 { margin: 0 0 6px; font-size: 12.5px; color: var(--pink-dark); }
+  .it { display: grid; grid-template-columns: minmax(0, 1.6fr) 140px minmax(0, 1fr); gap: 10px; font-size: 12.5px; padding: 5px 0; border-bottom: 1px dashed var(--border); }
+  .acts2 { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border); }
+  .acts2 select, .acts2 input { margin: 0; width: auto; }
+  .modal-bg { position: fixed; inset: 0; background: rgba(20,20,30,.35); z-index: 60; display: none; align-items: flex-start; justify-content: center; padding: 50px 16px; overflow-y: auto; }
+  .modal-bg.open { display: flex; }
+  .modal { background: #fff; border-radius: 18px; width: 620px; max-width: 100%; box-shadow: 0 20px 60px rgba(0,0,0,.2); }
+  .modal-h { padding: 16px 20px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+  .modal-h h3 { margin: 0; font-size: 16px; }
+  .modal-b { padding: 16px 20px; display: grid; gap: 10px; font-size: 13px; }
+  .modal-f { padding: 12px 20px; border-top: 1px solid var(--border); display: flex; justify-content: flex-end; gap: 8px; }
+  .modal-b ul { margin: 0; padding-left: 18px; max-height: 180px; overflow: auto; font-size: 12px; }
+  .icon-btn { border: 1px solid var(--border); background: #fff; border-radius: 8px; width: 30px; height: 30px; cursor: pointer; }
+  @media (max-width: 900px) { .kpis { grid-template-columns: 1fr 1fr; } }
+
+</style>
+<link rel="expect" href="#lms-nav-ready" blocking="render">
+</head>
+<body><script>/* sidebar LMS dari cache — inline supaya ikut paint pertama (tanpa kedip) */(function () { try { var c = JSON.parse(sessionStorage.getItem('lmsNavCache') || 'null'); if (!c || !c.html) return; var st = document.createElement('style'); st.id = 'lms-shell-css'; st.textContent = c.css; document.head.appendChild(st); var box = document.createElement('div'); box.innerHTML = c.html; var nav = box.firstElementChild; if (c.sig) nav.setAttribute('data-sig', c.sig); var cur = location.pathname.split('/').pop() || 'index.html'; nav.querySelectorAll('a.as-item').forEach(function (a) { a.classList.toggle('active', a.getAttribute('href') === cur); }); document.body.prepend(nav); document.body.classList.add('has-admin-sidebar'); } catch (e) {} })();</script><i id="lms-nav-ready" hidden></i><script>/* loading screen LMS — tampil sampai halaman siap (appShell muncul / gate berisi pesan) */(function(){var id=document.documentElement.lang==='id';/* cek versi: kalau browser masih menyimpan halaman versi lama, muat ulang sekali */var BUILD='20261201-103813';try{fetch('build.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=(v||'').trim();if(v&&v!==BUILD&&sessionStorage.getItem('tmsBuildReload')!==v){sessionStorage.setItem('tmsBuildReload',v);location.reload()}}).catch(function(){})}catch(e){}var css='body.tms-loading #gate{display:none!important}.tms-loader{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;z-index:36;transition:opacity .35s ease;background:rgba(246,246,250,.35);-webkit-backdrop-filter:blur(18px) saturate(1.1);backdrop-filter:blur(18px) saturate(1.1)}body.has-admin-sidebar .tms-loader{left:232px}.tms-loader.out{opacity:0;pointer-events:none}.tms-loader .bx{display:flex;flex-direction:column;align-items:center;gap:14px;padding:28px 34px;border-radius:20px;background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.7);box-shadow:0 12px 40px rgba(0,0,0,.08);min-width:240px}.tms-loader .t{font-weight:700;font-size:15px;color:#1d1d1f}.tms-loader .s{font-size:12.5px;color:#86868b;text-align:center;max-width:260px}.tms-loader .s:empty{display:none}.tms-loader .bar{width:200px;height:5px;border-radius:99px;background:rgba(230,0,122,.12);overflow:hidden}.tms-loader .bar i{display:block;width:40%;height:100%;border-radius:99px;background:#E6007A;animation:tmsBar 1.1s ease-in-out infinite}@keyframes tmsBar{0%{transform:translateX(-100%)}100%{transform:translateX(250%)}}@media (max-width:900px){body.has-admin-sidebar .tms-loader{left:0}}@media (prefers-reduced-motion:reduce){.tms-loader .bar i{animation-duration:2.4s}}';var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);document.body.classList.add('tms-loading');var L=document.createElement('div');L.className='tms-loader';L.setAttribute('role','status');L.innerHTML='<div class="bx"><div class="t">'+(id?'Memuat data…':'Loading data…')+'</div><div class="bar"><i></i></div><div class="s"></div></div>';document.body.appendChild(L);var sub=L.querySelector('.s');var t1=setTimeout(function(){sub.textContent=id?'Sebentar lagi…':'Almost there…'},3500);var t2=setTimeout(function(){sub.textContent=id?'Lebih lama dari biasanya. Cek koneksi, lalu refresh kalau tidak kunjung muncul.':'Taking longer than usual. Check your connection, then refresh if nothing appears.'},15000);window.tmsReady=window.appReady=function(){window.__tmsReady=true;check()};function ready(){var g=document.getElementById('gate'),gt=document.getElementById('gateTitle');if(window.__tmsReady)return true;if(g&&g.style.display!=='none'&&gt&&gt.textContent.trim()&&!/^(loading|memuat)/i.test(gt.textContent.trim()))return true;return false}var mo;function check(){if(!ready())return;mo&&mo.disconnect();clearTimeout(t1);clearTimeout(t2);document.body.classList.remove('tms-loading');L.classList.add('out');setTimeout(function(){L.remove()},380)}mo=new MutationObserver(check);mo.observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['style','class'],characterData:true});})();</script>
+
+<div id="gate" class="locked-state" style="display:none;">
+  <p class="text-h2" id="gateTitle" style="margin-bottom:8px;">Loading...</p>
+  <p class="text-sub" id="gateSub"></p>
+</div>
+
+<div id="appShell" style="display:none;">
+  <div class="topbar">
+    <div style="display:flex; align-items:center; gap:16px;">
+      <a href="index.html" class="sidebar-logo" style="margin:0; text-decoration:none;">anteraja LMS</a>
+    </div>
+    <div class="user-chip"><img class="avatar" id="userAvatar" src=""><span id="userName"></span></div>
+  </div>
+  <div class="wrap wide">
+    <div class="page-head"><h1 class="text-h1" style="margin:0;">Program Monitoring</h1>
+      <div class="acts"><select id="progSel" style="min-width:280px;"></select><a class="btn btn-outline btn-sm" id="editLink" href="#">Edit Program</a></div></div>
+    <div id="noProg" style="display:none;" class="empty-state"><p>No programs yet. Create one in <a href="program-builder.html">Program Builder</a>.</p></div>
+    <div id="main">
+      <div class="kpis">
+        <div class="kpi"><div class="n" id="kAct">-</div><div class="l">Active Participants</div><div class="s" id="kActS"></div></div>
+        <div class="kpi"><div class="n" id="kDone">-</div><div class="l">Completed</div><div class="s" id="kDoneS"></div></div>
+        <div class="kpi"><div class="n" id="kReady">-</div><div class="l" id="kReadyL">Ready To Advance</div><div class="s" id="kReadyS"></div></div>
+        <div class="kpi"><div class="n" id="kOver">-</div><div class="l">Overdue Items</div><div class="s">Across active participants</div></div>
+      </div>
+      <div class="panel" style="margin-bottom:16px;" id="distPanel"><div class="panel-head"><h3 class="text-h2" style="margin:0;" id="distTitle">Participants Per Stage</h3></div><div class="dist" id="dist"></div></div>
+      <div class="panel">
+        <div class="tools"><button class="btn btn-primary btn-sm" id="syncBtn">Sync Participants</button><button class="btn btn-outline btn-sm" id="addBtn">+ Add Participants</button>
+          <span style="flex:1"></span><select id="fStage"></select><select id="fStatus"><option value="">All statuses</option><option value="active">Active</option><option value="ready">Ready to advance</option><option value="overdue">Has overdue items</option><option value="pending">Registration pending</option><option value="completed">Completed</option><option value="withdrawn">Withdrawn</option></select>
+          <input type="text" id="fQ" placeholder="Search name / NIK / location" style="width:220px;"><button class="btn btn-outline btn-sm" id="expBtn">Export</button></div>
+        <table class="t"><thead><tr><th>Participant</th><th>Location</th><th id="thStage">Stage</th><th>Progress</th><th>Status</th><th>Started</th></tr></thead><tbody id="tb"></tbody></table>
+        <div class="muted" id="tbMore" style="padding:12px 20px;"></div>
+      </div>
+    </div>
+
+    <div class="modal-bg" id="mdl"><div class="modal"><div class="modal-h"><h3 id="mdlT"></h3><button class="icon-btn" id="mdlX">×</button></div><div class="modal-b" id="mdlB"></div><div class="modal-f" id="mdlF"></div></div></div>
+
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script type="module">
+  import { onAuth, ensureUserProfile } from './firebase-shared.js';
+  const F = id => document.getElementById(id);
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const toast = msg => { const t = F('toast'); t.textContent = msg; t.style.display = 'block'; clearTimeout(toast._t); toast._t = setTimeout(() => t.style.display = 'none', 3200); };
+  function showErr(msg){ let b = document.getElementById('pgErr'); if(!b){ b = document.createElement('div'); b.id = 'pgErr'; b.style.cssText = 'background:#FEF2F2;border:1px solid #FCA5A5;color:#991B1B;border-radius:12px;padding:12px 16px;margin-bottom:16px;font-size:13px;'; document.querySelector('#appShell .wrap')?.prepend(b); } b.textContent = msg; }
+  import { db } from './firebase-shared.js';
+  import { collection, getDocs, doc, setDoc, updateDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/12.16.0/firebase-firestore.js";
+  import { normProgram, computeEnrollment, buildCtx, newEnrollment, matchesRule, isActiveEmp, enrollId, viewerEmailsFor, ST, ST_LABEL, ITEM_TYPES, todayISO } from './program-engine.js?v=20261201a';
+  import { moveStage, setStatus, autoRoster } from './program-actions.js?v=20261201a';
+
+  let me, programs = [], prog = null, P = null, enrolls = [], records = [], emps = [], empByNik = {}, raw = {}, uidOfEmail = {}, rows = [], openNik = null;
+  const grab = async name => { try{ const s = await getDocs(collection(db, name)); const o = []; s.forEach(d => o.push({ _id: d.id, id: d.id, ...d.data() })); return o; } catch(err){ console.error('Gagal baca', name, err.code, err.message); showErr(`Could not read ${name}: ${err.code || err.message}. If it says permission-denied, publish the latest Firestore rules.`); return []; } };
+  const L = () => P.tahapLabel || 'Stage';
+  const stName = i => P.stages[i]?.nama || `${L()} ${i + 1}`;
+  const stCls = { done: 'g', review: 'b', revise: 'a', failed: 'r', progress: 'b', todo: 'x', locked: 'x' };
+
+  function compute(){
+    rows = enrolls.filter(e => e.programId === prog.id).map(en => {
+      const ctx = buildCtx(raw, en, uidOfEmail);
+      const c = computeEnrollment(P, en, records.filter(r => r.enrollId === enrollId(en.programId, en.nik)), ctx);
+      return { en, c, emp: empByNik[en.nik] };
+    }).sort((a, b) => String(a.en.nama).localeCompare(String(b.en.nama)));
+  }
+  const statusOf = r => r.en.status !== 'active' ? r.en.status : r.c.complete ? 'complete' : r.c.ready ? 'ready' : 'active';
+  function statusPill(r){
+    const s = statusOf(r);
+    return { active: '<span class="pill b">Active</span>', ready: `<span class="pill a">${P.roles.approver === 'auto' ? 'Advancing' : 'Ready to advance'}</span>`, complete: '<span class="pill a">All done — to complete</span>', completed: '<span class="pill g">Completed</span>', pending: '<span class="pill a">Registration pending</span>', withdrawn: '<span class="pill x">Withdrawn</span>' }[s] || esc(s);
+  }
+  function render(){
+    const act = rows.filter(r => r.en.status === 'active');
+    F('kAct').textContent = act.length; F('kActS').textContent = `${rows.length} enrolled in total`;
+    F('kDone').textContent = rows.filter(r => r.en.status === 'completed').length; F('kDoneS').textContent = P.stageMode === 'condition' ? `Finished the last ${L().toLowerCase()}` : 'All required items done';
+    F('kReadyL').textContent = P.stageMode === 'condition' ? `Ready For Next ${L()}` : 'Ready To Complete';
+    F('kReady').textContent = act.filter(r => r.c.ready || r.c.complete).length; F('kReadyS').textContent = P.stageMode === 'condition' ? (P.roles.approver === 'auto' ? 'Moved automatically' : `Awaiting approval (${P.roles.approver === 'atasan' ? 'supervisor' : 'PIC'})`) : 'Mark them as completed';
+    F('kOver').textContent = act.reduce((n, r) => n + r.c.overdue, 0);
+    F('distPanel').style.display = P.stageMode === 'flat' ? 'none' : ''; F('distTitle').textContent = `Participants Per ${L()}`; F('thStage').textContent = P.stageMode === 'flat' ? 'Items' : L();
+    F('dist').innerHTML = P.stages.map((s, i) => `<div class="d"><b>${act.filter(r => r.c.cur === i).length}</b><span>${esc(stName(i))}</span></div>`).join('') + `<div class="d"><b>${rows.filter(r => r.en.status === 'completed').length}</b><span>Completed</span></div>`;
+    const fs = F('fStage').value, fst = F('fStatus').value, q = F('fQ').value.trim().toLowerCase();
+    const view = rows.filter(r => (fs === '' || (r.en.status === 'active' && String(r.c.cur) === fs)) && (!fst || (fst === 'ready' ? r.en.status === 'active' && (r.c.ready || r.c.complete) : fst === 'overdue' ? r.en.status === 'active' && r.c.overdue > 0 : r.en.status === fst))
+      && (!q || [r.en.nama, r.en.nik, r.en.lokasi].some(x => String(x || '').toLowerCase().includes(q))));
+    F('tb').innerHTML = view.slice(0, 300).map(r => `<tr class="row ${openNik === r.en.nik ? 'open' : ''}" data-nik="${esc(r.en.nik)}"><td><b>${esc(r.en.nama)}</b><div class="muted">${esc(r.en.nik)} · ${esc(r.en.jabatan || '')}</div></td><td>${esc(r.en.lokasi || '-')}</td>
+      <td>${P.stageMode === 'flat' ? `${r.c.stages[0].wajibDone}/${r.c.stages[0].wajib} required` : esc(stName(r.c.cur))}${P.stageMode === 'condition' && r.en.status === 'active' ? `<div class="muted">${r.c.daysInStage} days in ${esc(L().toLowerCase())}</div>` : ''}</td>
+      <td><div class="bar"><div class="trk"><i style="width:${r.c.progress}%"></i></div><b>${r.c.progress}%</b></div>${r.c.overdue && r.en.status === 'active' ? `<div class="muted" style="color:#B91C1C;">${r.c.overdue} overdue</div>` : ''}</td>
+      <td>${statusPill(r)}</td><td class="muted">${esc(r.en.startDate || '')}</td></tr>` + (openNik === r.en.nik ? detail(r) : '')).join('')
+      || `<tr><td colspan="6" class="muted" style="padding:20px 12px;">${rows.length ? 'No participants match.' : (P.enroll.mode === 'rule' ? 'No participants yet. Click <b>Sync Participants</b> to enrol everyone matching the rule.' : P.enroll.mode === 'self' ? 'No registrations yet. Participants register from "Program Saya" once the program is Active.' : 'No participants yet. Click <b>+ Add Participants</b>.')}</td></tr>`;
+    F('tbMore').textContent = view.length > 300 ? `Showing 300 of ${view.length}. Use the filters to narrow down.` : `${view.length} participants`;
+    F('tb').querySelectorAll('tr.row').forEach(tr => tr.addEventListener('click', () => { openNik = openNik === tr.dataset.nik ? null : tr.dataset.nik; render(); }));
+    bindDetail();
+  }
+  function detail(r){
+    const c = r.c;
+    const stages = c.stages.filter(s => P.stageMode !== 'condition' || s.idx <= c.cur);
+    return `<tr class="det"><td colspan="6">${stages.map(s => `<div class="stg">${P.stageMode === 'flat' ? '' : `<h5>${esc(stName(s.idx))} · ${s.wajibDone}/${s.wajib} required done</h5>`}${s.items.map(o => `<div class="it"><span><b>${esc(o.item.judul || raw.modById[o.item.moduleId]?.judul || '-')}</b> <span class="muted">${esc(ITEM_TYPES[o.item.tipe]?.label || '')}${o.item.wajib ? '' : ' · optional'}</span></span>
+        <span><span class="pill ${stCls[o.st] || 'x'}">${esc(ST_LABEL[o.st])}</span>${o.overdue ? ' <span class="pill r">Overdue</span>' : ''}</span><span class="muted">${esc([o.note, o.count != null ? `${o.count}/${o.need} sessions` : '', o.score != null && o.item.tipe === 'assessment' ? `score ${o.score}` : '', o.due ? `due ${o.due}` : ''].filter(Boolean).join(' · '))}</span></div>`).join('') || '<div class="muted">No items.</div>'}</div>`).join('')}
+      <div class="acts2" data-nik="${esc(r.en.nik)}">
+        ${r.en.status === 'pending' ? '<button class="btn btn-primary btn-sm" data-a="approveReg">Approve Registration</button><button class="btn btn-outline btn-sm" data-a="rejectReg">Reject</button>' : ''}
+        ${r.en.status === 'active' && P.stageMode === 'condition' && c.cur < P.stages.length - 1 ? `<button class="btn ${c.ready ? 'btn-primary' : 'btn-outline'} btn-sm" data-a="next">Move to ${esc(stName(c.cur + 1))}</button>` : ''}
+        ${r.en.status === 'active' && P.stageMode === 'condition' ? `<select data-to>${P.stages.map((s, i) => `<option value="${i}" ${i === c.cur ? 'selected' : ''}>${esc(stName(i))}</option>`).join('')}</select><button class="btn btn-outline btn-sm" data-a="moveTo">Set ${esc(L().toLowerCase())}</button>` : ''}
+        ${r.en.status === 'active' ? `<button class="btn ${c.complete ? 'btn-primary' : 'btn-outline'} btn-sm" data-a="complete">Mark Completed</button><button class="btn btn-outline btn-sm" data-a="withdraw">Withdraw</button>` : ''}
+        ${['completed', 'withdrawn'].includes(r.en.status) ? '<button class="btn btn-outline btn-sm" data-a="reactivate">Reactivate</button>' : ''}
+        <span class="muted">${(r.en.history || []).slice(-3).map(h => `${h.at} ${h.aksi}${h.catatan ? ' (' + h.catatan + ')' : ''}`).map(esc).join(' · ')}</span></div></td></tr>`;
+  }
+  function bindDetail(){
+    document.querySelectorAll('.acts2 [data-a]').forEach(b => b.addEventListener('click', async e => {
+      e.stopPropagation();
+      const r = rows.find(x => x.en.nik === b.closest('.acts2').dataset.nik), a = b.dataset.a;
+      const need = (msg, req = false) => { const v = prompt(msg); if(v === null) return null; if(req && !v.trim()){ toast('A reason is required.'); return null; } return v.trim(); };
+      try{
+        if(a === 'next'){ let note = ''; if(!r.c.ready){ note = need(`Requirements of ${stName(r.c.cur)} are not complete yet. Reason for moving anyway:`, true); if(note === null) return; }
+          await moveStage(P, r.en, r.c.cur + 1, me.email, note); toast(`${r.en.nama} moved to ${stName(r.c.cur + 1)}.`); }
+        if(a === 'moveTo'){ const to = Number(b.parentElement.querySelector('[data-to]').value); if(to === r.c.cur) return; const note = need(`Reason for moving ${r.en.nama} to ${stName(to)}:`, true); if(note === null) return; await moveStage(P, r.en, to, me.email, note, to < r.c.cur ? 'turun' : 'naik'); toast('Stage updated.'); }
+        if(a === 'complete'){ let note = ''; if(!r.c.complete){ note = need('Not all required items are done. Reason for completing anyway:', true); if(note === null) return; } await setStatus(r.en, 'completed', me.email, note); toast(`${r.en.nama} completed the program.`); }
+        if(a === 'withdraw'){ const note = need(`Reason for withdrawing ${r.en.nama}:`, true); if(note === null) return; await setStatus(r.en, 'withdrawn', me.email, note); toast('Participant withdrawn.'); }
+        if(a === 'reactivate'){ await setStatus(r.en, 'active', me.email, 'reactivated'); toast('Participant reactivated.'); }
+        if(a === 'approveReg'){ if(r.emp){ const fix = { viewerEmails: viewerEmailsFor(r.emp, P, empByNik), atasanNik: r.emp.atasanNik || '', atasanEmail: String(empByNik[r.emp.atasanNik]?.email || '').toLowerCase() }; await updateDoc(doc(db, 'programEnroll', enrollId(prog.id, r.en.nik)), fix); Object.assign(r.en, fix); }
+          await setStatus(r.en, 'active', me.email, 'registration approved'); await autoRoster(P, r.en, 0, raw.roster).catch(() => 0); toast('Registration approved.'); }
+        if(a === 'rejectReg'){ const note = need('Reason (shown to the employee):', true); if(note === null) return; await setStatus(r.en, 'withdrawn', me.email, note); toast('Registration rejected.'); }
+        compute(); render();
+      } catch(err){ console.error('Aksi peserta gagal', err.code, err.message); toast('Failed: ' + err.message); }
+    }));
+  }
+
+  /* ===== Pendaftaran ===== */
+  const modal = (title, bodyHtml, foot) => { F('mdlT').textContent = title; F('mdlB').innerHTML = bodyHtml; F('mdlF').innerHTML = foot; F('mdl').classList.add('open'); };
+  const closeModal = () => F('mdl').classList.remove('open');
+  async function enrollMany(list, status = 'active'){
+    let n = 0;
+    for(const e of list){
+      const en = newEnrollment(P, prog.id, e, empByNik, null, status, me.email);
+      await setDoc(doc(db, 'programEnroll', enrollId(prog.id, e.nik)), { ...en, createdAt: serverTimestamp(), createdBy: me.email });
+      enrolls.push(en); if(status === 'active') await autoRoster(P, en, 0, raw.roster).catch(err => console.warn('roster', err.message)); n++;
+    }
+    return n;
+  }
+  function syncDlg(){
+    if(P.enroll.mode !== 'rule') return toast('This program does not use automatic enrolment. Use + Add Participants.');
+    const has = new Set(enrolls.filter(e => e.programId === prog.id).map(e => e.nik));
+    const fresh = emps.filter(e => isActiveEmp(e) && matchesRule(e, P.enroll.rule) && !has.has(e.nik));
+    const gone = rows.filter(r => r.en.status === 'active' && (!r.emp || !isActiveEmp(r.emp)));
+    modal('Sync Participants', `<div><b>${fresh.length}</b> employees match the rule and are not enrolled yet.</div>${fresh.length ? `<ul>${fresh.slice(0, 50).map(e => `<li>${esc(e.nama)} · ${esc(e.nik)} · ${esc(e.lokasi || e.divisi || '')}</li>`).join('')}${fresh.length > 50 ? `<li>… +${fresh.length - 50} more</li>` : ''}</ul>` : ''}
+      <div><b>${gone.length}</b> active participants are no longer active employees (resigned) and will be withdrawn.</div>`,
+      `<button class="btn btn-outline btn-sm" id="mC">Cancel</button><button class="btn btn-primary btn-sm" id="mOk" ${fresh.length || gone.length ? '' : 'disabled'}>Sync</button>`);
+    F('mC').onclick = closeModal;
+    F('mOk').onclick = async () => { try{ F('mOk').disabled = true; const n = await enrollMany(fresh); for(const r of gone) await setStatus(r.en, 'withdrawn', me.email, 'no longer an active employee'); closeModal(); compute(); render(); toast(`${n} enrolled, ${gone.length} withdrawn.`); } catch(err){ console.error('Sync gagal', err); toast('Sync failed: ' + err.message); F('mOk').disabled = false; } };
+  }
+  function addDlg(){
+    const has = new Set(enrolls.filter(e => e.programId === prog.id).map(e => e.nik));
+    modal('Add Participants', `<div class="fl"><label class="muted">Search employee</label><input type="text" id="aQ" list="aL" placeholder="Name or NIK"><datalist id="aL">${emps.filter(e => isActiveEmp(e) && !has.has(e.nik)).map(e => `<option value="${esc(e.nama + ' (' + e.nik + ')')}">`).join('')}</datalist></div>
+      <div class="fl"><label class="muted">…or paste NIKs (one per line / comma separated)</label><textarea id="aN" rows="4" placeholder="K001&#10;K002"></textarea></div><div id="aR" class="muted"></div>`,
+      `<button class="btn btn-outline btn-sm" id="mC">Cancel</button><button class="btn btn-primary btn-sm" id="mOk">Add</button>`);
+    F('mC').onclick = closeModal;
+    F('mOk').onclick = async () => {
+      const niks = new Set(F('aN').value.split(/[\s,;]+/).map(x => x.trim()).filter(Boolean));
+      const m = F('aQ').value.match(/\(([^)]+)\)\s*$/); if(m) niks.add(m[1]);
+      const ok = [], bad = [], dup = [];
+      niks.forEach(n => { const e = empByNik[n]; if(!e || !isActiveEmp(e)) bad.push(n); else if(has.has(n)) dup.push(n); else ok.push(e); });
+      if(!ok.length){ F('aR').innerHTML = `Nothing to add.${bad.length ? ` Not found / not active: ${esc(bad.join(', '))}.` : ''}${dup.length ? ` Already enrolled: ${esc(dup.join(', '))}.` : ''}`; return; }
+      try{ F('mOk').disabled = true; const n = await enrollMany(ok); closeModal(); compute(); render(); toast(`${n} participants added.${bad.length ? ` ${bad.length} NIK not found.` : ''}`); }
+      catch(err){ console.error('Tambah peserta gagal', err); toast('Failed: ' + err.message); F('mOk').disabled = false; }
+    };
+  }
+  async function autoAdvance(){
+    // approver = otomatis: pindahkan peserta yang sudah memenuhi syarat
+    if(P.stageMode !== 'condition' || P.roles.approver !== 'auto') return 0;
+    let n = 0; for(const r of rows.filter(r => r.en.status === 'active' && r.c.ready)){ await moveStage(P, r.en, r.c.cur + 1, 'system', 'requirements met'); n++; }
+    if(n) compute(); return n;
+  }
+  function exportX(){
+    const out = [['NIK', 'Nama', 'Jabatan', 'Lokasi', 'Status', L(), 'Progres %', 'Item', 'Tipe', 'Wajib', 'Status Item', 'Keterangan', 'Tenggat']];
+    rows.forEach(r => r.c.stages.forEach(s => s.items.forEach(o => out.push([r.en.nik, r.en.nama, r.en.jabatan, r.en.lokasi, r.en.status, stName(r.c.cur), r.c.progress, o.item.judul || raw.modById[o.item.moduleId]?.judul || '', ITEM_TYPES[o.item.tipe]?.label, o.item.wajib ? 'Ya' : 'Tidak', ST_LABEL[o.st] + (s.idx > r.c.cur && P.stageMode === 'condition' ? ' (next stage)' : ''), o.note || '', o.due || '']))));
+    if(out.length === 1) return toast('Nothing to export.');
+    const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(out), 'Progress'); XLSX.writeFile(wb, `program-${prog.id}.xlsx`);
+  }
+
+  async function load(){
+    P = normProgram(prog);
+    F('editLink').href = 'program-builder.html?id=' + encodeURIComponent(prog.id);
+    F('fStage').innerHTML = `<option value="">All ${esc(L().toLowerCase())}s</option>` + P.stages.map((s, i) => `<option value="${i}">${esc(stName(i))}</option>`).join('');
+    F('fStage').style.display = P.stageMode === 'flat' ? 'none' : '';
+    F('syncBtn').style.display = P.enroll.mode === 'rule' ? '' : 'none';
+    compute(); const n = await autoAdvance(); render(); if(n) toast(`${n} participants moved automatically.`);
+  }
+  async function init(profile){
+    me = profile;
+    let users, attempts, roster, attendance, sessions, progress, modules;
+    [programs, enrolls, records, emps, modules, attempts, roster, attendance, sessions, progress, users] = await Promise.all(['programs', 'programEnroll', 'programRecords', 'employees', 'modules', 'attempts', 'roster', 'attendanceLog', 'sessions', 'progress', 'users'].map(grab));
+    emps = emps.map(e => ({ ...e, nik: e.id })); emps.forEach(e => empByNik[e.nik] = e);
+    users.forEach(u => { if(u.email) uidOfEmail[String(u.email).toLowerCase()] = u.id; });
+    raw = { modules, attempts, roster, attendance, sessions, progress, modById: Object.fromEntries(modules.map(m => [m.id, m])) };
+    if(!programs.length){ F('main').style.display = 'none'; F('noProg').style.display = ''; F('progSel').style.display = 'none'; F('editLink').style.display = 'none'; return; }
+    programs.sort((a, b) => ({ active: 0, draft: 1, archived: 2 }[a.status] ?? 3) - ({ active: 0, draft: 1, archived: 2 }[b.status] ?? 3) || String(a.nama).localeCompare(String(b.nama)));
+    const want = new URLSearchParams(location.search).get('id');
+    prog = programs.find(p => p.id === want) || programs[0];
+    F('progSel').innerHTML = programs.map(p => `<option value="${esc(p.id)}">${esc(p.nama)}${p.status !== 'active' ? ` (${p.status})` : ''}</option>`).join(''); F('progSel').value = prog.id;
+    F('progSel').addEventListener('change', async () => { prog = programs.find(p => p.id === F('progSel').value); openNik = null; history.replaceState(null, '', 'program-monitor.html?id=' + encodeURIComponent(prog.id)); await load(); });
+    ['fStage', 'fStatus'].forEach(id => F(id).addEventListener('change', render)); F('fQ').addEventListener('input', render);
+    F('syncBtn').addEventListener('click', syncDlg); F('addBtn').addEventListener('click', addDlg); F('expBtn').addEventListener('click', exportX);
+    F('mdlX').addEventListener('click', closeModal); F('mdl').addEventListener('click', e => { if(e.target === F('mdl')) closeModal(); });
+    await load();
+  }
+
+  onAuth(async (user) => { try {
+    const gate = F('gate'), shell = F('appShell');
+    if(!user){ gate.style.display = 'block'; shell.style.display = 'none'; F('gateTitle').textContent = 'Please sign in'; F('gateSub').innerHTML = '<a href="index.html">Sign in here</a>.'; return; }
+    const profile = await ensureUserProfile(user);
+    if(!['admin'].includes(profile.role)){ gate.style.display = 'block'; shell.style.display = 'none'; F('gateTitle').textContent = 'Access denied'; F('gateSub').textContent = 'This page is for admins only.'; return; }
+    gate.style.display = 'none'; shell.style.display = 'block';
+    F('userAvatar').src = profile.photoURL || ''; F('userName').textContent = profile.displayName || user.email;
+    await init(profile, user);
+  } catch(err) { console.error('Program page error', err); showErr(("Something went wrong: ") + (err.message || err)); }
+  finally { window.appReady?.(); } });
+</script>
+<script type="module" src="./admin-shell.js?v=20261201a"></script>
+<script src="./lms-motion.js?v=20261109" defer></script>
+</body>
+</html>
