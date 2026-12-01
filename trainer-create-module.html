@@ -22,6 +22,20 @@
   .audio-row .audio-btn { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-control); padding: 5px 10px; font-size: 11px; cursor: pointer; }
   .audio-row audio { height: 28px; max-width: 160px; }
   .q-card { border: 1px solid var(--border); border-radius: var(--r-control); padding: 14px; margin-bottom: 12px; }
+  .q-card > textarea { width: 100%; margin-bottom: 4px; }
+  .q-no { width: 24px; height: 24px; border-radius: 99px; background: var(--pink); color: #fff; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; }
+  .q-type { font-weight: 700; font-size: 13px; }
+  .q-grade { font-size: 11px; color: var(--text-3); background: var(--surface-2); padding: 2px 8px; border-radius: 99px; }
+  .q-pts { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text-2); margin: 0; }
+  .q-pts input { width: 64px !important; flex: none !important; margin: 0 !important; padding: 5px 8px; }
+  .qt-modal { position: fixed; inset: 0; background: rgba(0,0,0,.35); z-index: 60; align-items: center; justify-content: center; padding: 16px; }
+  .qt-box { background: var(--surface); border-radius: var(--r-card); width: min(860px, 100%); max-height: 88vh; overflow: auto; padding: 20px; box-shadow: 0 20px 60px rgba(0,0,0,.2); }
+  .qt-top { display: flex; align-items: center; justify-content: space-between; }
+  .qt-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 8px; }
+  .qt-grp { grid-column: 1 / -1; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--text-2); margin-top: 10px; }
+  .qt-card { text-align: left; font: inherit; border: 1px solid var(--border); background: var(--surface); border-radius: var(--r-control); padding: 10px 12px; cursor: pointer; display: flex; flex-direction: column; gap: 3px; }
+  .qt-card:hover { border-color: var(--pink); background: var(--pink-bg); }
+  .qt-card b { font-size: 13px; } .qt-card span { font-size: 11.5px; color: var(--text-2); line-height: 1.4; }
   .q-head { display: flex; gap: 8px; margin-bottom: 10px; align-items: center; }
   .q-head select { margin-bottom: 0; flex: 0 0 160px; }
   .q-head input { margin-bottom: 0; flex: 1; }
@@ -45,7 +59,7 @@
 </style>
 <link rel="expect" href="#lms-nav-ready" blocking="render">
 </head>
-<body><script>/* sidebar LMS dari cache — inline supaya ikut paint pertama (tanpa kedip) */(function () { try { var c = JSON.parse(sessionStorage.getItem('lmsNavCache') || 'null'); if (!c || !c.html) return; var st = document.createElement('style'); st.id = 'lms-shell-css'; st.textContent = c.css; document.head.appendChild(st); var box = document.createElement('div'); box.innerHTML = c.html; var nav = box.firstElementChild; if (c.sig) nav.setAttribute('data-sig', c.sig); var cur = location.pathname.split('/').pop() || 'index.html'; nav.querySelectorAll('a.as-item').forEach(function (a) { a.classList.toggle('active', a.getAttribute('href') === cur); }); document.body.prepend(nav); document.body.classList.add('has-admin-sidebar'); } catch (e) {} })();</script><i id="lms-nav-ready" hidden></i><script>/* loading screen LMS — tampil sampai halaman siap (appShell muncul / gate berisi pesan) */(function(){var id=document.documentElement.lang==='id';/* cek versi: kalau browser masih menyimpan halaman versi lama, muat ulang sekali */var BUILD='20261201-103813';try{fetch('build.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=(v||'').trim();if(v&&v!==BUILD&&sessionStorage.getItem('tmsBuildReload')!==v){sessionStorage.setItem('tmsBuildReload',v);location.reload()}}).catch(function(){})}catch(e){}var css='body.tms-loading #gate{display:none!important}.tms-loader{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;z-index:36;transition:opacity .35s ease;background:rgba(246,246,250,.35);-webkit-backdrop-filter:blur(18px) saturate(1.1);backdrop-filter:blur(18px) saturate(1.1)}body.has-admin-sidebar .tms-loader{left:232px}.tms-loader.out{opacity:0;pointer-events:none}.tms-loader .bx{display:flex;flex-direction:column;align-items:center;gap:14px;padding:28px 34px;border-radius:20px;background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.7);box-shadow:0 12px 40px rgba(0,0,0,.08);min-width:240px}.tms-loader .t{font-weight:700;font-size:15px;color:#1d1d1f}.tms-loader .s{font-size:12.5px;color:#86868b;text-align:center;max-width:260px}.tms-loader .s:empty{display:none}.tms-loader .bar{width:200px;height:5px;border-radius:99px;background:rgba(230,0,122,.12);overflow:hidden}.tms-loader .bar i{display:block;width:40%;height:100%;border-radius:99px;background:#E6007A;animation:tmsBar 1.1s ease-in-out infinite}@keyframes tmsBar{0%{transform:translateX(-100%)}100%{transform:translateX(250%)}}@media (max-width:900px){body.has-admin-sidebar .tms-loader{left:0}}@media (prefers-reduced-motion:reduce){.tms-loader .bar i{animation-duration:2.4s}}';var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);document.body.classList.add('tms-loading');var L=document.createElement('div');L.className='tms-loader';L.setAttribute('role','status');L.innerHTML='<div class="bx"><div class="t">'+(id?'Memuat data…':'Loading data…')+'</div><div class="bar"><i></i></div><div class="s"></div></div>';document.body.appendChild(L);var sub=L.querySelector('.s');var t1=setTimeout(function(){sub.textContent=id?'Sebentar lagi…':'Almost there…'},3500);var t2=setTimeout(function(){sub.textContent=id?'Lebih lama dari biasanya. Cek koneksi, lalu refresh kalau tidak kunjung muncul.':'Taking longer than usual. Check your connection, then refresh if nothing appears.'},15000);window.tmsReady=window.appReady=function(){window.__tmsReady=true;check()};function ready(){var g=document.getElementById('gate'),gt=document.getElementById('gateTitle');if(window.__tmsReady)return true;if(g&&g.style.display!=='none'&&gt&&gt.textContent.trim()&&!/^(loading|memuat)/i.test(gt.textContent.trim()))return true;return false}var mo;function check(){if(!ready())return;mo&&mo.disconnect();clearTimeout(t1);clearTimeout(t2);document.body.classList.remove('tms-loading');L.classList.add('out');setTimeout(function(){L.remove()},380)}mo=new MutationObserver(check);mo.observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['style','class'],characterData:true});})();</script>
+<body><script>/* sidebar LMS dari cache — inline supaya ikut paint pertama (tanpa kedip) */(function () { try { var c = JSON.parse(sessionStorage.getItem('lmsNavCache') || 'null'); if (!c || !c.html) return; var st = document.createElement('style'); st.id = 'lms-shell-css'; st.textContent = c.css; document.head.appendChild(st); var box = document.createElement('div'); box.innerHTML = c.html; var nav = box.firstElementChild; if (c.sig) nav.setAttribute('data-sig', c.sig); var cur = location.pathname.split('/').pop() || 'index.html'; nav.querySelectorAll('a.as-item').forEach(function (a) { a.classList.toggle('active', a.getAttribute('href') === cur); }); document.body.prepend(nav); document.body.classList.add('has-admin-sidebar'); } catch (e) {} })();</script><i id="lms-nav-ready" hidden></i><script>/* loading screen LMS — tampil sampai halaman siap (appShell muncul / gate berisi pesan) */(function(){var id=document.documentElement.lang==='id';/* cek versi: kalau browser masih menyimpan halaman versi lama, muat ulang sekali */var BUILD='20261201-134459';try{fetch('build.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=(v||'').trim();if(v&&v!==BUILD&&sessionStorage.getItem('tmsBuildReload')!==v){sessionStorage.setItem('tmsBuildReload',v);location.reload()}}).catch(function(){})}catch(e){}var css='body.tms-loading #gate{display:none!important}.tms-loader{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;z-index:36;transition:opacity .35s ease;background:rgba(246,246,250,.35);-webkit-backdrop-filter:blur(18px) saturate(1.1);backdrop-filter:blur(18px) saturate(1.1)}body.has-admin-sidebar .tms-loader{left:232px}.tms-loader.out{opacity:0;pointer-events:none}.tms-loader .bx{display:flex;flex-direction:column;align-items:center;gap:14px;padding:28px 34px;border-radius:20px;background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.7);box-shadow:0 12px 40px rgba(0,0,0,.08);min-width:240px}.tms-loader .t{font-weight:700;font-size:15px;color:#1d1d1f}.tms-loader .s{font-size:12.5px;color:#86868b;text-align:center;max-width:260px}.tms-loader .s:empty{display:none}.tms-loader .bar{width:200px;height:5px;border-radius:99px;background:rgba(230,0,122,.12);overflow:hidden}.tms-loader .bar i{display:block;width:40%;height:100%;border-radius:99px;background:#E6007A;animation:tmsBar 1.1s ease-in-out infinite}@keyframes tmsBar{0%{transform:translateX(-100%)}100%{transform:translateX(250%)}}@media (max-width:900px){body.has-admin-sidebar .tms-loader{left:0}}@media (prefers-reduced-motion:reduce){.tms-loader .bar i{animation-duration:2.4s}}';var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);document.body.classList.add('tms-loading');var L=document.createElement('div');L.className='tms-loader';L.setAttribute('role','status');L.innerHTML='<div class="bx"><div class="t">'+(id?'Memuat data…':'Loading data…')+'</div><div class="bar"><i></i></div><div class="s"></div></div>';document.body.appendChild(L);var sub=L.querySelector('.s');var t1=setTimeout(function(){sub.textContent=id?'Sebentar lagi…':'Almost there…'},3500);var t2=setTimeout(function(){sub.textContent=id?'Lebih lama dari biasanya. Cek koneksi, lalu refresh kalau tidak kunjung muncul.':'Taking longer than usual. Check your connection, then refresh if nothing appears.'},15000);window.tmsReady=window.appReady=function(){window.__tmsReady=true;check()};function ready(){var g=document.getElementById('gate'),gt=document.getElementById('gateTitle');if(window.__tmsReady)return true;if(g&&g.style.display!=='none'&&gt&&gt.textContent.trim()&&!/^(loading|memuat)/i.test(gt.textContent.trim()))return true;return false}var mo;function check(){if(!ready())return;mo&&mo.disconnect();clearTimeout(t1);clearTimeout(t2);document.body.classList.remove('tms-loading');L.classList.add('out');setTimeout(function(){L.remove()},380)}mo=new MutationObserver(check);mo.observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['style','class'],characterData:true});})();</script>
 
 <div id="gate" class="locked-state" style="display:none;">
   <p class="text-h2" id="gateTitle" style="margin-bottom:8px;">Loading...</p>
@@ -172,10 +186,19 @@
 
 <div class="toast" id="toast"></div>
 
+<div id="qtModal" class="qt-modal" style="display:none;">
+  <div class="qt-box">
+    <div class="qt-top"><h2 class="text-h2" style="margin:0;">Choose Question Type</h2><button type="button" class="icon-btn" id="qtClose">✕</button></div>
+    <p class="text-meta" style="margin:4px 0 10px;">You can mix different types in one post-test.</p>
+    <div id="qtList" class="qt-list"></div>
+  </div>
+</div>
+
 <script type="module">
   import { auth, db, onAuth, ensureUserProfile } from './firebase-shared.js';
   import { iconSvg } from './lms-icons.js';
   import { KATEGORI_ORDER, escapeHtml } from './competency-shared.js?v=20261119b';
+  import * as QZ from './quiz-types.js?v=20261201a';
   import {
     collection, addDoc, doc, getDoc, updateDoc, serverTimestamp,
     query, where, getDocs, writeBatch
@@ -187,6 +210,7 @@
   import { getFunctions, httpsCallable } from "https://www.gstatic.com/firebasejs/12.16.0/firebase-functions.js";
 
   const storage = getStorage(getApps()[0]);
+  QZ.injectCss();
   const FORMS_BASE_URL = 'https://aryaputra1208-glitch.github.io/apusukabelajar/training-forms.html';
 
   const LEVEL_OPTIONS = ['Admin','Leader','Coordinator','Staff','Supervisor','Section Head','Department Head','AVP','VP','SVP'];
@@ -610,69 +634,58 @@
     }
   }
 
+  /* ===== Post-test: banyak tipe soal (quiz-types.js), boleh campur dalam satu set ===== */
   function renderQuestions(){
     const el = document.getElementById('questionList');
-    if(!questions.length){ el.innerHTML = `<p class="text-meta">No questions yet.</p>`; return; }
+    if(!questions.length){ el.innerHTML = `<p class="text-meta">No questions yet. Click <b>Add question</b> and pick a type.</p>`; return; }
     el.innerHTML = questions.map((q,i) => `
       <div class="q-card">
         <div class="q-head">
-          <select data-i="${i}" data-f="tipe">
-            <option value="multiple_choice" ${q.tipe==='multiple_choice'?'selected':''}>Multiple Choice</option>
-            <option value="likert" ${q.tipe==='likert'?'selected':''}>Scale 1-4</option>
-            <option value="free_text" ${q.tipe==='free_text'?'selected':''}>Text Answer</option>
-            <option value="file_upload" ${q.tipe==='file_upload'?'selected':''}>File Submission</option>
-          </select>
-          <input type="text" data-i="${i}" data-f="pertanyaan" value="${(q.pertanyaan||'').replace(/"/g,'&quot;')}" placeholder="Question text">
-          <button class="icon-btn tone-red" data-i="${i}" data-action="remove">${iconSvg('trash',{size:14})}</button>
+          <span class="q-no">${i+1}</span>
+          <span class="q-type">${QZ.typeLabel(q.tipe)}</span>
+          <span class="q-grade">${{auto:'Auto-graded',manual:'Graded by trainer',none:'Not scored'}[QZ.TYPE[q.tipe]?.grading]||''}</span>
+          <span style="flex:1"></span>
+          ${QZ.TYPE[q.tipe]?.grading === 'auto' ? `<label class="q-pts">Weight <input type="number" min="0" step="1" data-i="${i}" data-f="bobot" value="${q.bobot ?? 1}"></label>` : ''}
+          <button class="icon-btn" data-i="${i}" data-action="up" title="Move up" ${i===0?'disabled':''}><span style="display:inline-flex;transform:rotate(180deg)">${iconSvg('chevron-down',{size:14})}</span></button>
+          <button class="icon-btn" data-i="${i}" data-action="down" title="Move down" ${i===questions.length-1?'disabled':''}>${iconSvg('chevron-down',{size:14})}</button>
+          <button class="icon-btn tone-red" data-i="${i}" data-action="remove" title="Delete">${iconSvg('trash',{size:14})}</button>
         </div>
-        ${q.tipe === 'multiple_choice' ? `
-          <div id="opts-${i}">
-            ${(q.pilihan||[]).map((opt,oi) => `
-              <div class="opt-row">
-                <input type="radio" name="jawaban-${i}" data-i="${i}" data-oi="${oi}" data-f="jawabanBenar" ${q.jawabanBenar===opt?'checked':''}>
-                <input type="text" data-i="${i}" data-oi="${oi}" data-f="opsi" value="${opt.replace(/"/g,'&quot;')}" placeholder="Option ${oi+1}">
-                <button class="icon-btn" data-i="${i}" data-oi="${oi}" data-action="remove-opsi">${iconSvg('x',{size:13})}</button>
-              </div>`).join('')}
-            <span class="link-add" data-i="${i}" data-action="add-opsi">${iconSvg('plus',{size:12})} Add option</span>
-          </div>` : ''}
-        ${q.tipe === 'file_upload' ? `<p class="text-meta">Trainee uploads an answer file; you grade it manually.</p>` : ''}
+        <textarea data-i="${i}" data-f="pertanyaan" rows="2" placeholder="${['branching','sjt','chat'].includes(q.tipe)?'Instruction (optional)':'Question text'}">${(q.pertanyaan||'').replace(/</g,'&lt;')}</textarea>
+        <div class="qz-ed" id="qed-${i}"></div>
       </div>`).join('');
-
-    el.querySelectorAll('[data-f="tipe"]').forEach(sel => sel.addEventListener('change', e => {
-      const i = Number(e.target.dataset.i);
-      questions[i].tipe = e.target.value;
-      if(e.target.value === 'multiple_choice' && !questions[i].pilihan) questions[i].pilihan = ['Option 1','Option 2'];
+    questions.forEach((q,i) => QZ.mountEditor(document.getElementById(`qed-${i}`), q, { uploadImage }));
+    el.querySelectorAll('[data-f="pertanyaan"]').forEach(inp => inp.addEventListener('input', e => { questions[Number(e.target.dataset.i)].pertanyaan = e.target.value; }));
+    el.querySelectorAll('[data-f="bobot"]').forEach(inp => inp.addEventListener('input', e => { questions[Number(e.target.dataset.i)].bobot = e.target.value === '' ? 1 : Number(e.target.value); }));
+    el.querySelectorAll('[data-action]').forEach(btn => btn.addEventListener('click', e => {
+      const i = Number(e.currentTarget.dataset.i), a = e.currentTarget.dataset.action;
+      if(a === 'remove'){ if(!confirm('Delete question ' + (i+1) + '?')) return; questions.splice(i,1); }
+      if(a === 'up' && i > 0) [questions[i-1], questions[i]] = [questions[i], questions[i-1]];
+      if(a === 'down' && i < questions.length-1) [questions[i+1], questions[i]] = [questions[i], questions[i+1]];
       renderQuestions();
-    }));
-    el.querySelectorAll('[data-f="pertanyaan"]').forEach(inp => inp.addEventListener('input', e => {
-      questions[Number(e.target.dataset.i)].pertanyaan = e.target.value;
-    }));
-    el.querySelectorAll('[data-action="remove"]').forEach(btn => btn.addEventListener('click', e => {
-      questions.splice(Number(e.currentTarget.dataset.i),1); renderQuestions();
-    }));
-    el.querySelectorAll('[data-f="opsi"]').forEach(inp => inp.addEventListener('input', e => {
-      const i = Number(e.target.dataset.i), oi = Number(e.target.dataset.oi);
-      questions[i].pilihan[oi] = e.target.value;
-    }));
-    el.querySelectorAll('[data-f="jawabanBenar"]').forEach(radio => radio.addEventListener('change', e => {
-      const i = Number(e.target.dataset.i), oi = Number(e.target.dataset.oi);
-      questions[i].jawabanBenar = questions[i].pilihan[oi];
-    }));
-    el.querySelectorAll('[data-action="add-opsi"]').forEach(link => link.addEventListener('click', e => {
-      const i = Number(e.currentTarget.dataset.i);
-      questions[i].pilihan.push(`Option ${questions[i].pilihan.length+1}`);
-      renderQuestions();
-    }));
-    el.querySelectorAll('[data-action="remove-opsi"]').forEach(btn => btn.addEventListener('click', e => {
-      const i = Number(e.currentTarget.dataset.i), oi = Number(e.currentTarget.dataset.oi);
-      questions[i].pilihan.splice(oi,1); renderQuestions();
     }));
   }
-
-  document.getElementById('addQuestionBtn').addEventListener('click', () => {
-    questions.push({ tipe:'multiple_choice', pertanyaan:'', pilihan:['Option 1','Option 2'], jawabanBenar:'' });
-    renderQuestions();
+  async function uploadImage(file){
+    if(!/^image\//.test(file.type)) throw new Error('Please choose an image file.');
+    const r = ref(storage, `quiz-images/${currentUser.uid}/${Date.now()}_${file.name}`);
+    await uploadBytes(r, file); return await getDownloadURL(r);
+  }
+  function openTypePicker(){
+    const m = document.getElementById('qtModal');
+    let last = '';
+    document.getElementById('qtList').innerHTML = QZ.TYPES.map(t => {
+      let h = ''; if(t.group !== last){ h += `<div class="qt-grp">${QZ.GROUPS[t.group].en}</div>`; last = t.group; }
+      return h + `<button type="button" class="qt-card" data-t="${t.id}"><b>${t.en}</b><span>${t.desc}</span></button>`;
+    }).join('');
+    m.style.display = 'flex';
+  }
+  document.getElementById('qtList').addEventListener('click', e => {
+    const c = e.target.closest('.qt-card'); if(!c) return;
+    questions.push(QZ.blank(c.dataset.t)); document.getElementById('qtModal').style.display = 'none'; renderQuestions();
+    const cards = document.querySelectorAll('#questionList .q-card'); cards[cards.length-1]?.scrollIntoView({ behavior:'smooth', block:'center' });
   });
+  document.getElementById('qtClose').addEventListener('click', () => { document.getElementById('qtModal').style.display = 'none'; });
+  document.getElementById('qtModal').addEventListener('click', e => { if(e.target.id === 'qtModal') e.target.style.display = 'none'; });
+  document.getElementById('addQuestionBtn').addEventListener('click', openTypePicker);
 
   const dz = document.getElementById('materiDropzone');
   const fileInput = document.getElementById('materiFileInput');
@@ -739,7 +752,7 @@
     snap.forEach(d => batch.delete(d.ref));
     questions.forEach((qq, i) => {
       const ref = doc(collection(db, 'questions'));
-      batch.set(ref, { moduleId, urutan: i, ...qq });
+      batch.set(ref, { ...qq, moduleId, urutan: i });
     });
     await batch.commit();
   }
@@ -780,6 +793,10 @@
   async function saveModule(status){
     const judul = document.getElementById('mJudul').value.trim();
     if(!judul){ showToast('Module title is required.'); return; }
+    if(status === 'pending_approval'){
+      const bad = questions.map((q,i) => { const m = QZ.validate(q); return m ? `Q${i+1} (${QZ.typeLabel(q.tipe)}): ${m}` : ''; }).filter(Boolean);
+      if(bad.length){ showToast('Fix the post-test first — ' + bad[0] + (bad.length > 1 ? ` (+${bad.length-1} more)` : '')); document.querySelectorAll('#questionList .q-card')[Number(bad[0].match(/Q(\d+)/)[1])-1]?.scrollIntoView({behavior:'smooth', block:'center'}); return; }
+    }
     try{
       const data = collectModuleData(status);
       if(!moduleId){

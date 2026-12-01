@@ -29,7 +29,7 @@
   .trainer-name{ font-size:13px; font-weight:700; color:var(--pink); text-transform:uppercase; letter-spacing:.03em; margin-bottom:14px; padding-bottom:10px; border-bottom:1px solid var(--border); }
 </style>
 </head>
-<body><script>/* loading screen LMS — tampil sampai halaman siap (appShell muncul / gate berisi pesan) */(function(){var id=document.documentElement.lang==='id';/* cek versi: kalau browser masih menyimpan halaman versi lama, muat ulang sekali */var BUILD='20261201-103813';try{fetch('build.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=(v||'').trim();if(v&&v!==BUILD&&sessionStorage.getItem('tmsBuildReload')!==v){sessionStorage.setItem('tmsBuildReload',v);location.reload()}}).catch(function(){})}catch(e){}var css='body.tms-loading #gate{display:none!important}.tms-loader{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;z-index:36;transition:opacity .35s ease;background:rgba(246,246,250,.35);-webkit-backdrop-filter:blur(18px) saturate(1.1);backdrop-filter:blur(18px) saturate(1.1)}body.has-admin-sidebar .tms-loader{left:232px}.tms-loader.out{opacity:0;pointer-events:none}.tms-loader .bx{display:flex;flex-direction:column;align-items:center;gap:14px;padding:28px 34px;border-radius:20px;background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.7);box-shadow:0 12px 40px rgba(0,0,0,.08);min-width:240px}.tms-loader .t{font-weight:700;font-size:15px;color:#1d1d1f}.tms-loader .s{font-size:12.5px;color:#86868b;text-align:center;max-width:260px}.tms-loader .s:empty{display:none}.tms-loader .bar{width:200px;height:5px;border-radius:99px;background:rgba(230,0,122,.12);overflow:hidden}.tms-loader .bar i{display:block;width:40%;height:100%;border-radius:99px;background:#E6007A;animation:tmsBar 1.1s ease-in-out infinite}@keyframes tmsBar{0%{transform:translateX(-100%)}100%{transform:translateX(250%)}}@media (max-width:900px){body.has-admin-sidebar .tms-loader{left:0}}@media (prefers-reduced-motion:reduce){.tms-loader .bar i{animation-duration:2.4s}}';var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);document.body.classList.add('tms-loading');var L=document.createElement('div');L.className='tms-loader';L.setAttribute('role','status');L.innerHTML='<div class="bx"><div class="t">'+(id?'Memuat data…':'Loading data…')+'</div><div class="bar"><i></i></div><div class="s"></div></div>';document.body.appendChild(L);var sub=L.querySelector('.s');var t1=setTimeout(function(){sub.textContent=id?'Sebentar lagi…':'Almost there…'},3500);var t2=setTimeout(function(){sub.textContent=id?'Lebih lama dari biasanya. Cek koneksi, lalu refresh kalau tidak kunjung muncul.':'Taking longer than usual. Check your connection, then refresh if nothing appears.'},15000);window.tmsReady=window.appReady=function(){window.__tmsReady=true;check()};function ready(){var g=document.getElementById('gate'),gt=document.getElementById('gateTitle');if(window.__tmsReady)return true;if(g&&g.style.display!=='none'&&gt&&gt.textContent.trim()&&!/^(loading|memuat)/i.test(gt.textContent.trim()))return true;return false}var mo;function check(){if(!ready())return;mo&&mo.disconnect();clearTimeout(t1);clearTimeout(t2);document.body.classList.remove('tms-loading');L.classList.add('out');setTimeout(function(){L.remove()},380)}mo=new MutationObserver(check);mo.observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['style','class'],characterData:true});})();</script>
+<body><script>/* loading screen LMS — tampil sampai halaman siap (appShell muncul / gate berisi pesan) */(function(){var id=document.documentElement.lang==='id';/* cek versi: kalau browser masih menyimpan halaman versi lama, muat ulang sekali */var BUILD='20261201-134459';try{fetch('build.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=(v||'').trim();if(v&&v!==BUILD&&sessionStorage.getItem('tmsBuildReload')!==v){sessionStorage.setItem('tmsBuildReload',v);location.reload()}}).catch(function(){})}catch(e){}var css='body.tms-loading #gate{display:none!important}.tms-loader{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;z-index:36;transition:opacity .35s ease;background:rgba(246,246,250,.35);-webkit-backdrop-filter:blur(18px) saturate(1.1);backdrop-filter:blur(18px) saturate(1.1)}body.has-admin-sidebar .tms-loader{left:232px}.tms-loader.out{opacity:0;pointer-events:none}.tms-loader .bx{display:flex;flex-direction:column;align-items:center;gap:14px;padding:28px 34px;border-radius:20px;background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.7);box-shadow:0 12px 40px rgba(0,0,0,.08);min-width:240px}.tms-loader .t{font-weight:700;font-size:15px;color:#1d1d1f}.tms-loader .s{font-size:12.5px;color:#86868b;text-align:center;max-width:260px}.tms-loader .s:empty{display:none}.tms-loader .bar{width:200px;height:5px;border-radius:99px;background:rgba(230,0,122,.12);overflow:hidden}.tms-loader .bar i{display:block;width:40%;height:100%;border-radius:99px;background:#E6007A;animation:tmsBar 1.1s ease-in-out infinite}@keyframes tmsBar{0%{transform:translateX(-100%)}100%{transform:translateX(250%)}}@media (max-width:900px){body.has-admin-sidebar .tms-loader{left:0}}@media (prefers-reduced-motion:reduce){.tms-loader .bar i{animation-duration:2.4s}}';var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);document.body.classList.add('tms-loading');var L=document.createElement('div');L.className='tms-loader';L.setAttribute('role','status');L.innerHTML='<div class="bx"><div class="t">'+(id?'Memuat data…':'Loading data…')+'</div><div class="bar"><i></i></div><div class="s"></div></div>';document.body.appendChild(L);var sub=L.querySelector('.s');var t1=setTimeout(function(){sub.textContent=id?'Sebentar lagi…':'Almost there…'},3500);var t2=setTimeout(function(){sub.textContent=id?'Lebih lama dari biasanya. Cek koneksi, lalu refresh kalau tidak kunjung muncul.':'Taking longer than usual. Check your connection, then refresh if nothing appears.'},15000);window.tmsReady=window.appReady=function(){window.__tmsReady=true;check()};function ready(){var g=document.getElementById('gate'),gt=document.getElementById('gateTitle');if(window.__tmsReady)return true;if(g&&g.style.display!=='none'&&gt&&gt.textContent.trim()&&!/^(loading|memuat)/i.test(gt.textContent.trim()))return true;return false}var mo;function check(){if(!ready())return;mo&&mo.disconnect();clearTimeout(t1);clearTimeout(t2);document.body.classList.remove('tms-loading');L.classList.add('out');setTimeout(function(){L.remove()},380)}mo=new MutationObserver(check);mo.observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['style','class'],characterData:true});})();</script>
 <div class="wrap">
   <div class="logo">anteraja</div>
   <div class="training-title" id="trainingTitle"></div>
@@ -43,6 +43,8 @@
 
 <script type="module">
   import { auth, db, loginAnonymously } from './firebase-shared.js';
+  import * as QZ from './quiz-types.js?v=20261201a';
+  QZ.injectCss();
   import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.16.0/firebase-auth.js";
   import {
     doc, getDoc, collection, query, where, getDocs, addDoc, serverTimestamp
@@ -400,26 +402,35 @@
     const hasPost = postQuestions.length > 0;
     const csiStart = hasPost ? 1 : 0;
     const csiEnd = csiStart + trainers.length - 1;
-    if(hasPost && ptStep === 0){ app().innerHTML = renderPostQuestions(); bindPtEvents(); return; }
+    if(hasPost && ptStep === 0){ app().innerHTML = renderPostQuestions(); mountPostQuestions(); bindPtEvents(); return; }
     if(ptStep >= csiStart && ptStep <= csiEnd){ app().innerHTML = renderCsi(trainers[ptStep-csiStart]); bindPtEvents(); return; }
     app().innerHTML = renderReview(); bindSubmit();
   }
 
+  let ptEl = null, ptHandles = [];
+  function showMsg(t){ let el = document.getElementById('qzMsg'); if(!el){ el = document.createElement('div'); el.id = 'qzMsg'; el.style.cssText = 'position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#1A1A1A;color:#fff;padding:10px 16px;border-radius:10px;font-size:13px;z-index:99;max-width:90vw;text-align:center'; document.body.appendChild(el); } el.textContent = t; el.style.display = 'block'; clearTimeout(el._t); el._t = setTimeout(() => el.style.display = 'none', 3200); }
   function renderPostQuestions(){
     return `<div class="card">
       <h1 class="text-h1">Post-Test</h1>
       <p class="text-sub" style="margin-bottom:16px;">Halo ${peserta.nama} — jawab sesuai materi yang disampaikan</p>
-      ${postQuestions.map((q,i) => `
-        <div class="q-block">
-          <div class="text-meta" style="margin-bottom:4px;">Soal ${i+1} dari ${postQuestions.length}</div>
-          <div style="font-weight:600; font-size:15px; margin-bottom:10px;">${q.pertanyaan}</div>
-          ${q.tipe==='multiple_choice' ? (q.pilihan||[]).map(opt => `
-            <label class="opt ${postTestAnswers[i]===opt?'selected':''}" data-i="${i}" data-value="${opt.replace(/"/g,'&quot;')}">
-              <input type="radio" name="pt-${i}" ${postTestAnswers[i]===opt?'checked':''}><span>${opt}</span>
-            </label>`).join('') : `<textarea data-i="${i}" rows="3" placeholder="Jawaban Anda..."></textarea>`}
-        </div>`).join('')}
+      <div id="ptMount"></div>
       <button class="btn btn-primary" id="nextFromPT" style="width:100%;">Lanjut</button>
     </div>`;
+  }
+  // soal dipasang sekali supaya jawaban tidak hilang saat peserta bolak-balik langkah
+  function mountPostQuestions(){
+    if(!ptEl){
+      ptEl = document.createElement('div');
+      ptEl.innerHTML = postQuestions.map((q,i) => `
+        <div class="q-block" id="qb-${i}">
+          <div class="text-meta" style="margin-bottom:4px;">Soal ${i+1} dari ${postQuestions.length} · ${QZ.typeLabel(q.tipe, 'id')}</div>
+          ${q.pertanyaan ? `<div style="font-weight:600; font-size:15px; margin-bottom:10px;">${QZ.esc(q.pertanyaan)}</div>` : ''}
+          <div id="qm-${i}"></div>
+        </div>`).join('');
+      document.body.appendChild(ptEl); // sementara, supaya elemen ada di DOM saat dipasang
+      ptHandles = postQuestions.map((q,i) => QZ.mountQuestion(ptEl.querySelector(`#qm-${i}`), q, {}));
+    }
+    document.getElementById('ptMount').replaceWith(ptEl);
   }
   function renderCsi(trainer){
     return `<div class="card">
@@ -464,7 +475,10 @@
       document.querySelectorAll(`.scale-opt[data-trainer="${t}"][data-i="${i}"]`).forEach(o => o.classList.remove('selected'));
       el.classList.add('selected');
     }));
-    const nextPT = document.getElementById('nextFromPT'); if(nextPT) nextPT.addEventListener('click', () => { ptStep++; renderPtStep(); });
+    const nextPT = document.getElementById('nextFromPT'); if(nextPT) nextPT.addEventListener('click', () => {
+      const missing = postQuestions.map((q,i) => (q.tipe === 'file_upload' || ptHandles[i].complete()) ? null : i+1).filter(Boolean);
+      if(missing.length){ showMsg(`Soal ${missing.slice(0,5).join(', ')}${missing.length>5?'…':''} belum dijawab/diselesaikan.`); document.getElementById(`qb-${missing[0]-1}`)?.scrollIntoView({behavior:'smooth', block:'center'}); return; }
+      ptStep++; renderPtStep(); });
     const backPt = document.getElementById('backPt'); if(backPt) backPt.addEventListener('click', () => { ptStep--; renderPtStep(); });
     const nextPt = document.getElementById('nextPt'); if(nextPt) nextPt.addEventListener('click', () => { ptStep++; renderPtStep(); });
   }
@@ -474,13 +488,14 @@
       const btn = document.getElementById('submitBtn');
       btn.disabled = true; btn.textContent = 'Mengirim...';
       try{
-        let correct = 0, gradable = 0;
-        postQuestions.forEach((q,i) => { if(q.tipe==='multiple_choice'){ gradable++; if(postTestAnswers[i]===q.jawabanBenar) correct++; } });
-        const score = gradable ? Math.round((correct/gradable)*100) : null;
+        postTestAnswers = {};
+        postQuestions.forEach((q,i) => { const v = ptHandles[i] ? ptHandles[i].answer() : null; postTestAnswers[i] = v === undefined ? null : v; });
+        const sc = QZ.scoreAttempt(postQuestions, postQuestions.map((_,i) => postTestAnswers[i]));
+        const score = sc.score;
 
         const attemptPayload = {
           moduleId: trainingId, uid: currentUid, nama: peserta.nama, nik: peserta.nik,
-          score, answers: postTestAnswers, submittedAt: serverTimestamp(),
+          score, answers: postTestAnswers, gameScore: sc.gameScore, results: sc.results, submittedAt: serverTimestamp(),
         };
         console.log('Mengirim attempts:', attemptPayload, 'currentUid:', currentUid);
         try{
