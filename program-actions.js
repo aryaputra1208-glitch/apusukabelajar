@@ -1,7 +1,7 @@
 /* Aksi tulis bersama untuk Program (dipakai Monitoring, Perlu Ditinjau, Program Saya). */
 import { db } from './firebase-shared.js';
 import { collection, getDocs, doc, addDoc, updateDoc, query, where, serverTimestamp } from "https://www.gstatic.com/firebasejs/12.16.0/firebase-firestore.js";
-import { normProgram, todayISO, enrollId } from './program-engine.js?v=20261201a';
+import { normProgram, todayISO, enrollId } from './program-engine.js?v=20261202a';
 
 /** Pindah peserta ke tahap lain (naik/turun/manual). Kalau tahap terakhir sudah tuntas → status completed. */
 export async function moveStage(program, en, toIdx, by, catatan = '', aksi = 'naik') {

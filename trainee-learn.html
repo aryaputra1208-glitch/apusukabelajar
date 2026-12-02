@@ -35,7 +35,7 @@
   .file-row { display: flex; align-items: center; gap: 8px; font-size: 13px; padding: 8px 10px; background: var(--surface-2); border-radius: var(--r-control); margin-bottom: 6px; }
 </style>
 </head>
-<body><script>/* loading screen LMS — tampil sampai halaman siap (appShell muncul / gate berisi pesan) */(function(){var id=document.documentElement.lang==='id';/* cek versi: kalau browser masih menyimpan halaman versi lama, muat ulang sekali */var BUILD='20261201-134459';try{fetch('build.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=(v||'').trim();if(v&&v!==BUILD&&sessionStorage.getItem('tmsBuildReload')!==v){sessionStorage.setItem('tmsBuildReload',v);location.reload()}}).catch(function(){})}catch(e){}var css='body.tms-loading #gate{display:none!important}.tms-loader{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;z-index:36;transition:opacity .35s ease;background:rgba(246,246,250,.35);-webkit-backdrop-filter:blur(18px) saturate(1.1);backdrop-filter:blur(18px) saturate(1.1)}body.has-admin-sidebar .tms-loader{left:232px}.tms-loader.out{opacity:0;pointer-events:none}.tms-loader .bx{display:flex;flex-direction:column;align-items:center;gap:14px;padding:28px 34px;border-radius:20px;background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.7);box-shadow:0 12px 40px rgba(0,0,0,.08);min-width:240px}.tms-loader .t{font-weight:700;font-size:15px;color:#1d1d1f}.tms-loader .s{font-size:12.5px;color:#86868b;text-align:center;max-width:260px}.tms-loader .s:empty{display:none}.tms-loader .bar{width:200px;height:5px;border-radius:99px;background:rgba(230,0,122,.12);overflow:hidden}.tms-loader .bar i{display:block;width:40%;height:100%;border-radius:99px;background:#E6007A;animation:tmsBar 1.1s ease-in-out infinite}@keyframes tmsBar{0%{transform:translateX(-100%)}100%{transform:translateX(250%)}}@media (max-width:900px){body.has-admin-sidebar .tms-loader{left:0}}@media (prefers-reduced-motion:reduce){.tms-loader .bar i{animation-duration:2.4s}}';var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);document.body.classList.add('tms-loading');var L=document.createElement('div');L.className='tms-loader';L.setAttribute('role','status');L.innerHTML='<div class="bx"><div class="t">'+(id?'Memuat data…':'Loading data…')+'</div><div class="bar"><i></i></div><div class="s"></div></div>';document.body.appendChild(L);var sub=L.querySelector('.s');var t1=setTimeout(function(){sub.textContent=id?'Sebentar lagi…':'Almost there…'},3500);var t2=setTimeout(function(){sub.textContent=id?'Lebih lama dari biasanya. Cek koneksi, lalu refresh kalau tidak kunjung muncul.':'Taking longer than usual. Check your connection, then refresh if nothing appears.'},15000);window.tmsReady=window.appReady=function(){window.__tmsReady=true;check()};function ready(){var g=document.getElementById('gate'),gt=document.getElementById('gateTitle');if(window.__tmsReady)return true;if(g&&g.style.display!=='none'&&gt&&gt.textContent.trim()&&!/^(loading|memuat)/i.test(gt.textContent.trim()))return true;return false}var mo;function check(){if(!ready())return;mo&&mo.disconnect();clearTimeout(t1);clearTimeout(t2);document.body.classList.remove('tms-loading');L.classList.add('out');setTimeout(function(){L.remove()},380)}mo=new MutationObserver(check);mo.observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['style','class'],characterData:true});})();</script>
+<body><script>/* loading screen LMS — tampil sampai halaman siap (appShell muncul / gate berisi pesan) */(function(){var id=document.documentElement.lang==='id';/* cek versi: kalau browser masih menyimpan halaman versi lama, muat ulang sekali */var BUILD='20261202-104116';try{fetch('build.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=(v||'').trim();if(v&&v!==BUILD&&sessionStorage.getItem('tmsBuildReload')!==v){sessionStorage.setItem('tmsBuildReload',v);location.reload()}}).catch(function(){})}catch(e){}var css='body.tms-loading #gate{display:none!important}.tms-loader{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;z-index:36;transition:opacity .35s ease;background:rgba(246,246,250,.35);-webkit-backdrop-filter:blur(18px) saturate(1.1);backdrop-filter:blur(18px) saturate(1.1)}body.has-admin-sidebar .tms-loader{left:232px}.tms-loader.out{opacity:0;pointer-events:none}.tms-loader .bx{display:flex;flex-direction:column;align-items:center;gap:14px;padding:28px 34px;border-radius:20px;background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.7);box-shadow:0 12px 40px rgba(0,0,0,.08);min-width:240px}.tms-loader .t{font-weight:700;font-size:15px;color:#1d1d1f}.tms-loader .s{font-size:12.5px;color:#86868b;text-align:center;max-width:260px}.tms-loader .s:empty{display:none}.tms-loader .bar{width:200px;height:5px;border-radius:99px;background:rgba(230,0,122,.12);overflow:hidden}.tms-loader .bar i{display:block;width:40%;height:100%;border-radius:99px;background:#E6007A;animation:tmsBar 1.1s ease-in-out infinite}@keyframes tmsBar{0%{transform:translateX(-100%)}100%{transform:translateX(250%)}}@media (max-width:900px){body.has-admin-sidebar .tms-loader{left:0}}@media (prefers-reduced-motion:reduce){.tms-loader .bar i{animation-duration:2.4s}}';var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);document.body.classList.add('tms-loading');var L=document.createElement('div');L.className='tms-loader';L.setAttribute('role','status');L.innerHTML='<div class="bx"><div class="t">'+(id?'Memuat data…':'Loading data…')+'</div><div class="bar"><i></i></div><div class="s"></div></div>';document.body.appendChild(L);var sub=L.querySelector('.s');var t1=setTimeout(function(){sub.textContent=id?'Sebentar lagi…':'Almost there…'},3500);var t2=setTimeout(function(){sub.textContent=id?'Lebih lama dari biasanya. Cek koneksi, lalu refresh kalau tidak kunjung muncul.':'Taking longer than usual. Check your connection, then refresh if nothing appears.'},15000);window.tmsReady=window.appReady=function(){window.__tmsReady=true;check()};function ready(){var g=document.getElementById('gate'),gt=document.getElementById('gateTitle');if(window.__tmsReady)return true;if(g&&g.style.display!=='none'&&gt&&gt.textContent.trim()&&!/^(loading|memuat)/i.test(gt.textContent.trim()))return true;return false}var mo;function check(){if(!ready())return;mo&&mo.disconnect();clearTimeout(t1);clearTimeout(t2);document.body.classList.remove('tms-loading');L.classList.add('out');setTimeout(function(){L.remove()},380)}mo=new MutationObserver(check);mo.observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['style','class'],characterData:true});})();</script>
 
 <div id="gate" class="locked-state" style="display:none;">
   <p class="text-h2" id="gateTitle" style="margin-bottom:8px;">Memuat...</p>
@@ -66,7 +66,7 @@
 <script type="module">
   import { auth, db, onAuth, ensureUserProfile } from './firebase-shared.js';
   import { iconSvg } from './lms-icons.js';
-  import * as QZ from './quiz-types.js?v=20261201a';
+  import * as QZ from './quiz-types.js?v=20261202a';
   import {
     doc, getDoc, setDoc, collection, query, where, getDocs, addDoc, serverTimestamp
   } from "https://www.gstatic.com/firebasejs/12.16.0/firebase-firestore.js";
@@ -255,13 +255,15 @@
       document.getElementById('skipBtn').addEventListener('click', () => finishAttempt(null));
       return;
     }
-    box.innerHTML = `<div class="card"><h2 class="text-h2" style="margin-bottom:14px;">Post-Test</h2><div id="ptBody">${questions.map((q,i) => `
+    const isAsg = moduleData.evaluasi === 'assignment';
+    box.innerHTML = `<div class="card"><h2 class="text-h2" style="margin-bottom:14px;">${isAsg ? 'Tugas' : 'Post-Test'}</h2><div id="ptBody">${questions.map((q,i) => isAsg ? `
+      <div class="q-block" id="qb-${i}"><div id="qm-${i}"></div></div>` : `
       <div class="q-block" id="qb-${i}">
         <div class="q-num">Soal ${i+1} dari ${questions.length} · ${QZ.typeLabel(q.tipe, 'id')}</div>
         ${q.pertanyaan ? `<div class="q-title">${QZ.esc(q.pertanyaan)}</div>` : ''}
         <div id="qm-${i}"></div>
       </div>`).join('')}</div>
-      <button class="btn btn-primary" id="submitPtBtn" style="width:100%; margin-top:6px;">Kirim Jawaban</button></div>`;
+      <button class="btn btn-primary" id="submitPtBtn" style="width:100%; margin-top:6px;">${isAsg ? 'Kirim Tugas' : 'Kirim Jawaban'}</button></div>`;
     qHandles.forEach(h => h.destroy());
     qHandles = questions.map((q,i) => QZ.mountQuestion(document.getElementById(`qm-${i}`), q, {
       uploadFile: async (file) => {
@@ -273,7 +275,7 @@
     document.getElementById('submitPtBtn').addEventListener('click', async () => {
       const missing = questions.map((q,i) => qHandles[i].complete() ? null : i+1).filter(Boolean);
       if(missing.length){
-        showToast(`Soal ${missing.slice(0,5).join(', ')}${missing.length>5?'…':''} belum dijawab/diselesaikan.`);
+        showToast(isAsg ? 'Isi tugas Anda dulu (upload file, link, atau teks).' : `Soal ${missing.slice(0,5).join(', ')}${missing.length>5?'…':''} belum dijawab/diselesaikan.`);
         document.getElementById(`qb-${missing[0]-1}`).scrollIntoView({ behavior:'smooth', block:'center' });
         return;
       }
@@ -292,10 +294,18 @@
 
   async function finishAttempt(score){
     try{
-      await addDoc(collection(db, 'attempts'), {
+      const isAsg = moduleData.evaluasi === 'assignment';
+      const aRef = await addDoc(collection(db, 'attempts'), {
         moduleId, uid: currentUser.uid, nama: currentProfile.displayName, email: currentProfile.email,
-        score, answers, ...attemptExtra, submittedAt: serverTimestamp(),
+        score, answers, ...attemptExtra, ...(isAsg ? { evaluasi: 'assignment', status: 'submitted' } : {}), submittedAt: serverTimestamp(),
       });
+      if(isAsg){
+        const a = answers[0] || {};
+        await addDoc(collection(db, 'submissions'), {
+          moduleId, kind: 'assignment', attemptId: aRef.id, uid: currentUser.uid, nama: currentProfile.displayName, email: currentProfile.email,
+          files: a.files || [], link: a.link || '', text: a.text || '', score: null, submittedAt: serverTimestamp(),
+        });
+      }
       for(const i of Object.keys(uploadedFiles)){
         await addDoc(collection(db, 'submissions'), {
           moduleId, questionId: i, uid: currentUser.uid,
@@ -331,9 +341,9 @@
       <div class="card" style="text-align:center;">
         ${iconSvg('check',{size:32})}
         <p style="font-weight:700; font-size:16px; margin:12px 0 4px;">Selamat, ${currentProfile.displayName.split(' ')[0]}! Training selesai.</p>
-        ${score!=null ? `<p class="text-sub">Skor Post-Test Anda: <strong>${score}</strong></p>` : `<p class="text-sub">Jawaban Anda tersimpan.</p>`}
+        ${moduleData.evaluasi === 'assignment' ? `<p class="text-sub">Tugas Anda terkirim dan menunggu dinilai trainer.</p>` : score!=null ? `<p class="text-sub">Skor Post-Test Anda: <strong>${score}</strong></p>` : `<p class="text-sub">Jawaban Anda tersimpan.</p>`}
         ${attemptExtra.gameScore!=null ? `<p class="text-meta" style="margin-top:4px;">Poin game: ${attemptExtra.gameScore} (tidak memengaruhi skor)</p>` : ''}
-        ${questions.some(q => QZ.TYPE[q.tipe]?.grading === 'manual') ? `<p class="text-meta" style="margin-top:4px;">Sebagian jawaban akan dinilai trainer.</p>` : ''}
+        ${moduleData.evaluasi !== 'assignment' && questions.some(q => QZ.TYPE[q.tipe]?.grading === 'manual') ? `<p class="text-meta" style="margin-top:4px;">Sebagian jawaban akan dinilai trainer.</p>` : ''}
       </div>
       ${files.length ? `
       <div class="card" style="margin-top:14px; text-align:left;">
@@ -384,6 +394,7 @@
     questions = [];
     qSnap.forEach(d => questions.push(d.data()));
     questions.sort((a,b) => (a.urutan||0) - (b.urutan||0));
+    if(moduleData.evaluasi === 'assignment' && moduleData.assignment) questions = [{ ...moduleData.assignment, tipe: 'assignment' }];
 
     gate.style.display = 'none'; shell.style.display = 'block';
     document.getElementById('userAvatar').src = currentProfile.photoURL;

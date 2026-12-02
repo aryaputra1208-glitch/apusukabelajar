@@ -208,6 +208,7 @@ export function recommendModules(gaps, modules, emp) {
 export const PASSING_SCORE = 70;
 
 export function isPassed(attempt) {
+  if (attempt.evaluasi === 'assignment') return attempt.score != null && Number(attempt.score) >= PASSING_SCORE; // tugas: lulus setelah dinilai trainer
   return attempt.score == null || Number(attempt.score) >= PASSING_SCORE;
 }
 

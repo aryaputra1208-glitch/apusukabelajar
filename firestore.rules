@@ -81,6 +81,9 @@ service cloud.firestore {
 
     match /attempts/{attemptId} {
       allow create: if isSignedIn() && request.resource.data.uid == request.auth.uid;
+      // trainer/admin memberi nilai Post Assignment (hanya kolom nilai)
+      allow update: if isSignedIn() && myRole() in ['trainer', 'admin']
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['score', 'status', 'gradedBy', 'gradedAt']);
       allow read: if isSignedIn(); // termasuk anonim — trainee offline perlu cek status submit-nya sendiri via query by nik
     }
 

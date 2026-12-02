@@ -38,7 +38,9 @@ export const TYPES = [
   { id: 'file_upload', group: 'manual', en: 'Upload Evidence / Photo', idn: 'Upload Bukti / Foto', grading: 'manual', desc: 'Trainee uploads a file; trainer grades with a rubric checklist.' },
   { id: 'likert', group: 'manual', en: 'Scale 1-4', idn: 'Skala 1-4', grading: 'none', desc: 'Opinion / self-assessment. Not scored.' },
 ];
-export const TYPE = Object.fromEntries(TYPES.map(t => [t.id, t]));
+// Post Assignment: bukan tipe soal di picker, tapi pengganti post-test (disimpan di modules.assignment)
+export const ASSIGNMENT = { id: 'assignment', group: 'manual', en: 'Post Assignment', idn: 'Tugas', grading: 'manual', desc: 'A task the trainee works on and submits; graded by the trainer.' };
+export const TYPE = Object.fromEntries([...TYPES, ASSIGNMENT].map(t => [t.id, t]));
 export const typeLabel = (id, lang = 'en') => (TYPE[id] ? (lang === 'id' ? TYPE[id].idn : TYPE[id].en) : id);
 const GAME = new Set(['timed', 'escape', 'jeopardy', 'streak']);
 
@@ -79,6 +81,7 @@ export function blank(tipe) {
     free_text: () => {},
     file_upload: () => { b.data = { rubric: [] }; },
     likert: () => {},
+    assignment: () => { b.data = { lampiran: [], format: { file: true, link: false, text: false }, rubric: [] }; },
   };
   (D[tipe] || (() => {}))();
   return b;
@@ -163,6 +166,7 @@ export function isComplete(q, a) {
     case 'branching': case 'video': case 'chat': case 'timed': case 'escape': case 'jeopardy': case 'streak': return !!(a && a.done);
     case 'ordering': case 'ranking': return Array.isArray(a) && a.length > 0;
     case 'file_upload': return !!(a && a.url);
+    case 'assignment': return !!a && ((a.files || []).length > 0 || !!String(a.link || '').trim() || !!String(a.text || '').trim());
     default: return a != null && String(a).trim() !== '';
   }
 }
@@ -171,6 +175,7 @@ export function isComplete(q, a) {
 export function validate(q) {
   norm(q); const d = q.data; const filled = x => String(x ?? '').trim() !== '';
   const mcIt = (it) => filled(it.q) && (it.o || []).filter(filled).length >= 2 && filled((it.o || [])[it.a]);
+  if (q.tipe === 'assignment') return !filled(q.pertanyaan) ? 'write the task instructions' : !Object.values(d.format || {}).some(Boolean) ? 'choose at least one submission format' : '';
   if (!filled(q.pertanyaan) && !['branching', 'sjt', 'chat'].includes(q.tipe)) return 'question text is empty';
   switch (q.tipe) {
     case 'multiple_choice': return (q.pilihan || []).filter(filled).length < 2 ? 'needs at least 2 options' : !filled(q.jawabanBenar) ? 'no correct answer selected' : '';
@@ -215,6 +220,7 @@ export function summary(q) {
     case 'timed': case 'escape': case 'streak': return li(d.items.map(mc));
     case 'jeopardy': return li(d.cells.map(c => `${esc(d.categories[c.c])} · ${esc(d.values[c.v])}: ${mc(c)}`));
     case 'short_answer': return li(d.groups.map(g => `${esc(g.label)}: <small>${esc(g.any)}</small>`));
+    case 'assignment': return `<div style="white-space:pre-wrap;margin-bottom:6px">${esc(q.pertanyaan)}</div>${d.lampiran.length ? `Attachments: ${d.lampiran.map(f => `<a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.nama)}</a>`).join(', ')}<br>` : ''}Submit as: ${Object.entries(d.format).filter(([, v]) => v).map(([k]) => ({ file: 'file', link: 'link', text: 'text' }[k])).join(', ')}${d.rubric.length ? li(d.rubric.map(r => `${esc(r.item)} <small>(${esc(r.points)} pts)</small>`)) : ''}`;
     case 'file_upload': return d.rubric.length ? li(d.rubric.map(r => `${esc(r.item)} <small>(${esc(r.points)} pts)</small>`)) : 'Manual grading';
     default: return '';
   }
@@ -291,6 +297,18 @@ const ED = {
   free_text: () => HINT('Trainees write a free answer. Not included in the automatic score.'),
   file_upload: q => `${HINT('Trainees upload a file/photo; you grade it under Grade Submissions.')}${H('Rubric checklist (optional)')}${q.data.rubric.map((r, k) => `<div class="qz-row">${I(`data.rubric.${k}.item`, r.item, 'Criterion')}${N(`data.rubric.${k}.points`, r.points, 'Pts', 70)}${X('data.rubric', k)}</div>`).join('')}${ADD('data.rubric', { item: '', points: 1 }, 'Criterion')}`,
   likert: () => HINT('Trainees pick 1–4. Not scored.'),
+  assignment: q => { const f = q.data.format;
+    return `${H('Task instructions')}${TA('pertanyaan', q.pertanyaan, 'Describe the task: what to do, the expected output, the deadline, etc.', 5)}
+    ${H('Attachments for the trainee (template, brief, reference) — optional')}
+    ${q.data.lampiran.map((a, k) => `<div class="qz-row"><span class="qz-tx">📎 <a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.nama)}</a></span>${X('data.lampiran', k)}</div>`).join('')}
+    <label class="qz-add qz-up">Upload attachment<input type="file" data-uploadpush="data.lampiran" hidden></label>
+    ${H('Trainee submits as')}<div class="qz-row">
+      <label class="qz-pill"><input type="checkbox" data-p="data.format.file" ${f.file ? 'checked' : ''}> File upload</label>
+      <label class="qz-pill"><input type="checkbox" data-p="data.format.link" ${f.link ? 'checked' : ''}> Link</label>
+      <label class="qz-pill"><input type="checkbox" data-p="data.format.text" ${f.text ? 'checked' : ''}> Text answer</label></div>
+    ${HINT('Trainees can fill any of the chosen formats; at least one is required.')}
+    ${H('Rubric checklist for grading (optional)')}${q.data.rubric.map((r, k) => `<div class="qz-row">${I(`data.rubric.${k}.item`, r.item, 'Criterion')}${N(`data.rubric.${k}.points`, r.points, 'Pts', 70)}${X('data.rubric', k)}</div>`).join('')}${ADD('data.rubric', { item: '', points: 1 }, 'Criterion')}
+    ${HINT('The trainer grades it under Grade Submissions (0–100). That grade becomes the module score.')}`; },
 };
 
 /* perbarui label turunan tanpa render ulang (supaya fokus/klik tidak hilang) */
@@ -312,6 +330,8 @@ export function mountEditor(root, q, ctx = {}) {
     setP(q, p, v); refresh(root, q);
     if (q.tipe === 'fill_blank') { const pv = root.querySelector('.qz-prev'); if (pv) { const t = document.createElement('div'); t.innerHTML = ED.fill_blank(q); pv.replaceWith(t.querySelector('.qz-prev')); } } };
   root.onchange = async e => { const t = e.target;
+    if (t.dataset.uploadpush) { const f = t.files[0]; if (!f) return; const up = ctx.uploadFile || ctx.uploadImage; if (!up) { alert('Upload is not available here.'); return; }
+      t.closest('label').firstChild.textContent = 'Uploading…'; try { const url = await up(f); getP(q, t.dataset.uploadpush).push({ nama: f.name, url }); } catch (err) { alert('Upload failed: ' + err.message); } draw(); return; }
     if (t.dataset.upload) { const f = t.files[0]; if (!f) return; if (!ctx.uploadImage) { alert('Upload is not available here. Paste an image URL.'); return; }
       t.closest('label').firstChild.textContent = 'Uploading…'; try { setP(q, t.dataset.upload, await ctx.uploadImage(f)); } catch (err) { alert('Upload failed: ' + err.message); } draw(); return; }
     const p = t.dataset.p; if (!p) return;
@@ -503,6 +523,22 @@ const R = {
     b.querySelector('input').onchange = async e => { const f = e.target.files[0]; if (!f) return; const r = b.querySelector('.qz-upr');
       if (!ctx.uploadFile) { r.textContent = 'Upload tidak tersedia di halaman ini.'; return; } r.textContent = 'Mengupload…';
       try { st.a = await ctx.uploadFile(f); r.textContent = `✓ ${f.name} terupload.`; ch(); } catch (err) { r.textContent = 'Gagal upload: ' + err.message; } }; },
+  assignment: (b, q, st, ch, T, ctx) => { const d = q.data; const f = d.format || {}; st.a = { files: [], link: '', text: '' };
+    b.innerHTML = `<div class="qz-case qz-ins">${esc(q.pertanyaan)}</div>
+      ${d.lampiran.length ? `<div class="qz-lbl">Lampiran</div><div class="qz-att">${d.lampiran.map(a => `<a href="${esc(a.url)}" target="_blank" rel="noopener">📎 ${esc(a.nama)}</a>`).join('')}</div>` : ''}
+      ${d.rubric.length ? `<div class="qz-lbl">Kriteria penilaian</div><ul class="qz-sum" style="margin-bottom:10px">${d.rubric.map(r => `<li>${esc(r.item)}</li>`).join('')}</ul>` : ''}
+      <div class="qz-lbl" style="margin-top:6px">Kumpulkan tugas Anda</div>
+      ${f.file ? `<label class="qz-upl"><input type="file" multiple hidden><span>📤 Klik untuk upload file</span></label><div class="qz-upr"></div>` : ''}
+      ${f.link ? `<input type="url" class="qz-link" placeholder="Tempel link hasil tugas (Google Drive, OneDrive, dll)">` : ''}
+      ${f.text ? `<textarea rows="5" placeholder="Tulis jawaban / laporan tugas Anda…"></textarea>` : ''}`;
+    const fileIn = b.querySelector('input[type=file]'), res = b.querySelector('.qz-upr');
+    const list = () => { res.innerHTML = st.a.files.map((x, k) => `<div class="qz-row"><span class="qz-tx">✓ ${esc(x.nama)}</span><button type="button" class="qz-x" data-rm="${k}">✕</button></div>`).join(''); };
+    if (fileIn) { fileIn.onchange = async e => { const files = [...e.target.files]; if (!files.length) return; if (!ctx.uploadFile) { res.textContent = 'Upload tidak tersedia di halaman ini.'; return; }
+        res.insertAdjacentHTML('beforeend', '<div class="qz-hint">Mengupload…</div>');
+        try { for (const x of files) st.a.files.push(await ctx.uploadFile(x)); } catch (err) { alert('Gagal upload: ' + err.message); } fileIn.value = ''; list(); ch(); };
+      res.onclick = e => { const k = e.target.dataset.rm; if (k == null) return; st.a.files.splice(Number(k), 1); list(); ch(); }; }
+    const ln = b.querySelector('.qz-link'); if (ln) ln.oninput = () => { st.a.link = ln.value.trim(); ch(); };
+    const tx = b.querySelector('textarea'); if (tx) tx.oninput = () => { st.a.text = tx.value; ch(); }; },
 };
 
 /** Pasang satu soal untuk peserta. ctx: { uploadFile(file) → {url,nama}, onChange() } → { answer(), complete(), destroy() } */
@@ -567,6 +603,8 @@ const CSS = `
 .qz-hsed{position:relative;display:inline-block;max-width:100%;cursor:crosshair;line-height:0;border-radius:10px;overflow:hidden;margin-bottom:8px;touch-action:none}.qz-hsed img{max-width:100%;max-height:420px;display:block;user-select:none}.qz-zl{position:absolute;inset:0}
 .qz-zone{position:absolute;border:2px solid #16A34A;background:rgba(22,163,74,.18);border-radius:4px}.qz-zone span{position:absolute;left:3px;top:3px;background:#16A34A;color:#fff;font-size:11px;font-weight:700;line-height:1;padding:3px 5px;border-radius:4px}.qz-drawing{border-style:dashed}
 .qz-det summary{font-size:12px;color:var(--text-2,#6B6B6B);cursor:pointer;margin:8px 0}
+.qz-ins{white-space:pre-wrap}.qz-att{display:flex;flex-direction:column;gap:6px;margin-bottom:10px}.qz-att a{color:var(--pink,#E6007A);font-weight:600;text-decoration:none;font-size:13px}
+.qz-link{width:100%;box-sizing:border-box;font:inherit;padding:10px 12px;border:1px solid var(--border,#ECEAE3);border-radius:10px;margin:8px 0}.qz-q .qz-upr .qz-row{display:flex;align-items:center;gap:8px}
 .qz-sum{margin:4px 0 0 18px;padding:0;font-size:12.5px;color:var(--text-2,#6B6B6B)}.qz-ok{color:#16A34A}.qz-no{color:#DC2626}
 `;
 export function injectCss() { if (document.getElementById('qz-css')) return; const s = document.createElement('style'); s.id = 'qz-css'; s.textContent = CSS; document.head.appendChild(s); }

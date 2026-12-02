@@ -104,8 +104,11 @@ export function itemStatus(item, rec, ctx, en) {
       const m = ctx.modules[item.moduleId];
       if (!m) return { st: ST.TODO, note: 'Module not found' };
       const myAtt = ctx.attempts.filter(a => a.moduleId === item.moduleId);
-      const best = myAtt.reduce((b, a) => Math.max(b, Number(a.score) || 0), -1);
+      const best = myAtt.reduce((b, a) => (a.score == null ? b : Math.max(b, Number(a.score) || 0)), -1);
+      const waiting = best < 0 && myAtt.some(a => a.score == null && a.evaluasi === 'assignment');
       if ((m.mode || 'online') === 'online') {
+        if (waiting) return { st: ST.PROGRESS, note: 'Assignment submitted · waiting for grading' };
+        if (best < 0 && myAtt.some(a => a.score == null)) return { st: ST.DONE, note: 'Completed' }; // modul tanpa post-test
         if (best >= pass) return { st: ST.DONE, score: best, note: `Post-test ${best}` };
         if (best >= 0) return { st: ST.FAILED, score: best, note: `Post-test ${best} (< ${pass})` };
         return { st: ctx.progress?.[item.moduleId] ? ST.PROGRESS : ST.TODO };
@@ -116,7 +119,7 @@ export function itemStatus(item, rec, ctx, en) {
       const attended = nSes ? att >= nSes : att > 0;
       if (attended && (!item.offline?.needPostTest || best >= pass)) return R({ st: ST.DONE, score: best >= 0 ? best : null, note: best >= 0 ? `Attended · post-test ${best}` : 'Attended' });
       if (attended && best >= 0) return R({ st: ST.FAILED, score: best, note: `Attended · post-test ${best} (< ${pass})` });
-      if (attended) return R({ st: ST.PROGRESS, note: 'Attended · post-test pending' });
+      if (attended) return R({ st: ST.PROGRESS, note: waiting ? 'Attended · assignment waiting for grading' : 'Attended · post-test pending' });
       if (att) return R({ st: ST.PROGRESS, note: `Attended ${att}/${nSes || '?'} sessions` });
       return R({ st: reg ? ST.PROGRESS : ST.TODO, note: reg ? 'Registered' : 'Not registered yet' });
     }
