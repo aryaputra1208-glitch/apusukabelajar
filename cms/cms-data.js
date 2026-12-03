@@ -8,7 +8,7 @@
    ========================================================= */
 import { db } from '../firebase-shared.js';
 import { LEVEL_COLUMNS, isPassed, planApproval, itemProgress } from '../competency-shared.js?v=20261202a';
-import { collection, getDocs, doc, getDoc } from "../fb/firebase-firestore.js?v=20261203a";
+import { collection, getDocs, doc, getDoc } from "../fb/firebase-firestore.js?v=20261203b";
 
 export const BASELINE = '_all';
 export { LEVEL_COLUMNS };

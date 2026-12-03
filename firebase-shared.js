@@ -3,13 +3,13 @@
 // Untuk tim IT: struktur data (koleksi & field) tetap sama seperti Firestore, lihat firestore.rules sebagai acuan akses.
 // Import ini dari halaman lain: import { auth, db, loginWithGoogle, logout, ensureUserProfile } from './firebase-shared.js';
 
-import { initializeApp } from "./fb/firebase-app.js?v=20261203a";
+import { initializeApp } from "./fb/firebase-app.js?v=20261203b";
 import {
   getAuth, GoogleAuthProvider, OAuthProvider, signInWithPopup, signInAnonymously, signOut, onAuthStateChanged
-} from "./fb/firebase-auth.js?v=20261203a";
+} from "./fb/firebase-auth.js?v=20261203b";
 import {
   getFirestore, doc, getDoc, setDoc, serverTimestamp, collection, query, where, getDocs, limit
-} from "./fb/firebase-firestore.js?v=20261203a";
+} from "./fb/firebase-firestore.js?v=20261203b";
 
 const firebaseConfig = {
   apiKey: "AIzaSyAhOrjsZJZLPmu-MhqQ8FaHp05E-eIJ8wU",

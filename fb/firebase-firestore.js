@@ -1,6 +1,6 @@
 /* Pengganti firebase-firestore (mockup). API yang dipakai halaman tetap sama;
    data diambil per koleksi dari backend.js lalu difilter di browser. */
-import { loadCol, writeOps } from './backend.js?v=20261203a';
+import { loadCol, writeOps } from './backend.js?v=20261203b';
 
 const cache = {}; // koleksi → Promise<{id: data}> (per halaman)
 const colData = col => (cache[col] || (cache[col] = loadCol(col).catch(e => { delete cache[col]; throw e; })));

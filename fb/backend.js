@@ -1,6 +1,6 @@
 /* Lapisan penyimpanan mockup: Cloudflare Worker (D1 + KV) kalau STORAGE_URL diisi,
    kalau kosong → localStorage browser (mode lokal). Dipakai oleh fb/firebase-*.js. */
-import { STORAGE_URL } from './config.js?v=20261203a';
+import { STORAGE_URL } from './config.js?v=20261203b';
 const BASE = String(STORAGE_URL || '').replace(/\/+$/, '');
 export const REMOTE = !!BASE;
 const enc = s => String(s).split('/').map(encodeURIComponent).join('/');
