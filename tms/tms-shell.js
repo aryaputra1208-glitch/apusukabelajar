@@ -10,6 +10,10 @@ import { collection, getDocs, query, where, limit } from "../fb/firebase-firesto
 const CSS = `
   body.has-admin-sidebar { padding-left: 232px; }
   .admin-sidebar { position: fixed; top: 0; left: 0; bottom: 0; width: 232px; background: var(--surface); border-right: 1px solid var(--border); padding: 18px 12px; overflow-y: auto; z-index: 40; box-sizing: border-box; }
+  .admin-sidebar { scrollbar-width: thin; scrollbar-color: transparent transparent; }
+  .admin-sidebar:hover { scrollbar-color: rgba(0,0,0,.18) transparent; }
+  .admin-sidebar::-webkit-scrollbar { width: 6px; } .admin-sidebar::-webkit-scrollbar-track { background: transparent; }
+  .admin-sidebar::-webkit-scrollbar-thumb { background: transparent; border-radius: 99px; } .admin-sidebar:hover::-webkit-scrollbar-thumb { background: rgba(0,0,0,.18); }
   .admin-sidebar .as-logo { font-family: var(--font-display); font-weight: 700; font-size: 18px; color: var(--pink); padding: 0 10px 6px; display: block; text-decoration: none; }
   .admin-sidebar .as-role { font-size: 11px; color: var(--text-3); padding: 0 10px 8px; }
   .admin-sidebar .as-group { font-size: 11px; font-weight: 700; color: var(--text-3); margin: 16px 10px 6px; }
