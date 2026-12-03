@@ -6,7 +6,7 @@
 
 import { db, onAuth } from './firebase-shared.js';
 import { iconSvg } from './lms-icons.js';
-import { doc, getDoc, collection, getDocs, query, where, limit } from "https://www.gstatic.com/firebasejs/12.16.0/firebase-firestore.js";
+import { doc, getDoc, collection, getDocs, query, where, limit } from "./fb/firebase-firestore.js?v=20261203a";
 
 const CACHE_KEY = 'lmsNavCache';
 

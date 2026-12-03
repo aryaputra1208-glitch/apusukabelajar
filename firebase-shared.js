@@ -1,13 +1,15 @@
-// Konfigurasi & helper Firebase yang dipakai bareng di semua halaman LMS.
+// Helper "Firebase" yang dipakai bareng di semua halaman LMS.
+// VERSI MOCKUP: modul firebase-* diganti fb/*.js (penyimpanan Cloudflare Worker / browser, login = pilih akun demo).
+// Untuk tim IT: struktur data (koleksi & field) tetap sama seperti Firestore, lihat firestore.rules sebagai acuan akses.
 // Import ini dari halaman lain: import { auth, db, loginWithGoogle, logout, ensureUserProfile } from './firebase-shared.js';
 
-import { initializeApp } from "https://www.gstatic.com/firebasejs/12.16.0/firebase-app.js";
+import { initializeApp } from "./fb/firebase-app.js?v=20261203a";
 import {
   getAuth, GoogleAuthProvider, OAuthProvider, signInWithPopup, signInAnonymously, signOut, onAuthStateChanged
-} from "https://www.gstatic.com/firebasejs/12.16.0/firebase-auth.js";
+} from "./fb/firebase-auth.js?v=20261203a";
 import {
   getFirestore, doc, getDoc, setDoc, serverTimestamp, collection, query, where, getDocs, limit
-} from "https://www.gstatic.com/firebasejs/12.16.0/firebase-firestore.js";
+} from "./fb/firebase-firestore.js?v=20261203a";
 
 const firebaseConfig = {
   apiKey: "AIzaSyAhOrjsZJZLPmu-MhqQ8FaHp05E-eIJ8wU",

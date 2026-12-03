@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Migrate Firebase Data</title>
+<link rel="stylesheet" href="lms-design-system.css">
+<style>
+  body { background: var(--bg, #F7F6F2); }
+  .wrap { max-width: 760px; margin: 40px auto; padding: 0 16px; }
+  .log { font: 12.5px/1.6 ui-monospace, Menlo, monospace; background: #111; color: #e5e5e5; border-radius: 12px; padding: 14px; max-height: 420px; overflow: auto; white-space: pre-wrap; margin-top: 14px; }
+  .ok { color: #4ade80; } .warn { color: #fbbf24; } .err { color: #f87171; }
+  .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .row input { flex: 1; min-width: 240px; margin: 0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card">
+    <h1 class="text-h1" style="margin-bottom:6px;">Migrate Firebase Data</h1>
+    <p class="text-sub" style="margin-bottom:16px;">One-time copy of all data from the old Firebase project (lms-anteraja) to the mockup storage (Cloudflare Worker). Sign in with an <b>admin</b> Google account so every collection can be read. Existing documents with the same ID in the mockup storage are overwritten; nothing is deleted from Firebase.</p>
+    <label>Mockup Storage URL (Cloudflare Worker)</label>
+    <div class="row"><input id="wUrl" placeholder="https://lms-mock.xxxx.workers.dev"><button class="btn btn-outline" id="testBtn">Test</button></div>
+    <div class="row" style="margin-top:14px;">
+      <button class="btn btn-primary" id="loginBtn">1. Sign In With Google (Firebase)</button>
+      <button class="btn btn-primary" id="runBtn" disabled>2. Start Migration</button>
+    </div>
+    <label style="display:flex; gap:8px; align-items:center; margin-top:12px; font-weight:500;"><input type="checkbox" id="copyFiles" checked style="width:auto; margin:0;"> Also copy uploaded files (PDF, images) where the browser is allowed to download them</label>
+    <div class="log" id="log">Ready.</div>
+  </div>
+</div>
+<script type="module">
+  // Halaman ini SENGAJA masih memakai Firebase asli (gstatic) — hanya untuk memindahkan data lama.
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.16.0/firebase-app.js";
+  import { getAuth, GoogleAuthProvider, signInWithPopup } from "https://www.gstatic.com/firebasejs/12.16.0/firebase-auth.js";
+  import { getFirestore, collection, getDocs, Timestamp, GeoPoint, DocumentReference } from "https://www.gstatic.com/firebasejs/12.16.0/firebase-firestore.js";
+  import { STORAGE_URL } from './fb/config.js?v=20261203a';
+
+  const app = initializeApp({ apiKey: "AIzaSyAhOrjsZJZLPmu-MhqQ8FaHp05E-eIJ8wU", authDomain: "lms-anteraja.firebaseapp.com", projectId: "lms-anteraja", storageBucket: "lms-anteraja.firebasestorage.app", messagingSenderId: "1012108901126", appId: "1:1012108901126:web:96c79d04340c11bede7c87" });
+  const auth = getAuth(app), db = getFirestore(app);
+  const COLLECTIONS = ['users','admins','trainers','approved_users','employees','modules','questions','sessions','roster','attendanceLog','attempts','progress','submissions','csiResponses','trainerProfiles','trainerScoreSemester','competencies','competencyMatrix','technicalRatings','assessments','acResults','developmentPlans','idpUpdates','mentorships','recommendations','settings','programs','programEnroll','programRecords'];
+  const $ = id => document.getElementById(id);
+  const logEl = $('log');
+  const log = (msg, cls = '') => { logEl.innerHTML += `\n<span class="${cls}">${msg.replace(/</g,'&lt;')}</span>`; logEl.scrollTop = logEl.scrollHeight; };
+  $('wUrl').value = STORAGE_URL || localStorage.getItem('migrateWorker') || '';
+  const W = () => $('wUrl').value.trim().replace(/\/+$/, '');
+
+  $('testBtn').onclick = async () => {
+    try { const r = await (await fetch(W() + '/c')).json(); log('Storage OK. Collections now: ' + (r.collections || []).map(c => `${c.col}(${c.n})`).join(', ') || '(empty)', 'ok'); localStorage.setItem('migrateWorker', W()); }
+    catch (e) { log('Cannot reach storage: ' + e.message, 'err'); }
+  };
+  $('loginBtn').onclick = async () => {
+    try { const r = await signInWithPopup(auth, new GoogleAuthProvider()); log('Signed in to Firebase as ' + r.user.email, 'ok'); $('runBtn').disabled = false; }
+    catch (e) { log('Sign-in failed: ' + e.message, 'err'); }
+  };
+
+  const fileUrls = new Map(); // url lama → url baru
+  function plain(v) {
+    if (v instanceof Timestamp) return { seconds: v.seconds, nanoseconds: v.nanoseconds };
+    if (v instanceof GeoPoint) return { latitude: v.latitude, longitude: v.longitude };
+    if (v instanceof DocumentReference) return v.path;
+    if (v instanceof Date) return { seconds: Math.floor(v.getTime() / 1000), nanoseconds: 0 };
+    if (Array.isArray(v)) return v.map(plain);
+    if (v && typeof v === 'object') { const o = {}; for (const [k, x] of Object.entries(v)) o[k] = plain(x); return o; }
+    if (typeof v === 'string' && /firebasestorage\.googleapis\.com|firebasestorage\.app/.test(v) && /^https?:/.test(v)) fileUrls.set(v, null);
+    return v;
+  }
+  function swapUrls(v) {
+    if (Array.isArray(v)) return v.map(swapUrls);
+    if (v && typeof v === 'object') { const o = {}; for (const [k, x] of Object.entries(v)) o[k] = swapUrls(x); return o; }
+    if (typeof v === 'string' && fileUrls.get(v)) return fileUrls.get(v);
+    return v;
+  }
+  async function post(ops) {
+    for (let i = 0; i < ops.length; i += 300) {
+      const r = await fetch(W() + '/w', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ops: ops.slice(i, i + 300) }) });
+      if (!r.ok) throw new Error('storage write ' + r.status + ' ' + (await r.text()));
+    }
+  }
+
+  $('runBtn').onclick = async () => {
+    if (!W()) { log('Fill in the Mockup Storage URL first.', 'err'); return; }
+    $('runBtn').disabled = true; localStorage.setItem('migrateWorker', W());
+    const all = {}; let total = 0;
+    for (const col of COLLECTIONS) {
+      try { const s = await getDocs(collection(db, col)); all[col] = []; s.forEach(d => all[col].push({ id: d.id, data: plain(d.data()) })); total += s.size; log(`Read ${col}: ${s.size}`); }
+      catch (e) { log(`Skip ${col}: ${e.code || e.message}`, 'warn'); }
+    }
+    if ($('copyFiles').checked && fileUrls.size) {
+      log(`Copying ${fileUrls.size} file(s)…`);
+      let ok = 0, fail = 0;
+      for (const url of fileUrls.keys()) {
+        try {
+          const r = await fetch(url); if (!r.ok) throw new Error(r.status);
+          const blob = await r.blob();
+          const m = url.match(/\/o\/([^?]+)/); const path = 'migrated/' + (m ? decodeURIComponent(m[1]) : Date.now() + '_file');
+          const enc = path.split('/').map(encodeURIComponent).join('/');
+          const p = await fetch(`${W()}/f/${enc}`, { method: 'PUT', headers: { 'Content-Type': blob.type || 'application/octet-stream' }, body: blob });
+          if (!p.ok) throw new Error('upload ' + p.status);
+          fileUrls.set(url, `${W()}/f/${enc}`); ok++;
+        } catch (e) { fail++; }
+      }
+      log(`Files copied: ${ok}` + (fail ? ` · not copied: ${fail} (these keep their old Firebase link)` : ''), fail ? 'warn' : 'ok');
+    }
+    try {
+      const ops = []; for (const [col, docs] of Object.entries(all)) for (const d of docs) ops.push({ t: 'set', col, id: d.id, data: swapUrls(d.data) });
+      log(`Writing ${ops.length} document(s) to mockup storage…`);
+      await post(ops);
+      log(`Done. ${total} document(s) migrated. You can now open the LMS normally.`, 'ok');
+    } catch (e) { log('Write failed: ' + e.message, 'err'); $('runBtn').disabled = false; }
+  };
+</script>
+</body>
+</html>

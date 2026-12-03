@@ -5,7 +5,7 @@
 
 import { db, onAuth, ensureUserProfile } from '../firebase-shared.js';
 import { iconSvg } from '../lms-icons.js';
-import { collection, getDocs, query, where, limit } from "https://www.gstatic.com/firebasejs/12.16.0/firebase-firestore.js";
+import { collection, getDocs, query, where, limit } from "../fb/firebase-firestore.js?v=20261203a";
 
 const CSS = `
   body.has-admin-sidebar { padding-left: 232px; }
