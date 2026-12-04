@@ -82,14 +82,16 @@ onAuth(async (user) => {
     if (seq !== authSeq) return; // sudah ganti akun selagi menunggu
 
     const nav = [
-      // urutan mengikuti alur proses: data karyawan → data performa → profil kompetensi → IDP
+      // urutan: lihat (Dashboard) → talenta per orang (profil, IDP) → input data → pengaturan
       { group: 'General', items: isAdmin ? [{ href: 'index.html', icon: 'home', label: 'Dashboard', badge: nPendingAll || '' }] : [] },
-      { group: 'Talent Process', items: isAdmin ? [
+      { group: 'Talent', items: isAdmin ? [
+        { href: 'profile.html', icon: 'user-check', label: 'Talent Profile' },
+        { href: 'idp.html', icon: 'check', label: 'IDP' },
+      ] : [] },
+      { group: 'Data Input', items: isAdmin ? [
         { href: 'employees.html', icon: 'users', label: 'Employees' },
         { href: 'performance.html', icon: 'chart-bar', label: 'Performance Data' },
         { href: 'assessment-center.html', icon: 'file-text', label: 'Assessment Center' },
-        { href: 'profile.html', icon: 'user-check', label: 'Competency Profile' },
-        { href: 'idp.html', icon: 'check', label: 'IDP' },
       ] : [] },
       { group: 'Settings', items: isAdmin ? [
         { href: 'competencies.html', icon: 'layout-grid', label: 'Competency Dictionary' },

@@ -1,6 +1,6 @@
 /* =========================================================
    TMS — chart ringan (SVG/CSS, tanpa library) untuk dashboard admin:
-   donut, bar horizontal, kolom vertikal. Dipakai Performance Data & Competency Profile.
+   donut, bar horizontal, kolom vertikal. Dipakai Performance Data & Talent Profile.
    ========================================================= */
 const CSS = `
 .dash-grid { display: grid; gap: 16px; margin-bottom: 16px; }

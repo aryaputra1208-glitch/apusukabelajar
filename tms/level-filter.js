@@ -1,7 +1,7 @@
 /* =========================================================
    TMS — filter Level bersama.
    Pilihan level diingat selama sesi browser (sessionStorage), jadi ikut terbawa
-   saat pindah menu: Dashboard, Employees, Performance Data, Competency Profile, IDP.
+   saat pindah menu: Dashboard, Employees, Performance Data, Talent Profile, IDP.
    ========================================================= */
 export const LEVEL_ORDER = ['SVP', 'VP', 'Division Head', 'AVP', 'Department Head', 'Section Head', 'Supervisor', 'Coordinator', 'Leader', 'Staff', 'Admin'];
 const KEY = 'tmsLevelFilter';
