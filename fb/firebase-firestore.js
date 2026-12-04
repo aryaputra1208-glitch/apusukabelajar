@@ -31,7 +31,7 @@ const clone = v => (v === undefined ? undefined : JSON.parse(JSON.stringify(v)))
 export function getFirestore() { return { type: 'db' }; }
 export function collection(db, ...p) { const path = p.join('/'); return { type: 'col', col: path, path, id: path.split('/').pop() }; }
 export function doc(a, ...p) {
-  if (a && a.type === 'col' && !p.length) return { type: 'doc', col: a.col, id: autoId(), path: a.col };
+  if (a && a.type === 'col' && !p.length) { const id = autoId(); return { type: 'doc', col: a.col, id, path: a.col + '/' + id }; }
   const parts = (a && a.type === 'col' ? [a.col, ...p] : p).join('/').split('/');
   const id = parts.pop(); const col = parts.join('/');
   return { type: 'doc', col, id, path: col + '/' + id };

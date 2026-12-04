@@ -9,7 +9,7 @@ import {
 } from "./fb/firebase-auth.js?v=20261203b";
 import {
   getFirestore, doc, getDoc, setDoc, serverTimestamp, collection, query, where, getDocs, limit
-} from "./fb/firebase-firestore.js?v=20261203b";
+} from "./fb/firebase-firestore.js?v=20261204a";
 
 const firebaseConfig = {
   apiKey: "AIzaSyAhOrjsZJZLPmu-MhqQ8FaHp05E-eIJ8wU",

@@ -6,7 +6,7 @@
    ========================================================= */
 import { db, auth } from '../firebase-shared.js?v=20261204b';
 import { escapeHtml, IDP_STATUS, IDP_STATUS_ID, PROGRESS_STATUS, daysUntil } from '../competency-shared.js?v=20261204a';
-import { collection, addDoc, serverTimestamp } from "../fb/firebase-firestore.js?v=20261203b";
+import { collection, addDoc, serverTimestamp } from "../fb/firebase-firestore.js?v=20261204a";
 
 const CSS = `
 .idp-dlg-back { position: fixed; inset: 0; background: rgba(20,20,30,.28); display: flex; align-items: center; justify-content: center; z-index: 100; padding: 16px; }

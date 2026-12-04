@@ -1,6 +1,6 @@
 /* Pengganti firebase-auth (mockup): tidak ada login Google sungguhan —
    pengguna memilih akun demo dari daftar users, atau membuat akun baru. */
-import { collection, getDocs, doc, setDoc, serverTimestamp } from './firebase-firestore.js?v=20261203b';
+import { collection, getDocs, doc, setDoc, serverTimestamp } from './firebase-firestore.js?v=20261204a';
 
 const KEY = 'mockAuthUser';
 const ANON = 'mockAnonUser';
