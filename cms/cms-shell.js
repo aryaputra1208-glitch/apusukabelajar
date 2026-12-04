@@ -3,7 +3,7 @@
 // Isi menu disimpan di sessionStorage (cmsNavCache) dan dipasang lebih dulu oleh skrip inline di awal <body> (tanpa kedip).
 // Memakai class yang sama dengan sidebar admin LMS (admin-sidebar) supaya ikut gaya glass & animasi lensa.
 
-import { db, onAuth, ensureUserProfile, isAcTeam } from '../firebase-shared.js?v=20261204a';
+import { db, onAuth, ensureUserProfile, isCmsTeam } from '../firebase-shared.js?v=20261204b';
 import { iconSvg } from '../lms-icons.js';
 
 const CSS = `
@@ -65,7 +65,7 @@ onAuth(async (user) => {
   try {
     const profile = await ensureUserProfile(user);
     if (seq !== authSeq) return;
-    if (profile.role !== 'admin' && !(await isAcTeam(profile))) { unrender(); return; } // CMS: admin & tim Assessment Center
+    if (profile.role !== 'admin' && !(await isCmsTeam(profile))) { unrender(); return; } // CMS: admin & tim Competency Management
     const nav = [
       { group: 'General', items: [{ href: 'index.html', icon: 'home', label: 'Dashboard' }] },
       { group: '1. Setup', items: [
@@ -80,9 +80,9 @@ onAuth(async (user) => {
       { group: '3. Results', items: [{ href: 'coverage.html', icon: 'user-check', label: 'Employee Profiles' }] },
       { group: 'Other Apps', items: [
         { href: '../index.html', icon: 'arrow-right', label: 'LMS' },
-        { href: '../tms/index.html', icon: 'arrow-right', label: 'TMS' },
+        ...(profile.role === 'admin' ? [{ href: '../tms/index.html', icon: 'arrow-right', label: 'TMS' }] : []),
       ] },
     ];
-    render(nav, 'Admin');
+    render(nav, profile.role === 'admin' ? 'Admin' : 'Competency Management');
   } catch (err) { console.error('Sidebar CMS: gagal memuat', err.code, err.message); }
 });

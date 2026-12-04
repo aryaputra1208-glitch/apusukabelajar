@@ -4,7 +4,7 @@
 // skrip inline di awal <body> (lihat lms-shell-early), jadi pindah halaman tidak berkedip.
 // Admin harus lolos DUA cek: profil users/{uid}.role === 'admin' DAN email ada di whitelist admins.
 
-import { db, onAuth, isAcTeam } from './firebase-shared.js?v=20261204a';
+import { db, onAuth, isAcTeam, isCmsTeam } from './firebase-shared.js?v=20261204b';
 import { iconSvg } from './lms-icons.js';
 import { doc, getDoc, collection, getDocs, query, where, limit } from "./fb/firebase-firestore.js?v=20261203b";
 
@@ -31,9 +31,9 @@ const CSS = `
 
 const here = () => location.pathname.split('/').pop() || 'index.html';
 
-function navFor(role, { nApproval = 0, nSubmissions = 0, tms = null, prog = {}, ac = false } = {}) {
-  // tim Assessment Center: tautan ke TMS (Assessment Center) & CMS
-  const acLinks = ac ? [{ href: 'tms/assessment-center.html', icon: 'arrow-right', label: 'TMS: Assessment Center' }, { href: 'cms/index.html', icon: 'arrow-right', label: 'CMS' }] : [];
+function navFor(role, { nApproval = 0, nSubmissions = 0, tms = null, prog = {}, ac = false, cms = false } = {}) {
+  // tim Assessment Center → TMS Assessment Center; tim Competency Management → CMS
+  const acLinks = [...(ac ? [{ href: 'tms/assessment-center.html', icon: 'arrow-right', label: 'TMS: Assessment Center' }] : []), ...(cms ? [{ href: 'cms/index.html', icon: 'arrow-right', label: 'CMS' }] : [])];
   if (role === 'admin') return [
     { group: 'General', items: [{ href: 'index.html', icon: 'home', label: 'Home' }] },
     { group: 'Content', items: [
@@ -153,7 +153,7 @@ onAuth(async (user) => {
         count(query(collection(db, 'developmentPlans'), where('email', '==', email), limit(1)), 'idp'),
       ]);
       opts.prog = await progInfo(false);
-      opts.ac = await isAcTeam({ email });
+      [opts.ac, opts.cms] = await Promise.all([isAcTeam({ email }), isCmsTeam({ email })]);
       const id = role === 'trainee';
       opts.tms = isViewer ? { href: 'tms/index.html', label: id ? 'TMS: Tim Anda' : 'TMS: Your Team' }
                : hasIdp ? { href: 'tms/my-idp.html', label: id ? 'IDP Saya' : 'My IDP' } : null;

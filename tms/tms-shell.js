@@ -3,7 +3,7 @@
 // Dipasang dengan: <script type="module" src="./tms-shell.js?v=..."></script> sebelum </body>.
 // Memakai class yang sama dengan sidebar admin LMS (admin-sidebar) supaya ikut gaya glass & animasi lensa.
 
-import { db, onAuth, ensureUserProfile, isAcTeam } from '../firebase-shared.js?v=20261204a';
+import { db, onAuth, ensureUserProfile, isAcTeam } from '../firebase-shared.js?v=20261204b';
 import { iconSvg } from '../lms-icons.js';
 import { collection, getDocs, query, where, limit } from "../fb/firebase-firestore.js?v=20261203b";
 
@@ -104,7 +104,7 @@ onAuth(async (user) => {
       ] : [] },
       { group: 'Mentoring', items: nMentor ? [{ href: 'mentor-idp.html', icon: 'users', label: isAdmin ? 'My Mentees' : 'IDP', badge: nPendingMine || '' }] : [] },
       { group: 'For You', items: nIdp ? [{ href: 'my-idp.html', icon: 'file-text', label: 'IDP Saya' }] : [] },
-      { group: 'Other Apps', items: [{ href: '../index.html', icon: 'arrow-right', label: 'LMS' }, ...(isAdmin || isAc ? [{ href: '../cms/index.html', icon: 'arrow-right', label: 'CMS' }] : [])] },
+      { group: 'Other Apps', items: [{ href: '../index.html', icon: 'arrow-right', label: 'LMS' }, ...(isAdmin ? [{ href: '../cms/index.html', icon: 'arrow-right', label: 'CMS' }] : [])] },
     ];
     const roleLabel = isAdmin ? 'HR/OD (Admin)' : isAc ? 'Assessment Center' : nMentor ? 'Department Head · Mentor' : 'Employee';
     render(nav, roleLabel);

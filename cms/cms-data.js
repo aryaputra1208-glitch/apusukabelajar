@@ -6,7 +6,7 @@
    - "Sudah ditrain" = lulus modul LMS online yang membangun kompetensi itu (post-test ≥ 70)
                        ATAU aktivitas IDP untuk kompetensi itu sudah Done (IDP approved).
    ========================================================= */
-import { db } from '../firebase-shared.js?v=20261204a';
+import { db } from '../firebase-shared.js?v=20261204b';
 import { LEVEL_COLUMNS, isPassed, planApproval, itemProgress } from '../competency-shared.js?v=20261204a';
 import { collection, getDocs, doc, getDoc } from "../fb/firebase-firestore.js?v=20261203b";
 

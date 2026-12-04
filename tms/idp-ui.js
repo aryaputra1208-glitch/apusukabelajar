@@ -4,7 +4,7 @@
    - dialog update progres (mentor / atasan)
    - dialog catatan (minta revisi)
    ========================================================= */
-import { db, auth } from '../firebase-shared.js?v=20261204a';
+import { db, auth } from '../firebase-shared.js?v=20261204b';
 import { escapeHtml, IDP_STATUS, IDP_STATUS_ID, PROGRESS_STATUS, daysUntil } from '../competency-shared.js?v=20261204a';
 import { collection, addDoc, serverTimestamp } from "../fb/firebase-firestore.js?v=20261203b";
 
