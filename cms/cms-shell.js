@@ -3,7 +3,7 @@
 // Isi menu disimpan di sessionStorage (cmsNavCache) dan dipasang lebih dulu oleh skrip inline di awal <body> (tanpa kedip).
 // Memakai class yang sama dengan sidebar admin LMS (admin-sidebar) supaya ikut gaya glass & animasi lensa.
 
-import { db, onAuth, ensureUserProfile } from '../firebase-shared.js';
+import { db, onAuth, ensureUserProfile, isAcTeam } from '../firebase-shared.js?v=20261204a';
 import { iconSvg } from '../lms-icons.js';
 
 const CSS = `
@@ -65,7 +65,7 @@ onAuth(async (user) => {
   try {
     const profile = await ensureUserProfile(user);
     if (seq !== authSeq) return;
-    if (profile.role !== 'admin') { unrender(); return; } // CMS hanya untuk admin
+    if (profile.role !== 'admin' && !(await isAcTeam(profile))) { unrender(); return; } // CMS: admin & tim Assessment Center
     const nav = [
       { group: 'General', items: [{ href: 'index.html', icon: 'home', label: 'Dashboard' }] },
       { group: '1. Setup', items: [

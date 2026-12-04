@@ -426,7 +426,7 @@ export const HAV_PERF_SOURCES = {
   pa: 'PA score',
 };
 export const HAV_POT_SOURCES = {
-  imported: 'Potential score (imported "Skor Potensi" column)',
+  imported: 'Potential score (Assessment Center; else imported "Skor Potensi")',
   competency: 'Competency average (all competencies) — needs per-competency scores',
   category: 'Competency category only — needs per-competency scores',
   selected: 'Selected competencies only — needs per-competency scores',
@@ -481,7 +481,7 @@ export function havScores(a, cfg, competencies = []) {
   const perf = cfg.perfSource === 'kpi' ? a.skorKPI : cfg.perfSource === 'pa' ? a.skorPA : a.skorFinal;
   const komp = a.kompetensi || {};
   let pot = null;
-  if (cfg.potSource === 'imported') pot = a.skorPotensi;
+  if (cfg.potSource === 'imported') pot = a.acPotensi ?? a.skorPotensi; // potensi dari Assessment Center, cadangan: kolom Skor Potensi lama
   else {
     let ids = Object.keys(komp);
     if (cfg.potSource === 'category') ids = ids.filter(id => (competencies.find(c => c.id === id)?.kategori || '') === cfg.potCategory);
@@ -508,8 +508,11 @@ export const AC_DEFAULTS = {
   validityMonths: 0,        // 0 = berlaku sampai ada AC baru; > 0 = hasil lebih tua dari N bulan tidak dipakai
   usePaFallback: true,      // kompetensi yang belum pernah di-AC memakai rating kompetensi PA lama (kalau ada)
   recommendations: ['Ready Now', 'Ready in 1–2 Years', 'Ready in 3+ Years', 'Not Ready'],
+  potIndicators: ['IQ', 'Learning Agility'], // data potensi pendukung (kolom template AC); Skor Potensi 1–5 tetap diisi tim AC
+  teamEmails: [],           // tim Assessment Center (akses AC + CMS)
 };
-export function acNormalize(c) { return { ...AC_DEFAULTS, ...(c || {}), recommendations: c?.recommendations?.length ? c.recommendations : AC_DEFAULTS.recommendations }; }
+export function acNormalize(c) { return { ...AC_DEFAULTS, ...(c || {}), recommendations: c?.recommendations?.length ? c.recommendations : AC_DEFAULTS.recommendations,
+  potIndicators: Array.isArray(c?.potIndicators) ? c.potIndicators : AC_DEFAULTS.potIndicators, teamEmails: Array.isArray(c?.teamEmails) ? c.teamEmails : [] }; }
 
 /** Tanggal akhir periode PA: 2026-S1 → 2026-06-30, 2026-S2 / 2026 → 2026-12-31. */
 export function periodeEnd(p) {
@@ -531,8 +534,9 @@ export function acLatest(acResults, nik, asOf, cfg) {
   if (!list.length) return null;
   const skor = {};
   list.forEach(r => Object.entries(r.skor || {}).forEach(([id, v]) => { v = Number(v); if (v >= 0 && v <= 5) skor[id] = { v, tanggal: r.tanggal, penyelenggara: r.penyelenggara || '' }; }));
-  const last = list[list.length - 1], withRec = [...list].reverse().find(r => r.rekomendasi);
-  return { skor, tanggal: last.tanggal, penyelenggara: last.penyelenggara || '', rekomendasi: withRec?.rekomendasi || '', rekomendasiTanggal: withRec?.tanggal || '' };
+  const last = list[list.length - 1], withRec = [...list].reverse().find(r => r.rekomendasi), withPot = [...list].reverse().find(r => r.potensi != null && r.potensi !== '');
+  return { skor, tanggal: last.tanggal, penyelenggara: last.penyelenggara || '', rekomendasi: withRec?.rekomendasi || '', rekomendasiTanggal: withRec?.tanggal || '',
+    potensi: withPot ? Number(withPot.potensi) : null, potensiDetail: withPot?.potensiDetail || {}, potensiTanggal: withPot?.tanggal || '' };
 }
 
 /**
@@ -549,7 +553,7 @@ export function applyAc(assessments, acResults, cfg) {
     const komp = {}, src = {};
     if (c.usePaFallback) Object.entries(a.kompetensiPA).forEach(([id, v]) => { komp[id] = v; src[id] = 'PA'; });
     Object.entries(ac?.skor || {}).forEach(([id, x]) => { komp[id] = x.v; src[id] = 'AC'; });
-    a.kompetensi = komp; a.kompSumber = src; a.ac = ac;
+    a.kompetensi = komp; a.kompSumber = src; a.ac = ac; a.acPotensi = ac?.potensi ?? null;
   });
   return assessments;
 }

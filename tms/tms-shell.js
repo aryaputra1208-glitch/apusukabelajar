@@ -3,7 +3,7 @@
 // Dipasang dengan: <script type="module" src="./tms-shell.js?v=..."></script> sebelum </body>.
 // Memakai class yang sama dengan sidebar admin LMS (admin-sidebar) supaya ikut gaya glass & animasi lensa.
 
-import { db, onAuth, ensureUserProfile } from '../firebase-shared.js';
+import { db, onAuth, ensureUserProfile, isAcTeam } from '../firebase-shared.js?v=20261204a';
 import { iconSvg } from '../lms-icons.js';
 import { collection, getDocs, query, where, limit } from "../fb/firebase-firestore.js?v=20261203b";
 
@@ -80,6 +80,7 @@ onAuth(async (user) => {
       isAdmin ? count(query(collection(db, 'developmentPlans'), where('approval.status', '==', 'pending')), 'pending-all') : 0,
     ]);
     if (seq !== authSeq) return; // sudah ganti akun selagi menunggu
+    const isAc = !isAdmin && await isAcTeam(profile); // tim Assessment Center
 
     const nav = [
       // urutan: lihat (Dashboard) → talenta per orang (profil, IDP) → input data → pengaturan
@@ -97,11 +98,15 @@ onAuth(async (user) => {
         { href: 'competencies.html', icon: 'layout-grid', label: 'Competency Dictionary' },
         { href: 'hav-setup.html', icon: 'settings', label: 'HAV Map Setup' },
       ] : [] },
+      { group: 'Assessment', items: isAc ? [
+        { href: 'assessment-center.html', icon: 'file-text', label: 'Assessment Center' },
+        { href: 'competencies.html', icon: 'layout-grid', label: 'Competency Dictionary' },
+      ] : [] },
       { group: 'Mentoring', items: nMentor ? [{ href: 'mentor-idp.html', icon: 'users', label: isAdmin ? 'My Mentees' : 'IDP', badge: nPendingMine || '' }] : [] },
       { group: 'For You', items: nIdp ? [{ href: 'my-idp.html', icon: 'file-text', label: 'IDP Saya' }] : [] },
-      { group: 'Other Apps', items: [{ href: '../index.html', icon: 'arrow-right', label: 'LMS' }, ...(isAdmin ? [{ href: '../cms/index.html', icon: 'arrow-right', label: 'CMS' }] : [])] },
+      { group: 'Other Apps', items: [{ href: '../index.html', icon: 'arrow-right', label: 'LMS' }, ...(isAdmin || isAc ? [{ href: '../cms/index.html', icon: 'arrow-right', label: 'CMS' }] : [])] },
     ];
-    const roleLabel = isAdmin ? 'HR/OD (Admin)' : nMentor ? 'Department Head · Mentor' : 'Employee';
+    const roleLabel = isAdmin ? 'HR/OD (Admin)' : isAc ? 'Assessment Center' : nMentor ? 'Department Head · Mentor' : 'Employee';
     render(nav, roleLabel);
   } catch (err) { console.error('Sidebar TMS: gagal memuat', err.code, err.message); }
 });

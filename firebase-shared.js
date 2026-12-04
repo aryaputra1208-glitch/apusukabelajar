@@ -1,7 +1,7 @@
 // Helper "Firebase" yang dipakai bareng di semua halaman LMS.
 // VERSI MOCKUP: modul firebase-* diganti fb/*.js (penyimpanan Cloudflare Worker / browser, login = pilih akun demo).
 // Untuk tim IT: struktur data (koleksi & field) tetap sama seperti Firestore, lihat firestore.rules sebagai acuan akses.
-// Import ini dari halaman lain: import { auth, db, loginWithGoogle, logout, ensureUserProfile } from './firebase-shared.js';
+// Import ini dari halaman lain: import { auth, db, loginWithGoogle, logout, ensureUserProfile } from './firebase-shared.js?v=20261204a';
 
 import { initializeApp } from "./fb/firebase-app.js?v=20261203b";
 import {
@@ -99,4 +99,13 @@ export async function ensureUserProfile(user) {
   };
   await setDoc(ref, profile);
   return profile;
+}
+
+/** Tim Assessment Center: email terdaftar di settings/acConfig.teamEmails (diatur admin di TMS → Assessment Center → AC Settings).
+ *  Akses: TMS Assessment Center + Competency Dictionary (lihat saja) + seluruh CMS. Bukan admin. */
+let _acTeam = null;
+export async function isAcTeam(profile) {
+  const email = String(profile?.email || '').toLowerCase(); if (!email) return false;
+  if (!_acTeam) _acTeam = getDoc(doc(db, 'settings', 'acConfig')).then(s => (s.exists() ? (s.data().teamEmails || []) : []).map(e => String(e).toLowerCase())).catch(() => []);
+  return (await _acTeam).includes(email);
 }

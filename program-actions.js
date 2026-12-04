@@ -1,5 +1,5 @@
 /* Aksi tulis bersama untuk Program (dipakai Monitoring, Perlu Ditinjau, Program Saya). */
-import { db } from './firebase-shared.js';
+import { db } from './firebase-shared.js?v=20261204a';
 import { collection, getDocs, doc, addDoc, updateDoc, query, where, serverTimestamp } from "./fb/firebase-firestore.js?v=20261203b";
 import { normProgram, todayISO, enrollId } from './program-engine.js?v=20261202a';
 

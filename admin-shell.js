@@ -4,7 +4,7 @@
 // skrip inline di awal <body> (lihat lms-shell-early), jadi pindah halaman tidak berkedip.
 // Admin harus lolos DUA cek: profil users/{uid}.role === 'admin' DAN email ada di whitelist admins.
 
-import { db, onAuth } from './firebase-shared.js';
+import { db, onAuth, isAcTeam } from './firebase-shared.js?v=20261204a';
 import { iconSvg } from './lms-icons.js';
 import { doc, getDoc, collection, getDocs, query, where, limit } from "./fb/firebase-firestore.js?v=20261203b";
 
@@ -31,7 +31,9 @@ const CSS = `
 
 const here = () => location.pathname.split('/').pop() || 'index.html';
 
-function navFor(role, { nApproval = 0, nSubmissions = 0, tms = null, prog = {} } = {}) {
+function navFor(role, { nApproval = 0, nSubmissions = 0, tms = null, prog = {}, ac = false } = {}) {
+  // tim Assessment Center: tautan ke TMS (Assessment Center) & CMS
+  const acLinks = ac ? [{ href: 'tms/assessment-center.html', icon: 'arrow-right', label: 'TMS: Assessment Center' }, { href: 'cms/index.html', icon: 'arrow-right', label: 'CMS' }] : [];
   if (role === 'admin') return [
     { group: 'General', items: [{ href: 'index.html', icon: 'home', label: 'Home' }] },
     { group: 'Content', items: [
@@ -71,7 +73,7 @@ function navFor(role, { nApproval = 0, nSubmissions = 0, tms = null, prog = {} }
       ...(prog.mine ? [{ href: 'my-programs.html', icon: 'books', label: 'My Programs' }] : []),
       ...(prog.reviewer ? [{ href: 'program-review.html', icon: 'check', label: 'To Review', badge: prog.nReview }] : []),
     ] },
-    { group: 'Other Apps', items: tms ? [{ href: tms.href, icon: 'arrow-right', label: tms.label }] : [] },
+    { group: 'Other Apps', items: [...acLinks, ...(tms ? [{ href: tms.href, icon: 'arrow-right', label: tms.label }] : [])] },
   ];
   // trainee: halaman trainee berbahasa Indonesia
   return [
@@ -81,7 +83,7 @@ function navFor(role, { nApproval = 0, nSubmissions = 0, tms = null, prog = {} }
       ...(prog.mine ? [{ href: 'my-programs.html', icon: 'layout-grid', label: 'Program Saya' }] : []),
       ...(prog.reviewer ? [{ href: 'program-review.html', icon: 'check', label: 'Perlu Ditinjau', badge: prog.nReview }] : []),
     ] },
-    { group: 'Aplikasi Lain', items: tms ? [{ href: tms.href, icon: 'arrow-right', label: tms.label }] : [] },
+    { group: 'Aplikasi Lain', items: [...acLinks, ...(tms ? [{ href: tms.href, icon: 'arrow-right', label: tms.label }] : [])] },
   ];
 }
 
@@ -151,6 +153,7 @@ onAuth(async (user) => {
         count(query(collection(db, 'developmentPlans'), where('email', '==', email), limit(1)), 'idp'),
       ]);
       opts.prog = await progInfo(false);
+      opts.ac = await isAcTeam({ email });
       const id = role === 'trainee';
       opts.tms = isViewer ? { href: 'tms/index.html', label: id ? 'TMS: Tim Anda' : 'TMS: Your Team' }
                : hasIdp ? { href: 'tms/my-idp.html', label: id ? 'IDP Saya' : 'My IDP' } : null;
