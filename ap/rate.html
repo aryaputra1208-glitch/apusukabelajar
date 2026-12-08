@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Assessments — Anteraja Assessment Portal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../lms-design-system.css?v=20261105b">
+<link rel="expect" href="#ap-nav-ready" blocking="render">
+<link rel="stylesheet" href="../lms-glass.css?v=20261111b">
+
+<style>
+  .avatar { width: 28px; height: 28px; border-radius: 50%; }
+  .user-chip { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text-2); }
+  .wrap.wide { max-width: 1180px; }
+  .page-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+  .page-head .acts { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .page-head select, .page-head input { margin: 0; width: auto; }
+  .muted { color: var(--text-3); font-size: 12px; }
+  .panel { margin-bottom: 16px; }
+  .panel-h { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 14px 20px; border-bottom: 1px solid var(--border); }
+  .panel-h h3 { margin: 0; font-size: 15px; }
+  .pb { padding: 16px 20px; }
+  .dash-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-bottom: 16px; }
+  .dk { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-card); padding: 14px 16px; }
+  .dk .n { font-size: 26px; font-weight: 700; color: var(--pink); font-family: var(--font-display); }
+  .dk .l { font-weight: 700; font-size: 13px; margin-top: 2px; } .dk .s { font-size: 11.5px; color: var(--text-3); margin-top: 2px; }
+  .dk.warn .n { color: #B45309; } .dk.bad .n { color: #DC2626; }
+  table.t { width: 100%; border-collapse: collapse; font-size: 13px; }
+  table.t th { text-align: left; font-size: 11px; font-weight: 700; color: var(--text-3); padding: 9px 12px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+  table.t td { padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+  table.t tr.click { cursor: pointer; } table.t tr.click:hover td { background: rgba(230,0,122,.04); }
+  table.t .num { text-align: right; font-variant-numeric: tabular-nums; }
+  .tags { display: flex; gap: 6px; flex-wrap: wrap; }
+  .tag { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; padding: 4px 6px 4px 10px; border-radius: 99px; background: rgba(120,120,128,.12); }
+  .tag button { border: none; background: none; cursor: pointer; color: var(--text-3); font-size: 14px; line-height: 1; padding: 0 2px; }
+  .inline { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 13px; }
+  .inline input, .inline select { margin: 0; width: auto; }
+  .modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,.35); z-index: 60; display: none; align-items: flex-start; justify-content: center; padding: 40px 16px; overflow: auto; }
+  .modal-bg.on { display: flex; }
+  .modal { background: var(--surface); border-radius: var(--r-card); width: min(980px, 100%); box-shadow: 0 24px 60px rgba(0,0,0,.2); }
+  .modal .mh { display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; border-bottom: 1px solid var(--border); position: sticky; top: 0; background: var(--surface); border-radius: var(--r-card) var(--r-card) 0 0; z-index: 2; }
+  .modal .mh h3 { margin: 0; font-size: 16px; }
+  .modal .mb { padding: 16px 20px; }
+  .modal .mf { display: flex; justify-content: flex-end; gap: 8px; padding: 12px 20px; border-top: 1px solid var(--border); }
+  .x { border: 0; background: none; font-size: 18px; cursor: pointer; color: var(--text-3); }
+  .flag { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 99px; }
+  .flag.red { background: #FEE2E2; color: #B91C1C; } .flag.amber { background: #FEF3C7; color: #92400E; } .flag.green { background: #DCFCE7; color: #166534; } .flag.blue { background: #DBEAFE; color: #1D4ED8; } .flag.gray { background: rgba(120,120,128,.14); color: var(--text-2); }
+  .empty { padding: 28px; text-align: center; color: var(--text-3); font-size: 13px; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; } @media (max-width: 800px) { .grid2 { grid-template-columns: 1fr; } }
+  label.f { display: block; font-size: 12px; font-weight: 600; color: var(--text-2); margin-bottom: 4px; }
+
+  .grid { border-collapse: collapse; font-size: 13px; width: 100%; } .grid th, .grid td { padding: 9px 10px; border-bottom: 1px solid var(--border); text-align: left; }
+  .grid td.c { text-align: center; } .grid button { font: inherit; font-size: 12px; }
+  .comp { border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; margin-bottom: 12px; background: rgba(255,255,255,.5); }
+  .comp h4 { margin: 0; font-size: 14px; } .ind { font-size: 12.5px; color: var(--text-2); background: var(--surface-2); border-radius: 8px; padding: 8px 10px; margin: 8px 0; white-space: pre-wrap; }
+  .scale { display: flex; gap: 6px; flex-wrap: wrap; } .scale label { flex: 1; min-width: 110px; border: 1px solid var(--border); border-radius: 10px; padding: 8px; cursor: pointer; font-size: 12px; text-align: center; background: var(--surface); }
+  .scale label b { display: block; font-size: 16px; } .scale input { display: none; } .scale label.on { border-color: var(--pink); background: var(--pink-bg); color: var(--pink-dark); }
+  .comp textarea { margin: 8px 0 0; }
+  .bsel { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; } .bsel button { border: 1px solid var(--border); background: var(--surface); border-radius: 99px; padding: 7px 14px; font: inherit; font-size: 13px; cursor: pointer; } .bsel button.on { background: var(--pink); color: #fff; border-color: var(--pink); }
+
+</style>
+</head>
+<body><script>/* sidebar Assessment Portal dari cache — inline supaya ikut paint pertama (tanpa kedip) */(function () { try { var c = JSON.parse(sessionStorage.getItem('apNavCache') || 'null'); if (!c || !c.html) return; var st = document.createElement('style'); st.id = 'ap-shell-css'; st.textContent = c.css; document.head.appendChild(st); var box = document.createElement('div'); box.innerHTML = c.html; var nav = box.firstElementChild; if (c.sig) nav.setAttribute('data-sig', c.sig); var cur = location.pathname.split('/').pop() || 'index.html'; nav.querySelectorAll('a.as-item').forEach(function (a) { a.classList.toggle('active', a.getAttribute('href') === cur); }); document.body.prepend(nav); document.body.classList.add('has-admin-sidebar'); } catch (e) {} })();</script><i id="ap-nav-ready" hidden></i><script>/* loading screen portal — tampil sampai halaman siap (appShell muncul / gate berisi pesan) */(function(){var id=document.documentElement.lang==='id';/* cek versi: kalau browser masih menyimpan halaman versi lama, muat ulang sekali */var BUILD='20261208-094515';try{fetch('build.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=(v||'').trim();if(v&&v!==BUILD&&sessionStorage.getItem('tmsBuildReload')!==v){sessionStorage.setItem('tmsBuildReload',v);location.reload()}}).catch(function(){})}catch(e){}var css='body.tms-loading #gate{display:none!important}.tms-loader{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;z-index:36;transition:opacity .35s ease;background:rgba(246,246,250,.35);-webkit-backdrop-filter:blur(18px) saturate(1.1);backdrop-filter:blur(18px) saturate(1.1)}body.has-admin-sidebar .tms-loader{left:232px}.tms-loader.out{opacity:0;pointer-events:none}.tms-loader .bx{display:flex;flex-direction:column;align-items:center;gap:14px;padding:28px 34px;border-radius:20px;background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.7);box-shadow:0 12px 40px rgba(0,0,0,.08);min-width:240px}.tms-loader .t{font-weight:700;font-size:15px;color:#1d1d1f}.tms-loader .s{font-size:12.5px;color:#86868b;text-align:center;max-width:260px}.tms-loader .s:empty{display:none}.tms-loader .bar{width:200px;height:5px;border-radius:99px;background:rgba(230,0,122,.12);overflow:hidden}.tms-loader .bar i{display:block;width:40%;height:100%;border-radius:99px;background:#E6007A;animation:tmsBar 1.1s ease-in-out infinite}@keyframes tmsBar{0%{transform:translateX(-100%)}100%{transform:translateX(250%)}}@media (max-width:900px){body.has-admin-sidebar .tms-loader{left:0}}@media (prefers-reduced-motion:reduce){.tms-loader .bar i{animation-duration:2.4s}}';var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);document.body.classList.add('tms-loading');var L=document.createElement('div');L.className='tms-loader';L.setAttribute('role','status');L.innerHTML='<div class="bx"><div class="t">'+(id?'Memuat data…':'Loading data…')+'</div><div class="bar"><i></i></div><div class="s"></div></div>';document.body.appendChild(L);var sub=L.querySelector('.s');var t1=setTimeout(function(){sub.textContent=id?'Sebentar lagi…':'Almost there…'},3500);var t2=setTimeout(function(){sub.textContent=id?'Lebih lama dari biasanya. Cek koneksi, lalu refresh kalau tidak kunjung muncul.':'Taking longer than usual. Check your connection, then refresh if nothing appears.'},15000);window.tmsReady=window.appReady=function(){window.__tmsReady=true;check()};function ready(){var g=document.getElementById('gate'),gt=document.getElementById('gateTitle');if(window.__tmsReady)return true;if(g&&g.style.display!=='none'&&gt&&gt.textContent.trim()&&!/^(loading|memuat)/i.test(gt.textContent.trim()))return true;return false}var mo;function check(){if(!ready())return;mo&&mo.disconnect();clearTimeout(t1);clearTimeout(t2);document.body.classList.remove('tms-loading');L.classList.add('out');setTimeout(function(){L.remove()},380)}mo=new MutationObserver(check);mo.observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['style','class'],characterData:true});})();</script>
+
+<div id="gate" class="locked-state" style="display:none;">
+  <p class="text-h2" id="gateTitle" style="margin-bottom:8px;">Loading...</p>
+  <p class="text-sub" id="gateSub"></p>
+</div>
+
+<div id="appShell" style="display:none;">
+  <div class="topbar">
+    <div style="display:flex; align-items:center; gap:16px;">
+      <a href="index.html" class="sidebar-logo" style="margin:0; text-decoration:none;">anteraja Assessment</a>
+    </div>
+    <div class="user-chip"><img class="avatar" id="userAvatar" src=""><span id="userName"></span></div>
+  </div>
+  <div class="wrap wide">
+    <div class="page-head"><h1 class="text-h1" style="margin:0;">My Assessments</h1><span class="muted" id="sub"></span></div>
+    <div class="bsel" id="bsel"></div>
+    <div class="card panel" style="padding:0;" id="gridBox"></div>
+    <div class="modal-bg" id="m"><div class="modal">
+      <div class="mh"><div><h3 id="mTitle"></h3><div class="muted" id="mSub"></div></div><button class="x" data-close>✕</button></div>
+      <div class="mb" id="mBody"></div>
+      <div class="mf"><span class="muted" id="mNote" style="margin-right:auto;"></span><button class="btn btn-outline" data-close>Cancel</button><button class="btn btn-outline" id="mDraft">Save Draft</button><button class="btn btn-primary" id="mSubmit">Submit</button></div></div></div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script type="module">
+  import { F, esc, toast, bootPage, grab, db, todayISO, methodsOf, ratingId, finalId } from './ap-data.js?v=20261208a';
+  import { doc, setDoc, serverTimestamp, where } from '../fb/firebase-firestore.js?v=20261204a';
+  import { DEFAULT_SCALE, levelLabel } from '../competency-shared.js?v=20261204a';
+  let me, email, batches = [], compById = {}, ratings = [], finals = [], scale = DEFAULT_SCALE, B = null, cur = null;
+  function drawSel(){ F('bsel').innerHTML = batches.map(b => `<button data-id="${b.id}" class="${b.id === B?.id ? 'on' : ''}">${esc(b.nama)} <span style="opacity:.7;">· ${esc(b.tanggal || '')}</span></button>`).join('');
+    F('bsel').querySelectorAll('button').forEach(x => x.onclick = () => { B = batches.find(b => b.id === x.dataset.id); drawSel(); drawGrid(); }); }
+  function drawGrid(){
+    if(!B){ F('gridBox').innerHTML = '<div class="empty">You have no assessment assignments.</div>'; return; }
+    const ms = methodsOf(B, email);
+    const done = ratings.filter(r => r.batchId === B.id && r.status === 'submitted').length, total = ms.length * (B.participants || []).length;
+    F('gridBox').innerHTML = `<div class="panel-h"><h3>${esc(B.nama)}</h3><span class="muted">${done}/${total} submitted · your methods: ${ms.map(esc).join(', ')}</span></div><div style="overflow:auto;"><table class="grid"><thead><tr><th>Participant</th>${ms.map(m => `<th style="text-align:center;">${esc(m)}</th>`).join('')}</tr></thead><tbody>
+      ${(B.participants || []).map(p => { const locked = finals.some(f => f.batchId === B.id && f.nik === p.nik && f.locked); return `<tr><td><b>${esc(p.nama)}</b><div class="muted">${esc(p.jabatan)} · ${esc(levelLabel(p.levelKey) || p.level || '')}${locked ? ' · <span class="flag green">finalised</span>' : ''}</div></td>
+        ${ms.map(m => { const r = ratings.find(x => x.batchId === B.id && x.nik === p.nik && x.method === m); return `<td class="c"><button class="btn ${r?.status === 'submitted' ? 'btn-outline' : 'btn-primary'} btn-sm" data-nik="${esc(p.nik)}" data-m="${esc(m)}" ${locked && !r ? 'disabled' : ''}>${r?.status === 'submitted' ? '✓ Submitted' : r ? 'Continue' : 'Rate'}</button></td>`; }).join('')}</tr>`; }).join('')}</tbody></table></div>`;
+    F('gridBox').querySelectorAll('button[data-nik]').forEach(b => b.onclick = () => openForm(b.dataset.nik, b.dataset.m));
+  }
+  function openForm(nik, method){
+    const p = B.participants.find(x => x.nik === nik); const cids = (B.matrix?.[method] || []).filter(c => (B.competencies || []).includes(c));
+    const r = ratings.find(x => x.batchId === B.id && x.nik === nik && x.method === method); const locked = finals.some(f => f.batchId === B.id && f.nik === nik && f.locked);
+    cur = { p, method, cids, scores: JSON.parse(JSON.stringify(r?.scores || {})), locked };
+    F('mTitle').textContent = `${p.nama} · ${method}`; F('mSub').textContent = `${p.jabatan} · rated against the ${levelLabel(p.levelKey) || p.level || ''} standard`;
+    F('mBody').innerHTML = cids.map(cid => { const c = compById[cid] || { nama: cid }; const ind = c.indikator?.[p.levelKey] || ''; const s = cur.scores[cid] || {};
+      return `<div class="comp" data-c="${cid}"><h4>${esc(c.nama)} <span class="flag gray">${esc(c.kategori || '')}</span></h4>
+        ${ind ? `<div class="ind"><b>Expected behaviour (${esc(levelLabel(p.levelKey))}):</b>\n${esc(ind)}</div>` : '<div class="muted" style="margin:6px 0;">No behavioural indicator for this level in the dictionary.</div>'}
+        <div class="scale">${scale.skala.map(x => `<label class="${Number(s.s) === x.skor ? 'on' : ''}" title="${esc(x.deskripsi)}"><input type="radio" name="s_${cid}" value="${x.skor}" ${Number(s.s) === x.skor ? 'checked' : ''} ${locked ? 'disabled' : ''}><b>${x.skor}</b>${esc(x.label)}</label>`).join('')}</div>
+        <textarea rows="2" placeholder="Behavioural evidence observed (what the participant said / did)" ${locked ? 'disabled' : ''}>${esc(s.ev || '')}</textarea></div>`; }).join('') || '<div class="empty">This method does not measure any competency in this batch.</div>';
+    F('mBody').querySelectorAll('.comp').forEach(box => { const cid = box.dataset.c;
+      box.querySelectorAll('input[type=radio]').forEach(x => x.onchange = () => { (cur.scores[cid] = cur.scores[cid] || {}).s = Number(x.value); box.querySelectorAll('.scale label').forEach(l => l.classList.toggle('on', l.contains(x))); });
+      box.querySelector('textarea').oninput = e => (cur.scores[cid] = cur.scores[cid] || {}).ev = e.target.value; });
+    F('mNote').textContent = locked ? 'Final scores for this participant are locked — ratings are read-only.' : r?.status === 'submitted' ? 'Already submitted — you can still correct and submit again.' : '';
+    F('mDraft').style.display = F('mSubmit').style.display = locked ? 'none' : ''; F('m').classList.add('on');
+  }
+  async function save(status){
+    if(status === 'submitted'){ const miss = cur.cids.filter(cid => cur.scores[cid]?.s == null); if(miss.length) return toast(`Rate every competency first (${miss.length} left).`); }
+    const id = ratingId(B.id, cur.p.nik, cur.method, email);
+    const data = { batchId: B.id, nik: cur.p.nik, method: cur.method, assessor: email, assessorNama: me.displayName || email, scores: cur.scores, status, updatedAt: serverTimestamp(), ...(status === 'submitted' ? { submittedAt: todayISO() } : {}) };
+    try { await setDoc(doc(db, 'apRatings', id), data); const i = ratings.findIndex(r => r.id === id); if(i >= 0) ratings[i] = { id, ...data }; else ratings.push({ id, ...data });
+      F('m').classList.remove('on'); drawGrid(); toast(status === 'submitted' ? 'Ratings submitted.' : 'Draft saved.'); } catch(err){ toast('Save failed: ' + err.message); }
+  }
+  bootPage({ allow: ['assessor'], init: async (profile) => {
+    me = profile; email = String(profile.email).toLowerCase();
+    let comps, sc; [batches, comps, ratings, sc] = await Promise.all([grab('apBatches', where('assessorEmails', 'array-contains', email)), grab('competencies'), grab('apRatings', where('assessor', '==', email)), grab('settings')]);
+    compById = Object.fromEntries(comps.map(c => [c.id, c])); const s = sc.find(x => x.id === 'competencyScale'); if(s?.skala?.length) scale = s;
+    finals = (await Promise.all(batches.map(b => grab('apFinals', where('batchId', '==', b.id))))).flat();
+    batches.sort((a, b) => String(b.tanggal).localeCompare(String(a.tanggal))); B = batches[0] || null;
+    F('sub').textContent = `${batches.length} batch(es) assigned to ${email}`;
+    document.querySelectorAll('[data-close]').forEach(b => b.onclick = () => b.closest('.modal-bg').classList.remove('on'));
+    F('mDraft').onclick = () => save('draft'); F('mSubmit').onclick = () => save('submitted');
+    drawSel(); drawGrid();
+  } });
+</script>
+<script type="module" src="./ap-shell.js?v=20261208a"></script>
+<script src="../lms-motion.js?v=20261109" defer></script>
+</body>
+</html>

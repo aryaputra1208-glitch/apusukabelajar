@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Potential Assessment — Anteraja Assessment Portal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../lms-design-system.css?v=20261105b">
+<link rel="expect" href="#ap-nav-ready" blocking="render">
+<link rel="stylesheet" href="../lms-glass.css?v=20261111b">
+
+<style>
+  .avatar { width: 28px; height: 28px; border-radius: 50%; }
+  .user-chip { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text-2); }
+  .wrap.wide { max-width: 1180px; }
+  .page-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+  .page-head .acts { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .page-head select, .page-head input { margin: 0; width: auto; }
+  .muted { color: var(--text-3); font-size: 12px; }
+  .panel { margin-bottom: 16px; }
+  .panel-h { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 14px 20px; border-bottom: 1px solid var(--border); }
+  .panel-h h3 { margin: 0; font-size: 15px; }
+  .pb { padding: 16px 20px; }
+  .dash-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-bottom: 16px; }
+  .dk { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-card); padding: 14px 16px; }
+  .dk .n { font-size: 26px; font-weight: 700; color: var(--pink); font-family: var(--font-display); }
+  .dk .l { font-weight: 700; font-size: 13px; margin-top: 2px; } .dk .s { font-size: 11.5px; color: var(--text-3); margin-top: 2px; }
+  .dk.warn .n { color: #B45309; } .dk.bad .n { color: #DC2626; }
+  table.t { width: 100%; border-collapse: collapse; font-size: 13px; }
+  table.t th { text-align: left; font-size: 11px; font-weight: 700; color: var(--text-3); padding: 9px 12px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+  table.t td { padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+  table.t tr.click { cursor: pointer; } table.t tr.click:hover td { background: rgba(230,0,122,.04); }
+  table.t .num { text-align: right; font-variant-numeric: tabular-nums; }
+  .tags { display: flex; gap: 6px; flex-wrap: wrap; }
+  .tag { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; padding: 4px 6px 4px 10px; border-radius: 99px; background: rgba(120,120,128,.12); }
+  .tag button { border: none; background: none; cursor: pointer; color: var(--text-3); font-size: 14px; line-height: 1; padding: 0 2px; }
+  .inline { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 13px; }
+  .inline input, .inline select { margin: 0; width: auto; }
+  .modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,.35); z-index: 60; display: none; align-items: flex-start; justify-content: center; padding: 40px 16px; overflow: auto; }
+  .modal-bg.on { display: flex; }
+  .modal { background: var(--surface); border-radius: var(--r-card); width: min(980px, 100%); box-shadow: 0 24px 60px rgba(0,0,0,.2); }
+  .modal .mh { display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; border-bottom: 1px solid var(--border); position: sticky; top: 0; background: var(--surface); border-radius: var(--r-card) var(--r-card) 0 0; z-index: 2; }
+  .modal .mh h3 { margin: 0; font-size: 16px; }
+  .modal .mb { padding: 16px 20px; }
+  .modal .mf { display: flex; justify-content: flex-end; gap: 8px; padding: 12px 20px; border-top: 1px solid var(--border); }
+  .x { border: 0; background: none; font-size: 18px; cursor: pointer; color: var(--text-3); }
+  .flag { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 99px; }
+  .flag.red { background: #FEE2E2; color: #B91C1C; } .flag.amber { background: #FEF3C7; color: #92400E; } .flag.green { background: #DCFCE7; color: #166534; } .flag.blue { background: #DBEAFE; color: #1D4ED8; } .flag.gray { background: rgba(120,120,128,.14); color: var(--text-2); }
+  .empty { padding: 28px; text-align: center; color: var(--text-3); font-size: 13px; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; } @media (max-width: 800px) { .grid2 { grid-template-columns: 1fr; } }
+  label.f { display: block; font-size: 12px; font-weight: 600; color: var(--text-2); margin-bottom: 4px; }
+
+  .form { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 18px; }
+  .ins { border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; background: rgba(255,255,255,.5); }
+  .ins h5 { margin: 0 0 2px; font-size: 13.5px; } .ins .muted { margin-bottom: 8px; }
+  .ins input, .ins select { margin: 0; } .dims { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; } .dims label { font-size: 11px; font-weight: 700; color: var(--text-3); }
+  .res { font-size: 12px; margin-top: 6px; font-weight: 600; color: var(--pink-dark); min-height: 16px; }
+  .sug { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; padding: 12px 14px; border-radius: 12px; background: var(--pink-bg); margin-top: 14px; }
+  .sug b.big { font-size: 26px; color: var(--pink); font-family: var(--font-display); }
+  .sug input { width: 100px; margin: 0; }
+  @media (max-width: 800px) { .form { grid-template-columns: 1fr; } }
+
+</style>
+</head>
+<body><script>/* sidebar Assessment Portal dari cache — inline supaya ikut paint pertama (tanpa kedip) */(function () { try { var c = JSON.parse(sessionStorage.getItem('apNavCache') || 'null'); if (!c || !c.html) return; var st = document.createElement('style'); st.id = 'ap-shell-css'; st.textContent = c.css; document.head.appendChild(st); var box = document.createElement('div'); box.innerHTML = c.html; var nav = box.firstElementChild; if (c.sig) nav.setAttribute('data-sig', c.sig); var cur = location.pathname.split('/').pop() || 'index.html'; nav.querySelectorAll('a.as-item').forEach(function (a) { a.classList.toggle('active', a.getAttribute('href') === cur); }); document.body.prepend(nav); document.body.classList.add('has-admin-sidebar'); } catch (e) {} })();</script><i id="ap-nav-ready" hidden></i><script>/* loading screen portal — tampil sampai halaman siap (appShell muncul / gate berisi pesan) */(function(){var id=document.documentElement.lang==='id';/* cek versi: kalau browser masih menyimpan halaman versi lama, muat ulang sekali */var BUILD='20261208-094515';try{fetch('build.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=(v||'').trim();if(v&&v!==BUILD&&sessionStorage.getItem('tmsBuildReload')!==v){sessionStorage.setItem('tmsBuildReload',v);location.reload()}}).catch(function(){})}catch(e){}var css='body.tms-loading #gate{display:none!important}.tms-loader{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;z-index:36;transition:opacity .35s ease;background:rgba(246,246,250,.35);-webkit-backdrop-filter:blur(18px) saturate(1.1);backdrop-filter:blur(18px) saturate(1.1)}body.has-admin-sidebar .tms-loader{left:232px}.tms-loader.out{opacity:0;pointer-events:none}.tms-loader .bx{display:flex;flex-direction:column;align-items:center;gap:14px;padding:28px 34px;border-radius:20px;background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.7);box-shadow:0 12px 40px rgba(0,0,0,.08);min-width:240px}.tms-loader .t{font-weight:700;font-size:15px;color:#1d1d1f}.tms-loader .s{font-size:12.5px;color:#86868b;text-align:center;max-width:260px}.tms-loader .s:empty{display:none}.tms-loader .bar{width:200px;height:5px;border-radius:99px;background:rgba(230,0,122,.12);overflow:hidden}.tms-loader .bar i{display:block;width:40%;height:100%;border-radius:99px;background:#E6007A;animation:tmsBar 1.1s ease-in-out infinite}@keyframes tmsBar{0%{transform:translateX(-100%)}100%{transform:translateX(250%)}}@media (max-width:900px){body.has-admin-sidebar .tms-loader{left:0}}@media (prefers-reduced-motion:reduce){.tms-loader .bar i{animation-duration:2.4s}}';var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);document.body.classList.add('tms-loading');var L=document.createElement('div');L.className='tms-loader';L.setAttribute('role','status');L.innerHTML='<div class="bx"><div class="t">'+(id?'Memuat data…':'Loading data…')+'</div><div class="bar"><i></i></div><div class="s"></div></div>';document.body.appendChild(L);var sub=L.querySelector('.s');var t1=setTimeout(function(){sub.textContent=id?'Sebentar lagi…':'Almost there…'},3500);var t2=setTimeout(function(){sub.textContent=id?'Lebih lama dari biasanya. Cek koneksi, lalu refresh kalau tidak kunjung muncul.':'Taking longer than usual. Check your connection, then refresh if nothing appears.'},15000);window.tmsReady=window.appReady=function(){window.__tmsReady=true;check()};function ready(){var g=document.getElementById('gate'),gt=document.getElementById('gateTitle');if(window.__tmsReady)return true;if(g&&g.style.display!=='none'&&gt&&gt.textContent.trim()&&!/^(loading|memuat)/i.test(gt.textContent.trim()))return true;return false}var mo;function check(){if(!ready())return;mo&&mo.disconnect();clearTimeout(t1);clearTimeout(t2);document.body.classList.remove('tms-loading');L.classList.add('out');setTimeout(function(){L.remove()},380)}mo=new MutationObserver(check);mo.observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['style','class'],characterData:true});})();</script>
+
+<div id="gate" class="locked-state" style="display:none;">
+  <p class="text-h2" id="gateTitle" style="margin-bottom:8px;">Loading...</p>
+  <p class="text-sub" id="gateSub"></p>
+</div>
+
+<div id="appShell" style="display:none;">
+  <div class="topbar">
+    <div style="display:flex; align-items:center; gap:16px;">
+      <a href="index.html" class="sidebar-logo" style="margin:0; text-decoration:none;">anteraja Assessment</a>
+    </div>
+    <div class="user-chip"><img class="avatar" id="userAvatar" src=""><span id="userName"></span></div>
+  </div>
+  <div class="wrap wide">
+    <div class="page-head"><h1 class="text-h1" style="margin:0;">Potential Assessment</h1>
+      <div class="acts"><a class="btn btn-outline" href="results.html">Import From Excel</a><button class="btn btn-primary" id="newBtn">+ New Assessment</button></div></div>
+    <div class="dash-kpis">
+      <div class="dk"><div class="n" id="kN">-</div><div class="l">Employees Assessed</div><div class="s">With a potential result</div></div>
+      <div class="dk"><div class="n" id="kAvg">-</div><div class="l">Average Skor Potensi</div><div class="s">Latest result per employee</div></div>
+      <div class="dk"><div class="n" id="kHi">-</div><div class="l">High Potential</div><div class="s">Skor Potensi ≥ 4</div></div>
+    </div>
+    <div class="card panel" style="padding:0;">
+      <div class="panel-h"><h3>Results</h3><input type="search" id="q" placeholder="Search name / NIK" style="width:220px; margin:0;"></div>
+      <div style="overflow:auto;"><table class="t"><thead><tr id="hdr"></tr></thead><tbody id="rows"></tbody></table></div>
+    </div>
+    <div class="modal-bg" id="m"><div class="modal">
+      <div class="mh"><h3 id="mTitle">New Potential Assessment</h3><button class="x" data-close>✕</button></div>
+      <div class="mb">
+        <div class="form"><div><label class="f">Employee</label><input list="empList" id="emp" placeholder="Type name or NIK"><datalist id="empList"></datalist><div class="muted" id="empInfo"></div></div>
+          <div class="grid2"><div><label class="f">Assessment date</label><input type="date" id="tgl"></div><div><label class="f">Provider / assessor</label><input id="prov" placeholder="e.g. Vendor X"></div></div></div>
+        <div class="form" id="insForm" style="margin-top:14px;"></div>
+        <div class="sug"><div><div class="muted">Suggested from weighted instruments</div><b class="big" id="sugV">–</b></div>
+          <div><label class="f">Skor Potensi (1–5) — final</label><input type="number" id="final" min="1" max="5" step="0.1"></div>
+          <div style="flex:1; min-width:220px;"><label class="f">Notes / reason if different from the suggestion</label><input id="note" style="margin:0;"></div></div>
+        <p class="muted" style="margin-top:10px;">Saving sends the result to TMS (Talent Profile, HAV Map potential axis). Test administration stays with the psychologist / vendor; only results are recorded here.</p>
+      </div>
+      <div class="mf"><button class="btn btn-outline" id="mDel" style="margin-right:auto; color:#DC2626; display:none;">Delete</button><button class="btn btn-outline" data-close>Cancel</button><button class="btn btn-primary" id="mSave">Save &amp; Send To TMS</button></div></div></div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script type="module">
+  import { F, esc, toast, bootPage, loadApConfig, grab, db, todayISO, f2, instrumentResult, suggestPotential, potentialDetail } from './ap-data.js?v=20261208a';
+  import { doc, setDoc, deleteDoc, collection, serverTimestamp } from '../fb/firebase-firestore.js?v=20261204a';
+  import { viewerEmailsFor } from '../competency-shared.js?v=20261204a';
+  let cfg, me, recs = [], emps = [], byNik = {}, editing = null, vals = {};
+  const latest = () => { const m = {}; recs.forEach(r => { if(!m[r.nik] || String(r.tanggal) > String(m[r.nik].tanggal)) m[r.nik] = r; }); return Object.values(m); };
+  const cell = (inst, v) => { const r = instrumentResult(inst, v); return r ? esc(inst.tipe === 'score' ? `${v} · ${r.label}` : r.label) : '–'; };
+  function draw(){
+    const q = F('q').value.toLowerCase(); const L = latest(); const show = cfg.instruments.slice(0, 4);
+    F('hdr').innerHTML = `<th>Date</th><th>Employee</th><th>Provider</th>${show.map(i => `<th>${esc(i.nama)}</th>`).join('')}<th class="num">Suggested</th><th class="num">Skor Potensi</th><th></th>`;
+    F('rows').innerHTML = [...recs].sort((a, b) => String(b.tanggal).localeCompare(String(a.tanggal))).filter(r => !q || `${r.nama} ${r.nik}`.toLowerCase().includes(q))
+      .map(r => `<tr class="click" data-id="${r.id}"><td>${esc(r.tanggal)}</td><td><b>${esc(r.nama)}</b><div class="muted">${esc(r.nik)} · ${esc(r.jabatan || '')}</div></td><td>${esc(r.penyelenggara || '–')}</td>
+        ${show.map(i => `<td>${cell(i, r.values?.[i.id])}</td>`).join('')}<td class="num">${f2(r.saran)}</td><td class="num"><b>${f2(r.potensi)}</b></td><td><span class="flag green">Sent to TMS</span></td></tr>`).join('')
+      || `<tr><td colspan="${6 + show.length}" class="empty">No potential results yet. Click <b>New Assessment</b>.</td></tr>`;
+    F('rows').querySelectorAll('tr[data-id]').forEach(tr => tr.onclick = () => openForm(recs.find(r => r.id === tr.dataset.id)));
+    const pots = L.map(r => Number(r.potensi)).filter(n => !isNaN(n));
+    F('kN').textContent = L.length; F('kAvg').textContent = pots.length ? f2(pots.reduce((a, b) => a + b, 0) / pots.length) : '–'; F('kHi').textContent = pots.filter(n => n >= 4).length;
+  }
+  function drawIns(){
+    F('insForm').innerHTML = cfg.instruments.map(i => `<div class="ins" data-id="${i.id}"><h5>${esc(i.nama)} ${Number(i.bobot) ? `<span class="flag blue">${i.bobot}% of potential</span>` : '<span class="flag gray">info only</span>'}</h5><div class="muted">${esc(i.catatan || '')}</div>
+      ${i.tipe === 'profile' ? `<div class="dims">${(i.dims || []).map(d => `<div><label>${esc(d)}</label><input type="number" step="any" data-dim="${esc(d)}" value="${vals[i.id]?.[d] ?? ''}"></div>`).join('')}</div>`
+        : i.tipe === 'category' ? `<select data-v><option value="">—</option>${(i.options || []).map(o => `<option ${vals[i.id] === o ? 'selected' : ''}>${esc(o)}</option>`).join('')}</select>`
+        : `<input type="number" step="any" data-v ${i.tipe === 'scale' ? 'min="1" max="5" placeholder="1–5"' : 'placeholder="Raw score"'} value="${vals[i.id] ?? ''}">`}
+      <div class="res"></div></div>`).join('');
+    F('insForm').querySelectorAll('.ins').forEach(box => { const inst = cfg.instruments.find(i => i.id === box.dataset.id);
+      const upd = () => { if(inst.tipe === 'profile'){ const o = {}; box.querySelectorAll('[data-dim]').forEach(x => { if(x.value !== '') o[x.dataset.dim] = Number(x.value); }); vals[inst.id] = Object.keys(o).length ? o : undefined; }
+        else { const x = box.querySelector('[data-v]'); vals[inst.id] = x.value === '' ? undefined : inst.tipe === 'category' ? x.value : Number(x.value); }
+        const r = instrumentResult(inst, vals[inst.id]); box.querySelector('.res').textContent = r ? `→ ${r.label}${r.poin != null ? ` (${r.poin} pts)` : ''}` : ''; sug(); };
+      box.querySelectorAll('input,select').forEach(x => x.oninput = upd); upd(); });
+  }
+  let lastSug = null;
+  function sug(){ const s = suggestPotential(cfg.instruments, vals); F('sugV').textContent = s == null ? '–' : f2(s);
+    if(F('final').value === '' || Number(F('final').value) === lastSug) F('final').value = s == null ? '' : s; lastSug = s; }
+  function openForm(r){
+    editing = r || null; vals = JSON.parse(JSON.stringify(r?.values || {})); lastSug = null;
+    F('mTitle').textContent = r ? `Potential Assessment — ${r.nama}` : 'New Potential Assessment';
+    F('emp').value = r ? `${r.nama} (${r.nik})` : ''; F('emp').disabled = !!r; F('empInfo').textContent = r ? `${r.jabatan || ''} · ${r.divisi || ''}` : '';
+    F('tgl').value = r?.tanggal || todayISO(); F('prov').value = r?.penyelenggara || ''; F('final').value = r?.potensi ?? ''; F('note').value = r?.catatan || '';
+    F('mDel').style.display = r ? '' : 'none'; drawIns(); F('m').classList.add('on');
+  }
+  const pickNik = () => { const v = F('emp').value; const m = v.match(/\(([^)]+)\)\s*$/); const nik = m ? m[1] : v.trim(); return byNik[nik] ? nik : null; };
+  async function save(){
+    const nik = editing ? editing.nik : pickNik(); if(!nik) return toast('Choose an employee from the list.');
+    const pot = F('final').value === '' ? null : Number(F('final').value); if(pot == null || pot < 1 || pot > 5) return toast('Fill the final Skor Potensi (1–5).');
+    const s = suggestPotential(cfg.instruments, vals); if(s != null && Math.abs(s - pot) >= 0.5 && !F('note').value.trim()) return toast('The final score differs from the suggestion — please write the reason in Notes.');
+    const e = byNik[nik] || {}; const clean = Object.fromEntries(Object.entries(vals).filter(([, v]) => v !== undefined));
+    const rec = { nik, nama: e.nama || editing?.nama || '', jabatan: e.jabatan || '', level: e.level || '', divisi: e.divisi || '', tanggal: F('tgl').value || todayISO(), penyelenggara: F('prov').value.trim(),
+      values: clean, saran: s, potensi: pot, catatan: F('note').value.trim(), updatedAt: serverTimestamp(), updatedBy: me.email };
+    const id = editing?.id || doc(collection(db, 'apPotential')).id; const acId = editing?.acResultId || `pot__${id}`;
+    try { F('mSave').disabled = true;
+      await setDoc(doc(db, 'acResults', acId), { nik, email: String(e.email || '').toLowerCase(), tanggal: rec.tanggal, penyelenggara: rec.penyelenggara || 'Potential Assessment', rekomendasi: '', catatan: rec.catatan, skor: {},
+        potensi: pot, potensiDetail: potentialDetail(cfg.instruments, clean), viewerEmails: viewerEmailsFor(nik, byNik), sumber: 'portal-potential', createdAt: serverTimestamp(), createdBy: me.email });
+      await setDoc(doc(db, 'apPotential', id), { ...rec, acResultId: acId });
+      const i = recs.findIndex(r => r.id === id); const full = { id, ...rec, acResultId: acId }; if(i >= 0) recs[i] = full; else recs.push(full);
+      F('m').classList.remove('on'); draw(); toast('Saved and sent to TMS.');
+    } catch(err){ toast('Save failed: ' + err.message); } finally { F('mSave').disabled = false; }
+  }
+  bootPage({ allow: ['tpac'], init: async (profile) => {
+    me = profile; cfg = await loadApConfig();
+    [recs, emps] = await Promise.all([grab('apPotential'), grab('employees')]); emps = emps.map(e => ({ ...e, nik: e.nik || e.id })); byNik = Object.fromEntries(emps.map(e => [e.nik, e]));
+    F('empList').innerHTML = emps.filter(e => !e.tanggalResign).map(e => `<option value="${esc(e.nama)} (${esc(e.nik)})">${esc(e.jabatan || '')}</option>`).join('');
+    F('emp').oninput = () => { const n = pickNik(); F('empInfo').textContent = n ? `${byNik[n].jabatan || ''} · ${byNik[n].level || ''} · ${byNik[n].divisi || ''}` : ''; };
+    F('q').oninput = draw; F('newBtn').onclick = () => openForm(null); F('mSave').onclick = save;
+    document.querySelectorAll('[data-close]').forEach(b => b.onclick = () => b.closest('.modal-bg').classList.remove('on'));
+    F('mDel').onclick = async () => { if(!confirm('Delete this potential result? It is also removed from TMS.')) return;
+      await deleteDoc(doc(db, 'apPotential', editing.id)); if(editing.acResultId) await deleteDoc(doc(db, 'acResults', editing.acResultId)).catch(() => {});
+      recs = recs.filter(r => r.id !== editing.id); F('m').classList.remove('on'); draw(); toast('Deleted.'); };
+    const n = new URLSearchParams(location.search).get('nik'); draw(); if(n && byNik[n]){ openForm(null); F('emp').value = `${byNik[n].nama} (${n})`; F('emp').oninput(); }
+  } });
+</script>
+<script type="module" src="./ap-shell.js?v=20261208a"></script>
+<script src="../lms-motion.js?v=20261109" defer></script>
+</body>
+</html>

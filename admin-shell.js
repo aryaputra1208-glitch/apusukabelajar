@@ -31,9 +31,19 @@ const CSS = `
 
 const here = () => location.pathname.split('/').pop() || 'index.html';
 
-function navFor(role, { nApproval = 0, nSubmissions = 0, tms = null, prog = {}, ac = false, cms = false } = {}) {
-  // tim Assessment Center → TMS Assessment Center; tim Competency Management → CMS
-  const acLinks = [...(ac ? [{ href: 'tms/assessment-center.html', icon: 'arrow-right', label: 'TMS: Assessment Center' }] : []), ...(cms ? [{ href: 'cms/index.html', icon: 'arrow-right', label: 'CMS' }] : [])];
+/** peran di Assessment Portal untuk tautan sidebar LMS (asesor batch, karyawan probation, atasannya) */
+async function apRoles(email) {
+  const has = async (col, f, op) => { try { return !(await getDocs(query(collection(db, col), where(f, op, email), limit(1)))).empty; } catch { return false; } };
+  const [assessor, probationer, atasan] = await Promise.all([has('apBatches', 'assessorEmails', 'array-contains'), has('apProbation', 'email', '=='), has('apProbation', 'atasanEmail', '==')]);
+  return { assessor, probationer, atasan };
+}
+function navFor(role, { nApproval = 0, nSubmissions = 0, tms = null, prog = {}, ac = false, cms = false, ap = null } = {}) {
+  // tim TPAC → Assessment Portal; tim Competency Management → CMS; asesor / karyawan probation / atasannya → halaman portal masing-masing
+  const id = role === 'trainee';
+  const acLinks = [...(ac ? [{ href: 'ap/index.html', icon: 'arrow-right', label: 'Assessment Portal' }] : []), ...(cms ? [{ href: 'cms/index.html', icon: 'arrow-right', label: 'CMS' }] : []),
+    ...(!ac && ap?.assessor ? [{ href: 'ap/rate.html', icon: 'arrow-right', label: id ? 'Penilaian Asesor' : 'My Assessments' }] : []),
+    ...(!ac && ap?.probationer ? [{ href: 'ap/my-probation.html', icon: 'arrow-right', label: 'KPI Probation Saya' }] : []),
+    ...(!ac && ap?.atasan ? [{ href: 'ap/probation-review.html', icon: 'arrow-right', label: 'Validasi Probation Tim' }] : [])];
   if (role === 'admin') return [
     { group: 'General', items: [{ href: 'index.html', icon: 'home', label: 'Home' }] },
     { group: 'Content', items: [
@@ -57,7 +67,7 @@ function navFor(role, { nApproval = 0, nSubmissions = 0, tms = null, prog = {}, 
       { href: 'trainer-analytics.html', icon: 'chart-bar', label: 'Module Analytics' },
       { href: 'training-dashboard-v2.html', icon: 'chart-bar', label: 'Training Dashboard' },
     ] },
-    { group: 'Other Apps', items: [{ href: 'tms/index.html', icon: 'arrow-right', label: 'TMS' }, { href: 'cms/index.html', icon: 'arrow-right', label: 'CMS' }] },
+    { group: 'Other Apps', items: [{ href: 'tms/index.html', icon: 'arrow-right', label: 'TMS' }, { href: 'cms/index.html', icon: 'arrow-right', label: 'CMS' }, { href: 'ap/index.html', icon: 'arrow-right', label: 'Assessment Portal' }] },
   ];
   if (role === 'trainer') return [
     { group: 'General', items: [{ href: 'index.html', icon: 'home', label: 'Home' }] },
@@ -154,6 +164,7 @@ onAuth(async (user) => {
       ]);
       opts.prog = await progInfo(false);
       [opts.ac, opts.cms] = await Promise.all([isAcTeam({ email }), isCmsTeam({ email })]);
+      opts.ap = await apRoles(email);
       const id = role === 'trainee';
       opts.tms = isViewer ? { href: 'tms/index.html', label: id ? 'TMS: Tim Anda' : 'TMS: Your Team' }
                : hasIdp ? { href: 'tms/my-idp.html', label: id ? 'IDP Saya' : 'My IDP' } : null;

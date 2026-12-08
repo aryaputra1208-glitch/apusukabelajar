@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Validasi Probation Tim — Anteraja Assessment Portal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../lms-design-system.css?v=20261105b">
+<link rel="expect" href="#ap-nav-ready" blocking="render">
+<link rel="stylesheet" href="../lms-glass.css?v=20261111b">
+
+<style>
+  .avatar { width: 28px; height: 28px; border-radius: 50%; }
+  .user-chip { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text-2); }
+  .wrap.wide { max-width: 1180px; }
+  .page-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+  .page-head .acts { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .page-head select, .page-head input { margin: 0; width: auto; }
+  .muted { color: var(--text-3); font-size: 12px; }
+  .panel { margin-bottom: 16px; }
+  .panel-h { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 14px 20px; border-bottom: 1px solid var(--border); }
+  .panel-h h3 { margin: 0; font-size: 15px; }
+  .pb { padding: 16px 20px; }
+  .dash-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-bottom: 16px; }
+  .dk { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-card); padding: 14px 16px; }
+  .dk .n { font-size: 26px; font-weight: 700; color: var(--pink); font-family: var(--font-display); }
+  .dk .l { font-weight: 700; font-size: 13px; margin-top: 2px; } .dk .s { font-size: 11.5px; color: var(--text-3); margin-top: 2px; }
+  .dk.warn .n { color: #B45309; } .dk.bad .n { color: #DC2626; }
+  table.t { width: 100%; border-collapse: collapse; font-size: 13px; }
+  table.t th { text-align: left; font-size: 11px; font-weight: 700; color: var(--text-3); padding: 9px 12px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+  table.t td { padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+  table.t tr.click { cursor: pointer; } table.t tr.click:hover td { background: rgba(230,0,122,.04); }
+  table.t .num { text-align: right; font-variant-numeric: tabular-nums; }
+  .tags { display: flex; gap: 6px; flex-wrap: wrap; }
+  .tag { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; padding: 4px 6px 4px 10px; border-radius: 99px; background: rgba(120,120,128,.12); }
+  .tag button { border: none; background: none; cursor: pointer; color: var(--text-3); font-size: 14px; line-height: 1; padding: 0 2px; }
+  .inline { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 13px; }
+  .inline input, .inline select { margin: 0; width: auto; }
+  .modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,.35); z-index: 60; display: none; align-items: flex-start; justify-content: center; padding: 40px 16px; overflow: auto; }
+  .modal-bg.on { display: flex; }
+  .modal { background: var(--surface); border-radius: var(--r-card); width: min(980px, 100%); box-shadow: 0 24px 60px rgba(0,0,0,.2); }
+  .modal .mh { display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; border-bottom: 1px solid var(--border); position: sticky; top: 0; background: var(--surface); border-radius: var(--r-card) var(--r-card) 0 0; z-index: 2; }
+  .modal .mh h3 { margin: 0; font-size: 16px; }
+  .modal .mb { padding: 16px 20px; }
+  .modal .mf { display: flex; justify-content: flex-end; gap: 8px; padding: 12px 20px; border-top: 1px solid var(--border); }
+  .x { border: 0; background: none; font-size: 18px; cursor: pointer; color: var(--text-3); }
+  .flag { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 99px; }
+  .flag.red { background: #FEE2E2; color: #B91C1C; } .flag.amber { background: #FEF3C7; color: #92400E; } .flag.green { background: #DCFCE7; color: #166534; } .flag.blue { background: #DBEAFE; color: #1D4ED8; } .flag.gray { background: rgba(120,120,128,.14); color: var(--text-2); }
+  .empty { padding: 28px; text-align: center; color: var(--text-3); font-size: 13px; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; } @media (max-width: 800px) { .grid2 { grid-template-columns: 1fr; } }
+  label.f { display: block; font-size: 12px; font-weight: 600; color: var(--text-2); margin-bottom: 4px; }
+
+  .pcard { margin-bottom: 16px; padding: 0; }
+  .sumbox { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .sumbox div { background: var(--surface-2); border-radius: 10px; padding: 10px 12px; } .sumbox b { display: block; font-size: 18px; } .sumbox span { font-size: 11.5px; color: var(--text-3); }
+  .month { border: 1px solid var(--border); border-radius: 12px; margin-top: 12px; }
+  .month .mh2 { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; padding: 10px 14px; border-bottom: 1px solid var(--border); background: rgba(255,255,255,.5); border-radius: 12px 12px 0 0; }
+  .month .mh2 b { font-size: 14px; } .month .mb2 { padding: 10px 14px; }
+  .krow { display: grid; grid-template-columns: 1.6fr 1fr 150px; gap: 10px; align-items: center; padding: 6px 0; border-bottom: 1px dashed var(--border); font-size: 13px; }
+  .krow:last-child { border-bottom: 0; } .krow input { margin: 0; }
+  .note { font-size: 12.5px; padding: 8px 10px; border-radius: 8px; background: #FEF3C7; color: #92400E; margin: 6px 0; }
+  .kt { width: 100%; border-collapse: collapse; font-size: 12.5px; } .kt th { text-align: left; font-size: 11px; color: var(--text-3); padding: 6px; border-bottom: 1px solid var(--border); } .kt td { padding: 6px; border-bottom: 1px solid var(--border); } .kt input, .kt select { margin: 0; padding: 6px 8px; font-size: 12.5px; }
+  @media (max-width: 700px) { .sumbox { grid-template-columns: 1fr 1fr; } .krow { grid-template-columns: 1fr; } }
+
+</style>
+</head>
+<body><script>/* sidebar Assessment Portal dari cache — inline supaya ikut paint pertama (tanpa kedip) */(function () { try { var c = JSON.parse(sessionStorage.getItem('apNavCache') || 'null'); if (!c || !c.html) return; var st = document.createElement('style'); st.id = 'ap-shell-css'; st.textContent = c.css; document.head.appendChild(st); var box = document.createElement('div'); box.innerHTML = c.html; var nav = box.firstElementChild; if (c.sig) nav.setAttribute('data-sig', c.sig); var cur = location.pathname.split('/').pop() || 'index.html'; nav.querySelectorAll('a.as-item').forEach(function (a) { a.classList.toggle('active', a.getAttribute('href') === cur); }); document.body.prepend(nav); document.body.classList.add('has-admin-sidebar'); } catch (e) {} })();</script><i id="ap-nav-ready" hidden></i><script>/* loading screen portal — tampil sampai halaman siap (appShell muncul / gate berisi pesan) */(function(){var id=document.documentElement.lang==='id';/* cek versi: kalau browser masih menyimpan halaman versi lama, muat ulang sekali */var BUILD='20261208-094515';try{fetch('build.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=(v||'').trim();if(v&&v!==BUILD&&sessionStorage.getItem('tmsBuildReload')!==v){sessionStorage.setItem('tmsBuildReload',v);location.reload()}}).catch(function(){})}catch(e){}var css='body.tms-loading #gate{display:none!important}.tms-loader{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;z-index:36;transition:opacity .35s ease;background:rgba(246,246,250,.35);-webkit-backdrop-filter:blur(18px) saturate(1.1);backdrop-filter:blur(18px) saturate(1.1)}body.has-admin-sidebar .tms-loader{left:232px}.tms-loader.out{opacity:0;pointer-events:none}.tms-loader .bx{display:flex;flex-direction:column;align-items:center;gap:14px;padding:28px 34px;border-radius:20px;background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.7);box-shadow:0 12px 40px rgba(0,0,0,.08);min-width:240px}.tms-loader .t{font-weight:700;font-size:15px;color:#1d1d1f}.tms-loader .s{font-size:12.5px;color:#86868b;text-align:center;max-width:260px}.tms-loader .s:empty{display:none}.tms-loader .bar{width:200px;height:5px;border-radius:99px;background:rgba(230,0,122,.12);overflow:hidden}.tms-loader .bar i{display:block;width:40%;height:100%;border-radius:99px;background:#E6007A;animation:tmsBar 1.1s ease-in-out infinite}@keyframes tmsBar{0%{transform:translateX(-100%)}100%{transform:translateX(250%)}}@media (max-width:900px){body.has-admin-sidebar .tms-loader{left:0}}@media (prefers-reduced-motion:reduce){.tms-loader .bar i{animation-duration:2.4s}}';var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);document.body.classList.add('tms-loading');var L=document.createElement('div');L.className='tms-loader';L.setAttribute('role','status');L.innerHTML='<div class="bx"><div class="t">'+(id?'Memuat data…':'Loading data…')+'</div><div class="bar"><i></i></div><div class="s"></div></div>';document.body.appendChild(L);var sub=L.querySelector('.s');var t1=setTimeout(function(){sub.textContent=id?'Sebentar lagi…':'Almost there…'},3500);var t2=setTimeout(function(){sub.textContent=id?'Lebih lama dari biasanya. Cek koneksi, lalu refresh kalau tidak kunjung muncul.':'Taking longer than usual. Check your connection, then refresh if nothing appears.'},15000);window.tmsReady=window.appReady=function(){window.__tmsReady=true;check()};function ready(){var g=document.getElementById('gate'),gt=document.getElementById('gateTitle');if(window.__tmsReady)return true;if(g&&g.style.display!=='none'&&gt&&gt.textContent.trim()&&!/^(loading|memuat)/i.test(gt.textContent.trim()))return true;return false}var mo;function check(){if(!ready())return;mo&&mo.disconnect();clearTimeout(t1);clearTimeout(t2);document.body.classList.remove('tms-loading');L.classList.add('out');setTimeout(function(){L.remove()},380)}mo=new MutationObserver(check);mo.observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['style','class'],characterData:true});})();</script>
+
+<div id="gate" class="locked-state" style="display:none;">
+  <p class="text-h2" id="gateTitle" style="margin-bottom:8px;">Loading...</p>
+  <p class="text-sub" id="gateSub"></p>
+</div>
+
+<div id="appShell" style="display:none;">
+  <div class="topbar">
+    <div style="display:flex; align-items:center; gap:16px;">
+      <a href="index.html" class="sidebar-logo" style="margin:0; text-decoration:none;">anteraja Assessment</a>
+    </div>
+    <div class="user-chip"><img class="avatar" id="userAvatar" src=""><span id="userName"></span></div>
+  </div>
+  <div class="wrap wide">
+    <div class="page-head"><h1 class="text-h1" style="margin:0;">Validasi Probation Tim</h1><span class="muted" id="sub"></span></div>
+    <div id="list"></div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script type="module">
+  import { F, esc, toast, bootPage, loadApConfig, grab, db, todayISO, pct, f1, uid, probationStatus, probationCalc, monthWindow, STAGE_ID, DECISION_ID, AGG_ID } from './ap-data.js?v=20261208a';
+  import { doc, updateDoc, serverTimestamp, where } from '../fb/firebase-firestore.js?v=20261204a';
+  let cfg, me, list = [], open = null;
+  const STATUS_ID = { draft: ['gray', 'Draft'], submitted: ['blue', 'Menunggu validasi atasan'], approved: ['green', 'Sudah divalidasi'], revision: ['amber', 'Perlu diperbaiki'] };
+  const ach = v => v == null ? '–' : pct(v);
+  function summary(p){ const s = probationStatus(p, cfg), c = probationCalc(p, cfg, { includePending: true }), v = probationCalc(p, cfg);
+    return `<div class="sumbox"><div><b>${STAGE_ID[s.stage]}</b><span>Tahap · ${esc(p.startDate)} s/d ${esc(s.end)}</span></div>
+      <div><b>${ach(v.score)}</b><span>Capaian (bulan tervalidasi)</span></div>
+      <div><b style="color:${s.risk ? '#DC2626' : 'inherit'}">${ach(c.projScore)}</b><span>Proyeksi akhir bulan ke-${p.months} · target ${cfg.probation.threshold}%</span></div>
+      <div><b>${s.monthsDone}/${p.months}</b><span>Bulan tervalidasi</span></div></div>
+      ${s.risk ? `<div class="note" style="background:#FEE2E2;color:#B91C1C;margin-top:10px;">Proyeksi capaian di akhir masa probation di bawah ${cfg.probation.threshold}%. Diskusikan langkah perbaikan dengan ${p.email === me.email.toLowerCase() ? 'atasan Anda' : 'karyawan'}.</div>` : ''}
+      ${p.decision ? `<div class="note" style="background:#DCFCE7;color:#166534;margin-top:10px;">Keputusan probation: <b>${DECISION_ID[p.decision.result]}</b>${p.decision.note ? ' — ' + esc(p.decision.note) : ''}</div>` : ''}`; }
+
+  function kpiEditor(p){
+    return `<table class="kt"><thead><tr><th>KPI</th><th>Satuan</th><th>Target</th><th>Bobot %</th><th>Arah</th><th>Dihitung</th><th></th></tr></thead><tbody>
+      ${p.kpis.map((k, i) => `<tr data-i="${i}"><td><input data-k="nama" value="${esc(k.nama)}" placeholder="Nama KPI"></td><td><input data-k="satuan" value="${esc(k.satuan || '')}" style="width:80px;"></td>
+        <td><input type="number" data-k="target" value="${k.target ?? ''}" style="width:90px;"></td><td><input type="number" data-k="bobot" value="${k.bobot ?? ''}" style="width:70px;"></td>
+        <td><select data-k="arah"><option value="higher" ${k.arah !== 'lower' ? 'selected' : ''}>Makin besar makin baik</option><option value="lower" ${k.arah === 'lower' ? 'selected' : ''}>Makin kecil makin baik</option></select></td>
+        <td><select data-k="agregasi">${Object.entries(AGG_ID).map(([a, l]) => `<option value="${a}" ${(k.agregasi || 'sum') === a ? 'selected' : ''}>${l}</option>`).join('')}</select></td><td><button class="x" data-del="${i}">✕</button></td></tr>`).join('') || '<tr><td colspan="7" class="muted">Belum ada KPI.</td></tr>'}</tbody></table>
+      <div class="inline" style="margin-top:8px;"><button class="btn btn-outline btn-sm" data-kadd>+ KPI</button><span class="muted">Total bobot: <b>${p.kpis.reduce((a, k) => a + (Number(k.bobot) || 0), 0)}%</b></span><span style="flex:1"></span><button class="btn btn-primary btn-sm" data-kagree>Simpan &amp; Setujui KPI</button></div>`;
+  }
+  function draw(){
+    F('list').innerHTML = list.map(p => { const s = probationStatus(p, cfg); const isOpen = open === p.id; const locked = Object.values(p.realisasi || {}).some(m => m.status && m.status !== 'draft');
+      const badge = s.pending.length ? `<span class="flag blue">${s.pending.length} perlu divalidasi</span>` : !p.kpiAgreed ? '<span class="flag amber">KPI belum disetujui</span>' : s.risk ? '<span class="flag red">Berisiko</span>' : p.decision ? `<span class="flag gray">${DECISION_ID[p.decision.result]}</span>` : '<span class="flag green">Berjalan</span>';
+      const months = !isOpen ? '' : [...Array(p.months)].map((_, i) => { const k = i + 1, w = monthWindow(p, k, cfg), m = p.realisasi?.[k];
+        const st = m?.status ? STATUS_ID[m.status] : todayISO() >= w.from ? ['gray', 'Belum diisi karyawan'] : ['gray', 'Belum dibuka'];
+        return `<div class="month" data-p="${p.id}" data-k="${k}"><div class="mh2"><div><b>Bulan ${k}</b> <span class="muted">${w.from} s/d ${w.to}</span></div><span class="flag ${st[0]}">${st[1]}</span></div>
+          ${m && m.status !== 'draft' ? `<div class="mb2">${p.kpis.map(kpi => `<div class="krow"><div><b>${esc(kpi.nama)}</b><div class="muted">Target ${f1(kpi.target)} ${esc(kpi.satuan || '')} · bobot ${kpi.bobot ?? 0}%</div></div><div class="muted">Realisasi</div>
+              ${m.status === 'submitted' ? `<input type="number" step="any" data-kpi="${kpi.id}" value="${m.values?.[kpi.id] ?? ''}" title="Boleh dikoreksi sebelum divalidasi">` : `<b>${m.values?.[kpi.id] != null ? f1(m.values[kpi.id]) : '–'}</b>`}</div>`).join('')}
+            ${m.note ? `<div class="muted" style="margin-top:6px;">Catatan karyawan: ${esc(m.note)}</div>` : ''}
+            ${m.status === 'submitted' ? `<textarea data-rnote rows="2" placeholder="Catatan (wajib kalau minta perbaikan)" style="margin-top:8px;"></textarea>
+              <div class="inline" style="justify-content:flex-end; margin-top:8px;"><button class="btn btn-outline btn-sm" data-rev>Minta Perbaikan</button><button class="btn btn-primary btn-sm" data-ok>Validasi</button></div>` : m.reviewNote ? `<div class="muted">Catatan Anda: ${esc(m.reviewNote)}</div>` : ''}</div>` : ''}</div>`; }).join('');
+      return `<div class="card pcard" data-id="${p.id}"><div class="panel-h" style="cursor:pointer;" data-toggle><div><h3>${esc(p.nama)}</h3><div class="muted">${esc(p.nik)} · ${esc(p.jabatan || '')} · ${esc(p.startDate)} s/d ${esc(s.end)}</div></div>${badge}</div>
+        ${isOpen ? `<div class="pb">${summary(p)}<h4 style="margin:16px 0 8px;">KPI Probation ${p.kpiAgreed ? `<span class="flag green">Disetujui ${esc(p.kpiAgreed.by)} · ${esc(p.kpiAgreed.at)}</span>` : ''}</h4>
+          ${locked || p.decision ? `<table class="kt"><thead><tr><th>KPI</th><th>Target</th><th>Bobot</th><th>Dihitung</th><th>Capaian</th><th>Proyeksi</th></tr></thead><tbody>${probationCalc(p, cfg, { includePending: true }).kpis.map(r => `<tr><td>${esc(r.kpi.nama)}</td><td>${f1(r.kpi.target)} ${esc(r.kpi.satuan || '')}</td><td>${r.kpi.bobot ?? 0}%</td><td>${AGG_ID[r.kpi.agregasi || 'sum']}</td><td>${pct(r.achActual)}</td><td>${pct(r.achProj)}</td></tr>`).join('')}</tbody></table><div class="muted" style="margin-top:6px;">KPI terkunci karena realisasi sudah mulai diisi. Hubungi tim Talent Placement kalau perlu diubah.</div>` : kpiEditor(p)}
+          ${months}</div>` : ''}</div>`; }).join('') || '<div class="card empty">Tidak ada anggota tim Anda yang sedang probation.</div>';
+    F('list').querySelectorAll('.pcard').forEach(card => { const p = list.find(x => x.id === card.dataset.id);
+      card.querySelector('[data-toggle]').onclick = () => { open = open === p.id ? null : p.id; draw(); };
+      card.querySelectorAll('tr[data-i]').forEach(tr => { const k = p.kpis[Number(tr.dataset.i)]; tr.querySelectorAll('[data-k]').forEach(inp => inp.onchange = () => { const f = inp.dataset.k; k[f] = ['target', 'bobot'].includes(f) ? (inp.value === '' ? null : Number(inp.value)) : inp.value; if(f === 'bobot') draw(); });
+        tr.querySelector('[data-del]').onclick = () => { p.kpis.splice(Number(tr.dataset.i), 1); draw(); }; });
+      card.querySelector('[data-kadd]')?.addEventListener('click', () => { p.kpis.push({ id: uid(), nama: '', satuan: '', target: null, bobot: null, arah: 'higher', agregasi: 'sum' }); draw(); });
+      card.querySelector('[data-kagree]')?.addEventListener('click', async () => {
+        if(!p.kpis.length || p.kpis.some(k => !String(k.nama).trim() || k.target == null)) return toast('Setiap KPI perlu nama dan target.');
+        const tw = p.kpis.reduce((a, k) => a + (Number(k.bobot) || 0), 0); if(tw !== 100 && !confirm(`Total bobot ${tw}%, bukan 100%. Tetap simpan?`)) return;
+        p.kpiAgreed = { by: me.email, at: todayISO() };
+        try { await updateDoc(doc(db, 'apProbation', p.id), { kpis: p.kpis, kpiAgreed: p.kpiAgreed, updatedAt: serverTimestamp() }); draw(); toast('KPI disimpan dan disetujui. Karyawan sekarang bisa mengisi realisasi.'); } catch(err){ toast('Gagal: ' + err.message); } });
+      card.querySelectorAll('.month').forEach(box => { const k = box.dataset.k;
+        const act = async ok => { const m = { ...p.realisasi[k] }; const note = box.querySelector('[data-rnote]').value.trim();
+          if(!ok && !note) return toast('Tulis catatan perbaikan untuk karyawan.');
+          box.querySelectorAll('[data-kpi]').forEach(inp => { if(inp.value !== '') m.values = { ...m.values, [inp.dataset.kpi]: Number(inp.value) }; });
+          Object.assign(m, { status: ok ? 'approved' : 'revision', reviewNote: note, reviewedBy: me.email, reviewedAt: todayISO() });
+          try { await updateDoc(doc(db, 'apProbation', p.id), { [`realisasi.${k}`]: m, updatedAt: serverTimestamp() }); p.realisasi[k] = m; draw(); toast(ok ? `Bulan ${k} divalidasi.` : `Bulan ${k} dikembalikan ke karyawan.`); } catch(err){ toast('Gagal: ' + err.message); } };
+        box.querySelector('[data-ok]')?.addEventListener('click', () => act(true)); box.querySelector('[data-rev]')?.addEventListener('click', () => act(false)); });
+    });
+  }
+  bootPage({ lang: 'id', allow: ['atasan'], init: async (profile) => {
+    me = profile; cfg = await loadApConfig();
+    list = (await grab('apProbation', where('atasanEmail', '==', String(profile.email).toLowerCase()))).sort((a, b) => (probationStatus(b, cfg).pending.length - probationStatus(a, cfg).pending.length) || String(a.startDate).localeCompare(String(b.startDate)));
+    const first = list.find(p => probationStatus(p, cfg).pending.length || !p.kpiAgreed); open = first?.id || list[0]?.id || null;
+    F('sub').textContent = `${list.filter(p => !p.decision).length} anggota tim sedang probation`; draw();
+  } });
+</script>
+<script type="module" src="./ap-shell.js?v=20261208a"></script>
+<script src="../lms-motion.js?v=20261109" defer></script>
+</body>
+</html>

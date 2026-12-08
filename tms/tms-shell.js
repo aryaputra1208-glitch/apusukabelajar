@@ -92,19 +92,17 @@ onAuth(async (user) => {
       { group: 'Data Input', items: isAdmin ? [
         { href: 'employees.html', icon: 'users', label: 'Employees' },
         { href: 'performance.html', icon: 'chart-bar', label: 'Performance Data' },
-        { href: 'assessment-center.html', icon: 'file-text', label: 'Assessment Center' },
       ] : [] },
       { group: 'Settings', items: isAdmin ? [
         { href: 'competencies.html', icon: 'layout-grid', label: 'Competency Dictionary' },
         { href: 'hav-setup.html', icon: 'settings', label: 'HAV Map Setup' },
       ] : [] },
       { group: 'Assessment', items: isAc ? [
-        { href: 'assessment-center.html', icon: 'file-text', label: 'Assessment Center' },
         { href: 'competencies.html', icon: 'layout-grid', label: 'Competency Dictionary' },
       ] : [] },
       { group: 'Mentoring', items: nMentor ? [{ href: 'mentor-idp.html', icon: 'users', label: isAdmin ? 'My Mentees' : 'IDP', badge: nPendingMine || '' }] : [] },
       { group: 'For You', items: nIdp ? [{ href: 'my-idp.html', icon: 'file-text', label: 'IDP Saya' }] : [] },
-      { group: 'Other Apps', items: [{ href: '../index.html', icon: 'arrow-right', label: 'LMS' }, ...(isAdmin ? [{ href: '../cms/index.html', icon: 'arrow-right', label: 'CMS' }] : [])] },
+      { group: 'Other Apps', items: [{ href: '../index.html', icon: 'arrow-right', label: 'LMS' }, ...(isAdmin ? [{ href: '../cms/index.html', icon: 'arrow-right', label: 'CMS' }] : []), ...(isAdmin || isAc ? [{ href: '../ap/index.html', icon: 'arrow-right', label: 'Assessment Portal' }] : [])] },
     ];
     const roleLabel = isAdmin ? 'HR/OD (Admin)' : isAc ? 'Assessment Center' : nMentor ? 'Department Head · Mentor' : 'Employee';
     render(nav, roleLabel);

@@ -272,5 +272,25 @@ service cloud.firestore {
       allow read: if isSignedIn() && (myEmail() == email || myRole() == 'admin');
       allow write: if isSignedIn() && myRole() == 'admin';
     }
+
+    // ===== Assessment Portal (TPAC) — acuan untuk tim IT (mockup memakai penyimpanan Cloudflare) =====
+    // Tim TPAC = admin + settings/acConfig.teamEmails. Asesor = email di apBatches.assessorEmails.
+    function isTpac() { return isSignedIn() && (myRole() == 'admin' || myEmail() in get(/databases/$(database)/documents/settings/acConfig).data.teamEmails); }
+    match /apProbation/{id} {
+      allow read: if isSignedIn() && (isTpac() || myEmail() in resource.data.viewerEmails);
+      allow create, delete: if isTpac();
+      // karyawan: hanya mengisi realisasi bulanannya (status draft/submitted); atasan: KPI + validasi. Validasi detail sebaiknya di server.
+      allow update: if isSignedIn() && (isTpac() || myEmail() in resource.data.viewerEmails);
+    }
+    match /apBatches/{id} {
+      allow read: if isSignedIn() && (isTpac() || myEmail() in resource.data.assessorEmails);
+      allow write: if isTpac();
+    }
+    match /apRatings/{id} {
+      allow read: if isSignedIn() && (isTpac() || resource.data.assessor == myEmail());
+      allow write: if isSignedIn() && (isTpac() || request.resource.data.assessor == myEmail());
+    }
+    match /apFinals/{id} { allow read, write: if isTpac(); }
+    match /apPotential/{id} { allow read, write: if isTpac(); }
   }
 }

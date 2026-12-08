@@ -80,7 +80,7 @@ onAuth(async (user) => {
       { group: '3. Results', items: [{ href: 'coverage.html', icon: 'user-check', label: 'Employee Profiles' }] },
       { group: 'Other Apps', items: [
         { href: '../index.html', icon: 'arrow-right', label: 'LMS' },
-        ...(profile.role === 'admin' ? [{ href: '../tms/index.html', icon: 'arrow-right', label: 'TMS' }] : []),
+        ...(profile.role === 'admin' ? [{ href: '../tms/index.html', icon: 'arrow-right', label: 'TMS' }, { href: '../ap/index.html', icon: 'arrow-right', label: 'Assessment Portal' }] : []),
       ] },
     ];
     render(nav, profile.role === 'admin' ? 'Admin' : 'Competency Management');

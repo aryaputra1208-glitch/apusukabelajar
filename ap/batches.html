@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Competency Assessment — Anteraja Assessment Portal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../lms-design-system.css?v=20261105b">
+<link rel="expect" href="#ap-nav-ready" blocking="render">
+<link rel="stylesheet" href="../lms-glass.css?v=20261111b">
+
+<style>
+  .avatar { width: 28px; height: 28px; border-radius: 50%; }
+  .user-chip { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text-2); }
+  .wrap.wide { max-width: 1180px; }
+  .page-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+  .page-head .acts { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .page-head select, .page-head input { margin: 0; width: auto; }
+  .muted { color: var(--text-3); font-size: 12px; }
+  .panel { margin-bottom: 16px; }
+  .panel-h { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 14px 20px; border-bottom: 1px solid var(--border); }
+  .panel-h h3 { margin: 0; font-size: 15px; }
+  .pb { padding: 16px 20px; }
+  .dash-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-bottom: 16px; }
+  .dk { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-card); padding: 14px 16px; }
+  .dk .n { font-size: 26px; font-weight: 700; color: var(--pink); font-family: var(--font-display); }
+  .dk .l { font-weight: 700; font-size: 13px; margin-top: 2px; } .dk .s { font-size: 11.5px; color: var(--text-3); margin-top: 2px; }
+  .dk.warn .n { color: #B45309; } .dk.bad .n { color: #DC2626; }
+  table.t { width: 100%; border-collapse: collapse; font-size: 13px; }
+  table.t th { text-align: left; font-size: 11px; font-weight: 700; color: var(--text-3); padding: 9px 12px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+  table.t td { padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+  table.t tr.click { cursor: pointer; } table.t tr.click:hover td { background: rgba(230,0,122,.04); }
+  table.t .num { text-align: right; font-variant-numeric: tabular-nums; }
+  .tags { display: flex; gap: 6px; flex-wrap: wrap; }
+  .tag { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; padding: 4px 6px 4px 10px; border-radius: 99px; background: rgba(120,120,128,.12); }
+  .tag button { border: none; background: none; cursor: pointer; color: var(--text-3); font-size: 14px; line-height: 1; padding: 0 2px; }
+  .inline { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 13px; }
+  .inline input, .inline select { margin: 0; width: auto; }
+  .modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,.35); z-index: 60; display: none; align-items: flex-start; justify-content: center; padding: 40px 16px; overflow: auto; }
+  .modal-bg.on { display: flex; }
+  .modal { background: var(--surface); border-radius: var(--r-card); width: min(980px, 100%); box-shadow: 0 24px 60px rgba(0,0,0,.2); }
+  .modal .mh { display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; border-bottom: 1px solid var(--border); position: sticky; top: 0; background: var(--surface); border-radius: var(--r-card) var(--r-card) 0 0; z-index: 2; }
+  .modal .mh h3 { margin: 0; font-size: 16px; }
+  .modal .mb { padding: 16px 20px; }
+  .modal .mf { display: flex; justify-content: flex-end; gap: 8px; padding: 12px 20px; border-top: 1px solid var(--border); }
+  .x { border: 0; background: none; font-size: 18px; cursor: pointer; color: var(--text-3); }
+  .flag { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 99px; }
+  .flag.red { background: #FEE2E2; color: #B91C1C; } .flag.amber { background: #FEF3C7; color: #92400E; } .flag.green { background: #DCFCE7; color: #166534; } .flag.blue { background: #DBEAFE; color: #1D4ED8; } .flag.gray { background: rgba(120,120,128,.14); color: var(--text-2); }
+  .empty { padding: 28px; text-align: center; color: var(--text-3); font-size: 13px; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; } @media (max-width: 800px) { .grid2 { grid-template-columns: 1fr; } }
+  label.f { display: block; font-size: 12px; font-weight: 600; color: var(--text-2); margin-bottom: 4px; }
+
+  .steps { display: grid; gap: 14px; }
+  .box { border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; background: rgba(255,255,255,.5); }
+  .box h4 { margin: 0 0 8px; font-size: 13.5px; }
+  .chk { display: flex; flex-wrap: wrap; gap: 6px 14px; } .chk label { display: flex; gap: 6px; align-items: center; font-size: 13px; } .chk input { width: auto; margin: 0; }
+  .mx { border-collapse: collapse; font-size: 12.5px; } .mx th, .mx td { border-bottom: 1px solid var(--border); padding: 6px 8px; text-align: center; } .mx th:first-child, .mx td:first-child { text-align: left; }
+  .mx input { width: auto; margin: 0; }
+  .pick { max-height: 240px; overflow: auto; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); }
+  .pick label { display: flex; gap: 10px; align-items: center; padding: 7px 10px; border-bottom: 1px solid var(--border); font-size: 12.5px; cursor: pointer; } .pick input { width: auto; margin: 0; }
+  .ass { display: grid; grid-template-columns: 1.3fr 1fr 2fr 30px; gap: 8px; align-items: center; margin-bottom: 6px; } .ass input { margin: 0; }
+  .tabs { display: flex; gap: 6px; margin-bottom: 14px; } .tabs button { border: 1px solid var(--border); background: var(--surface); border-radius: 99px; padding: 7px 14px; font: inherit; font-size: 13px; cursor: pointer; } .tabs button.on { background: var(--pink); color: #fff; border-color: var(--pink); }
+  .prog td.c { text-align: center; } .dot { display: inline-block; width: 10px; height: 10px; border-radius: 99px; background: rgba(120,120,128,.25); } .dot.d { background: #D97706; } .dot.s { background: #16A34A; }
+  .integ td, .integ th { vertical-align: top; } .integ .sc { display: inline-block; min-width: 26px; text-align: center; font-weight: 700; padding: 2px 6px; border-radius: 6px; background: var(--surface-2); margin: 0 4px 4px 0; font-size: 12px; }
+  .integ input[type=number] { width: 72px; margin: 0; } .integ tr.fl td { background: #FFFBEB; }
+  .ev { font-size: 11.5px; color: var(--text-3); margin-top: 2px; }
+  .plist { display: flex; flex-direction: column; gap: 4px; max-height: 520px; overflow: auto; }
+  .plist button { text-align: left; border: 1px solid var(--border); background: var(--surface); border-radius: 10px; padding: 8px 10px; font: inherit; font-size: 13px; cursor: pointer; } .plist button.on { border-color: var(--pink); background: var(--pink-bg); }
+  .ilay { display: grid; grid-template-columns: 240px 1fr; gap: 16px; } @media (max-width: 900px) { .ilay { grid-template-columns: 1fr; } }
+
+</style>
+</head>
+<body><script>/* sidebar Assessment Portal dari cache — inline supaya ikut paint pertama (tanpa kedip) */(function () { try { var c = JSON.parse(sessionStorage.getItem('apNavCache') || 'null'); if (!c || !c.html) return; var st = document.createElement('style'); st.id = 'ap-shell-css'; st.textContent = c.css; document.head.appendChild(st); var box = document.createElement('div'); box.innerHTML = c.html; var nav = box.firstElementChild; if (c.sig) nav.setAttribute('data-sig', c.sig); var cur = location.pathname.split('/').pop() || 'index.html'; nav.querySelectorAll('a.as-item').forEach(function (a) { a.classList.toggle('active', a.getAttribute('href') === cur); }); document.body.prepend(nav); document.body.classList.add('has-admin-sidebar'); } catch (e) {} })();</script><i id="ap-nav-ready" hidden></i><script>/* loading screen portal — tampil sampai halaman siap (appShell muncul / gate berisi pesan) */(function(){var id=document.documentElement.lang==='id';/* cek versi: kalau browser masih menyimpan halaman versi lama, muat ulang sekali */var BUILD='20261208-094515';try{fetch('build.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=(v||'').trim();if(v&&v!==BUILD&&sessionStorage.getItem('tmsBuildReload')!==v){sessionStorage.setItem('tmsBuildReload',v);location.reload()}}).catch(function(){})}catch(e){}var css='body.tms-loading #gate{display:none!important}.tms-loader{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;z-index:36;transition:opacity .35s ease;background:rgba(246,246,250,.35);-webkit-backdrop-filter:blur(18px) saturate(1.1);backdrop-filter:blur(18px) saturate(1.1)}body.has-admin-sidebar .tms-loader{left:232px}.tms-loader.out{opacity:0;pointer-events:none}.tms-loader .bx{display:flex;flex-direction:column;align-items:center;gap:14px;padding:28px 34px;border-radius:20px;background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.7);box-shadow:0 12px 40px rgba(0,0,0,.08);min-width:240px}.tms-loader .t{font-weight:700;font-size:15px;color:#1d1d1f}.tms-loader .s{font-size:12.5px;color:#86868b;text-align:center;max-width:260px}.tms-loader .s:empty{display:none}.tms-loader .bar{width:200px;height:5px;border-radius:99px;background:rgba(230,0,122,.12);overflow:hidden}.tms-loader .bar i{display:block;width:40%;height:100%;border-radius:99px;background:#E6007A;animation:tmsBar 1.1s ease-in-out infinite}@keyframes tmsBar{0%{transform:translateX(-100%)}100%{transform:translateX(250%)}}@media (max-width:900px){body.has-admin-sidebar .tms-loader{left:0}}@media (prefers-reduced-motion:reduce){.tms-loader .bar i{animation-duration:2.4s}}';var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);document.body.classList.add('tms-loading');var L=document.createElement('div');L.className='tms-loader';L.setAttribute('role','status');L.innerHTML='<div class="bx"><div class="t">'+(id?'Memuat data…':'Loading data…')+'</div><div class="bar"><i></i></div><div class="s"></div></div>';document.body.appendChild(L);var sub=L.querySelector('.s');var t1=setTimeout(function(){sub.textContent=id?'Sebentar lagi…':'Almost there…'},3500);var t2=setTimeout(function(){sub.textContent=id?'Lebih lama dari biasanya. Cek koneksi, lalu refresh kalau tidak kunjung muncul.':'Taking longer than usual. Check your connection, then refresh if nothing appears.'},15000);window.tmsReady=window.appReady=function(){window.__tmsReady=true;check()};function ready(){var g=document.getElementById('gate'),gt=document.getElementById('gateTitle');if(window.__tmsReady)return true;if(g&&g.style.display!=='none'&&gt&&gt.textContent.trim()&&!/^(loading|memuat)/i.test(gt.textContent.trim()))return true;return false}var mo;function check(){if(!ready())return;mo&&mo.disconnect();clearTimeout(t1);clearTimeout(t2);document.body.classList.remove('tms-loading');L.classList.add('out');setTimeout(function(){L.remove()},380)}mo=new MutationObserver(check);mo.observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['style','class'],characterData:true});})();</script>
+
+<div id="gate" class="locked-state" style="display:none;">
+  <p class="text-h2" id="gateTitle" style="margin-bottom:8px;">Loading...</p>
+  <p class="text-sub" id="gateSub"></p>
+</div>
+
+<div id="appShell" style="display:none;">
+  <div class="topbar">
+    <div style="display:flex; align-items:center; gap:16px;">
+      <a href="index.html" class="sidebar-logo" style="margin:0; text-decoration:none;">anteraja Assessment</a>
+    </div>
+    <div class="user-chip"><img class="avatar" id="userAvatar" src=""><span id="userName"></span></div>
+  </div>
+  <div class="wrap wide">
+    <div id="listView">
+      <div class="page-head"><h1 class="text-h1" style="margin:0;">Competency Assessment</h1><div class="acts"><a class="btn btn-outline" href="results.html">Import Final Scores (Excel)</a><button class="btn btn-primary" id="newBtn">+ New Batch</button></div></div>
+      <p class="muted" style="margin:-6px 0 14px;">Leadership &amp; soft-skill competencies (Core, Managerial, Values) from the TMS Competency Dictionary. Assessors rate per method → integration → final scores are sent to TMS.</p>
+      <div class="card panel" style="padding:0;"><div style="overflow:auto;"><table class="t"><thead><tr><th>Batch</th><th>Date</th><th class="num">Participants</th><th>Methods</th><th>Assessor Progress</th><th>Integration</th></tr></thead><tbody id="rows"></tbody></table></div></div>
+    </div>
+    <div id="detView" style="display:none;">
+      <div class="page-head"><div><a href="batches.html" class="muted">← All batches</a><h1 class="text-h1" style="margin:4px 0 0;" id="bTitle"></h1><div class="muted" id="bSub"></div></div><div class="acts"><button class="btn btn-outline" id="editBtn">Edit Setup</button></div></div>
+      <div class="tabs"><button data-tab="prog" class="on">Assessor Progress</button><button data-tab="integ">Integration &amp; Final Scores</button></div>
+      <div id="tabProg" class="card panel" style="padding:0;"><div style="overflow:auto;"><table class="t prog" id="progT"></table></div><div class="pb muted">● green = submitted · ● orange = draft · ● grey = not started. Assessors fill their ratings under <b>My Assessments</b>.</div></div>
+      <div id="tabInteg" style="display:none;"><div class="ilay"><div class="card" style="padding:12px;"><div class="plist" id="plist"></div></div><div class="card panel" style="padding:0;" id="integBox"></div></div></div>
+    </div>
+    <div class="modal-bg" id="m"><div class="modal">
+      <div class="mh"><h3 id="mTitle">New Assessment Batch</h3><button class="x" data-close>✕</button></div>
+      <div class="mb steps">
+        <div class="grid2"><div><label class="f">Batch name</label><input id="bName" placeholder="e.g. AC Supervisor Batch 1 — 2027"></div><div class="grid2"><div><label class="f">Date</label><input type="date" id="bDate"></div><div><label class="f">Provider</label><input id="bProv" placeholder="e.g. Vendor X / Internal"></div></div></div>
+        <div class="box"><h4>1. Competencies</h4><div id="cComp"></div></div>
+        <div class="box"><h4>2. Methods &amp; what each measures</h4><div class="chk" id="cMeth" style="margin-bottom:10px;"></div><div style="overflow:auto;"><table class="mx" id="cMx"></table></div><div class="muted" id="mxHint"></div></div>
+        <div class="box"><h4>3. Participants</h4><input type="search" id="pq" placeholder="Search name / NIK / position"><div class="pick" id="pPick"></div><div class="muted" id="pSel" style="margin-top:6px;"></div></div>
+        <div class="box"><h4>4. Assessors</h4><p class="muted" style="margin:0 0 8px;">Internal staff or vendor psychologists. They sign in with this email and only see this batch under <b>My Assessments</b>.</p><div id="aList"></div><button class="btn btn-outline btn-sm" id="aAdd">+ Assessor</button></div>
+      </div>
+      <div class="mf"><button class="btn btn-outline" id="mDel" style="margin-right:auto; color:#DC2626; display:none;">Delete Batch</button><button class="btn btn-outline" data-close>Cancel</button><button class="btn btn-primary" id="mSave">Save Batch</button></div></div></div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script type="module">
+  import { F, esc, toast, bootPage, loadApConfig, loadAcConfig, grab, db, todayISO, f2, integrate, finalId } from './ap-data.js?v=20261208a';
+  import { doc, setDoc, deleteDoc, collection, serverTimestamp, where } from '../fb/firebase-firestore.js?v=20261204a';
+  import { KATEGORI_ORDER, levelLabel, viewerEmailsFor } from '../competency-shared.js?v=20261204a';
+  let cfg, ac, me, batches = [], comps = [], compById = {}, emps = [], byNik = {}, ratings = [], finals = [], pots = [], B = null, draft = null, curNik = null;
+  const cname = id => compById[id]?.nama || id;
+  /* ---------- daftar ---------- */
+  function expected(b){ let n = 0; (b.assessors || []).forEach(a => n += (a.methods || []).length * (b.participants || []).length); return n; }
+  async function drawList(){
+    const allR = await grab('apRatings'), allF = await grab('apFinals');
+    F('rows').innerHTML = [...batches].sort((a, b) => String(b.tanggal).localeCompare(String(a.tanggal))).map(b => { const sub = allR.filter(r => r.batchId === b.id && r.status === 'submitted').length, exp = expected(b), lk = allF.filter(f => f.batchId === b.id && f.locked).length;
+      return `<tr class="click" data-id="${b.id}"><td><b>${esc(b.nama)}</b><div class="muted">${esc(b.penyelenggara || '')}</div></td><td>${esc(b.tanggal || '')}</td><td class="num">${(b.participants || []).length}</td><td>${(b.methods || []).map(m => `<span class="flag gray">${esc(m)}</span>`).join(' ')}</td>
+        <td>${sub}/${exp} submitted</td><td>${lk ? `<span class="flag ${lk === (b.participants || []).length ? 'green' : 'blue'}">${lk}/${(b.participants || []).length} sent to TMS</span>` : '<span class="muted">–</span>'}</td></tr>`; }).join('') || '<tr><td colspan="6" class="empty">No batches yet. Click <b>New Batch</b>.</td></tr>';
+    F('rows').querySelectorAll('tr[data-id]').forEach(tr => tr.onclick = () => location.href = `batches.html?id=${tr.dataset.id}`);
+  }
+  /* ---------- setup ---------- */
+  function openSetup(b){
+    draft = JSON.parse(JSON.stringify(b || { nama: '', tanggal: todayISO(), penyelenggara: '', competencies: [], methods: [], matrix: {}, participants: [], assessors: [] }));
+    F('mTitle').textContent = b ? 'Edit Batch Setup' : 'New Assessment Batch'; F('mDel').style.display = b ? '' : 'none';
+    F('bName').value = draft.nama; F('bDate').value = draft.tanggal; F('bProv').value = draft.penyelenggara; F('pq').value = '';
+    drawSetup(); F('m').classList.add('on');
+  }
+  function drawSetup(){
+    const d = draft;
+    F('cComp').innerHTML = KATEGORI_ORDER.filter(k => k !== 'Technical').map(k => { const cs = comps.filter(c => c.kategori === k); return cs.length ? `<div style="margin-bottom:6px;"><div class="muted" style="font-weight:700;">${k}</div><div class="chk">${cs.map(c => `<label><input type="checkbox" data-c="${c.id}" ${d.competencies.includes(c.id) ? 'checked' : ''}> ${esc(c.nama)}</label>`).join('')}</div></div>` : ''; }).join('') || '<span class="muted">No competencies in the TMS Competency Dictionary yet.</span>';
+    F('cMeth').innerHTML = cfg.methods.map(m => `<label><input type="checkbox" data-m="${esc(m)}" ${d.methods.includes(m) ? 'checked' : ''}> ${esc(m)}</label>`).join('');
+    F('cMx').innerHTML = d.methods.length && d.competencies.length ? `<tr><th>Competency</th>${d.methods.map(m => `<th>${esc(m)}</th>`).join('')}</tr>` + d.competencies.map(cid => `<tr><td>${esc(cname(cid))}</td>${d.methods.map(m => `<td><input type="checkbox" data-mx="${esc(m)}|${cid}" ${(d.matrix[m] || []).includes(cid) ? 'checked' : ''}></td>`).join('')}</tr>`).join('') : '';
+    const weak = d.competencies.filter(cid => d.methods.filter(m => (d.matrix[m] || []).includes(cid)).length < 2);
+    F('mxHint').innerHTML = !d.methods.length || !d.competencies.length ? 'Choose competencies and methods first.' : weak.length ? `<span style="color:#B45309;">Measured by fewer than 2 methods: ${weak.map(cname).map(esc).join(', ')}</span> — good practice is at least 2.` : 'Every competency is measured by at least 2 methods.';
+    drawPick();
+    F('aList').innerHTML = d.assessors.map((a, i) => `<div class="ass" data-i="${i}"><input data-a="nama" value="${esc(a.nama || '')}" placeholder="Name"><input data-a="email" type="email" value="${esc(a.email || '')}" placeholder="email"><div class="chk">${d.methods.map(m => `<label><input type="checkbox" data-am="${esc(m)}" ${(a.methods || []).includes(m) ? 'checked' : ''}> ${esc(m)}</label>`).join('') || '<span class="muted">Choose methods first</span>'}</div><button class="x" data-adel>✕</button></div>`).join('') || '<span class="muted">No assessors yet.</span>';
+    F('m').querySelectorAll('[data-c]').forEach(x => x.onchange = () => { d.competencies = x.checked ? [...d.competencies, x.dataset.c] : d.competencies.filter(c => c !== x.dataset.c); drawSetup(); });
+    F('m').querySelectorAll('[data-m]').forEach(x => x.onchange = () => { const m = x.dataset.m; if(x.checked){ d.methods.push(m); d.matrix[m] = d.matrix[m] || []; } else { d.methods = d.methods.filter(y => y !== m); delete d.matrix[m]; d.assessors.forEach(a => a.methods = (a.methods || []).filter(y => y !== m)); } drawSetup(); });
+    F('m').querySelectorAll('[data-mx]').forEach(x => x.onchange = () => { const [m, cid] = x.dataset.mx.split('|'); d.matrix[m] = x.checked ? [...(d.matrix[m] || []), cid] : (d.matrix[m] || []).filter(c => c !== cid); drawSetup(); });
+    F('aList').querySelectorAll('.ass').forEach(row => { const a = d.assessors[Number(row.dataset.i)];
+      row.querySelectorAll('[data-a]').forEach(x => x.oninput = () => a[x.dataset.a] = x.dataset.a === 'email' ? x.value.trim().toLowerCase() : x.value);
+      row.querySelectorAll('[data-am]').forEach(x => x.onchange = () => a.methods = x.checked ? [...(a.methods || []), x.dataset.am] : (a.methods || []).filter(y => y !== x.dataset.am));
+      row.querySelector('[data-adel]').onclick = () => { d.assessors.splice(Number(row.dataset.i), 1); drawSetup(); }; });
+  }
+  function drawPick(){
+    const d = draft, q = F('pq').value.toLowerCase(), sel = new Set(d.participants.map(p => p.nik));
+    const rows = emps.filter(e => !e.tanggalResign && (sel.has(e.nik) || !q || `${e.nama} ${e.nik} ${e.jabatan}`.toLowerCase().includes(q))).sort((a, b) => (sel.has(b.nik) - sel.has(a.nik)) || String(a.nama).localeCompare(String(b.nama))).slice(0, 150);
+    F('pPick').innerHTML = rows.map(e => `<label><input type="checkbox" value="${esc(e.nik)}" ${sel.has(e.nik) ? 'checked' : ''}><span style="flex:1;"><b>${esc(e.nama)}</b> <span class="muted">${esc(e.nik)} · ${esc(e.jabatan || '')} · ${esc(e.level || '')}</span></span></label>`).join('');
+    F('pPick').querySelectorAll('input').forEach(x => x.onchange = () => { const e = byNik[x.value]; d.participants = x.checked ? [...d.participants, { nik: e.nik, nama: e.nama || '', jabatan: e.jabatan || '', level: e.level || '', levelKey: e.levelKey || '', divisi: e.divisi || '' }] : d.participants.filter(p => p.nik !== x.value); F('pSel').textContent = `${d.participants.length} participants`; });
+    F('pSel').textContent = `${d.participants.length} participants`;
+  }
+  async function saveSetup(){
+    const d = draft; d.nama = F('bName').value.trim(); d.tanggal = F('bDate').value; d.penyelenggara = F('bProv').value.trim();
+    if(!d.nama) return toast('Give the batch a name.'); if(!d.competencies.length || !d.methods.length) return toast('Choose at least one competency and one method.');
+    if(d.competencies.some(cid => !d.methods.some(m => (d.matrix[m] || []).includes(cid)))) return toast('Every competency must be measured by at least one method (step 2).');
+    if(!d.participants.length) return toast('Add participants.');
+    d.assessors = d.assessors.filter(a => a.email); if(d.assessors.some(a => !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(a.email))) return toast('Check the assessor emails.');
+    d.assessorEmails = [...new Set(d.assessors.map(a => a.email))];
+    const id = d.id || doc(collection(db, 'apBatches')).id; const { id: _x, ...data } = d;
+    try { await setDoc(doc(db, 'apBatches', id), { ...data, updatedAt: serverTimestamp(), updatedBy: me.email });
+      const full = { id, ...data }; const i = batches.findIndex(b => b.id === id); if(i >= 0) batches[i] = full; else batches.push(full);
+      F('m').classList.remove('on'); toast('Batch saved.'); history.replaceState(null, '', `batches.html?id=${id}`); await showBatch(id); } catch(err){ toast('Save failed: ' + err.message); }
+  }
+  /* ---------- detail ---------- */
+  function drawProg(){
+    const cols = (B.assessors || []).flatMap(a => (a.methods || []).map(m => ({ a, m })));
+    F('progT').innerHTML = `<thead><tr><th>Participant</th>${cols.map(c => `<th style="text-align:center;">${esc(c.m)}<div class="muted" style="font-weight:400;">${esc(c.a.nama || c.a.email)}</div></th>`).join('')}<th>Final</th></tr></thead><tbody>` +
+      (B.participants || []).map(p => `<tr><td><b>${esc(p.nama)}</b><div class="muted">${esc(p.nik)} · ${esc(p.jabatan)}</div></td>${cols.map(c => { const r = ratings.find(x => x.nik === p.nik && x.method === c.m && x.assessor === c.a.email); return `<td class="c"><span class="dot ${r?.status === 'submitted' ? 's' : r ? 'd' : ''}"></span></td>`; }).join('')}
+        <td>${finals.find(f => f.nik === p.nik && f.locked) ? '<span class="flag green">Sent to TMS</span>' : '<span class="muted">–</span>'}</td></tr>`).join('') + '</tbody>';
+  }
+  function drawPlist(){
+    F('plist').innerHTML = (B.participants || []).map(p => { const fz = finals.find(f => f.nik === p.nik); return `<button data-nik="${esc(p.nik)}" class="${p.nik === curNik ? 'on' : ''}"><b>${esc(p.nama)}</b><div class="muted">${esc(p.jabatan)} ${fz?.locked ? '· ✓ sent' : ''}</div></button>`; }).join('');
+    F('plist').querySelectorAll('button').forEach(b => b.onclick = () => { curNik = b.dataset.nik; drawPlist(); drawInteg(); });
+  }
+  function drawInteg(){
+    const p = (B.participants || []).find(x => x.nik === curNik); if(!p){ F('integBox').innerHTML = '<div class="empty">Choose a participant.</div>'; return; }
+    const rows = integrate(B, ratings, p.nik, cfg.gapFlag); const fz = finals.find(f => f.nik === p.nik) || {}; const locked = !!fz.locked;
+    const pot = [...pots].filter(x => x.nik === p.nik).sort((a, b) => String(b.tanggal).localeCompare(String(a.tanggal)))[0];
+    const lk = p.levelKey || byNik[p.nik]?.levelKey;
+    F('integBox').innerHTML = `<div class="panel-h"><div><h3>${esc(p.nama)}</h3><div class="muted">${esc(p.nik)} · ${esc(p.jabatan)} · standard: ${esc(levelLabel(lk) || p.level || '–')}</div></div>
+        <div class="inline">${locked ? `<span class="flag green">Sent to TMS · ${esc(fz.lockedAt || '')}</span><button class="btn btn-outline btn-sm" id="unlock">Unlock</button>` : ''}<button class="btn btn-outline btn-sm" id="print">Print Report</button></div></div>
+      <div style="overflow:auto;"><table class="t integ"><thead><tr><th>Competency</th><th>Ratings (method · assessor)</th><th class="num">Suggested</th><th class="num">Final (1–5)</th></tr></thead><tbody>
+      ${rows.map(r => `<tr class="${r.flag ? 'fl' : ''}"><td><b>${esc(cname(r.cid))}</b><div class="muted">${esc(compById[r.cid]?.kategori || '')}</div>${r.flag ? `<span class="flag amber">Spread ${r.spread} — discuss</span>` : ''}</td>
+        <td>${r.cells.map(c => `<div><span class="sc">${c.s}</span>${esc(c.method)} · ${esc(c.assessor)}${c.ev ? `<div class="ev">“${esc(c.ev)}”</div>` : ''}</div>`).join('') || '<span class="muted">No submitted ratings yet</span>'}</td>
+        <td class="num">${f2(r.avg)}</td><td class="num"><input type="number" min="1" max="5" step="0.5" data-f="${r.cid}" value="${fz.finals?.[r.cid] ?? (r.avg != null ? Math.round(r.avg * 2) / 2 : '')}" ${locked ? 'disabled' : ''}></td></tr>`).join('')}</tbody></table></div>
+      <div class="pb"><div class="grid2"><div><label class="f">Recommendation</label><select id="fRec" ${locked ? 'disabled' : ''}><option value="">—</option>${ac.recommendations.map(o => `<option ${fz.rekomendasi === o ? 'selected' : ''}>${esc(o)}</option>`).join('')}</select></div>
+        <div><label class="f">Potential (from Potential Assessment)</label><div style="padding:8px 0;">${pot ? `<b>${f2(pot.potensi)}</b> <span class="muted">· ${esc(pot.tanggal)}</span>` : '<span class="muted">No potential result yet — <a href="potential.html?nik=' + esc(p.nik) + '">enter it</a></span>'}</div></div></div>
+        <div class="grid2" style="margin-top:10px;"><div><label class="f">Key strengths</label><textarea id="fStr" rows="3" ${locked ? 'disabled' : ''}>${esc(fz.kekuatan || '')}</textarea></div><div><label class="f">Development areas</label><textarea id="fDev" rows="3" ${locked ? 'disabled' : ''}>${esc(fz.pengembangan || '')}</textarea></div></div>
+        ${locked ? '' : `<div class="inline" style="justify-content:flex-end; margin-top:12px;"><button class="btn btn-outline" id="saveDraft">Save Draft</button><button class="btn btn-primary" id="lock">Lock &amp; Send To TMS</button></div>`}</div>`;
+    const collect = () => { const fin = {}; F('integBox').querySelectorAll('[data-f]').forEach(x => { if(x.value !== '') fin[x.dataset.f] = Number(x.value); }); return { batchId: B.id, nik: p.nik, finals: fin, rekomendasi: F('fRec').value, kekuatan: F('fStr').value.trim(), pengembangan: F('fDev').value.trim() }; };
+    const store = async (data) => { const id = finalId(B.id, p.nik); await setDoc(doc(db, 'apFinals', id), { ...data, updatedAt: serverTimestamp(), updatedBy: me.email }); const i = finals.findIndex(f => f.nik === p.nik); const full = { id, ...data }; if(i >= 0) finals[i] = full; else finals.push(full); };
+    F('saveDraft')?.addEventListener('click', async () => { await store({ ...collect(), locked: false }); toast('Draft saved.'); });
+    F('lock')?.addEventListener('click', async () => { const d = collect();
+      if(Object.keys(d.finals).length < (B.competencies || []).length) return toast('Give a final score to every competency.');
+      if(Object.values(d.finals).some(v => v < 1 || v > 5)) return toast('Final scores must be 1–5.');
+      const acId = `ac__${B.id}__${p.nik}`; const e = byNik[p.nik] || {};
+      await setDoc(doc(db, 'acResults', acId), { nik: p.nik, email: String(e.email || '').toLowerCase(), tanggal: B.tanggal || todayISO(), penyelenggara: `${B.nama}${B.penyelenggara ? ' · ' + B.penyelenggara : ''}`,
+        rekomendasi: d.rekomendasi, catatan: [d.kekuatan && 'Strengths: ' + d.kekuatan, d.pengembangan && 'Development: ' + d.pengembangan].filter(Boolean).join(' | '), skor: d.finals, viewerEmails: viewerEmailsFor(p.nik, byNik), sumber: 'portal-batch', batchId: B.id, createdAt: serverTimestamp(), createdBy: me.email });
+      await store({ ...d, locked: true, lockedAt: todayISO(), lockedBy: me.email, acResultId: acId }); drawPlist(); drawInteg(); drawProg(); toast('Final scores sent to TMS.'); });
+    F('unlock')?.addEventListener('click', async () => { if(!confirm('Unlock? The result stays in TMS until you lock and send again (it is then replaced).')) return; await store({ ...fz, locked: false }); drawInteg(); drawPlist(); });
+    F('print').onclick = () => printReport(p, rows, fz, pot);
+  }
+  function printReport(p, rows, fz, pot){
+    const w = window.open('', '_blank'); if(!w) return toast('Allow pop-ups to print the report.');
+    const fin = cid => fz.finals?.[cid] ?? null;
+    w.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>Assessment Report — ${esc(p.nama)}</title><style>body{font-family:Inter,Arial,sans-serif;color:#1a1a1a;margin:32px;font-size:13px}h1{font-size:20px;margin:0 0 4px;color:#E6007A}h2{font-size:14px;margin:22px 0 8px}table{width:100%;border-collapse:collapse}th,td{border-bottom:1px solid #ddd;padding:7px 8px;text-align:left}th{font-size:11px;color:#666}.bar{height:8px;background:#eee;border-radius:9px;overflow:hidden;width:160px}.bar i{display:block;height:100%;background:#E6007A}.muted{color:#777}.box{border:1px solid #ddd;border-radius:10px;padding:10px 12px;white-space:pre-wrap}@media print{button{display:none}}</style></head><body>
+      <button onclick="print()" style="float:right">Print / Save PDF</button><h1>Assessment Report</h1><div class="muted">${esc(B.nama)} · ${esc(B.tanggal || '')} · ${esc(B.penyelenggara || '')}</div>
+      <h2>${esc(p.nama)} <span class="muted">(${esc(p.nik)})</span></h2><div>${esc(p.jabatan)} · ${esc(p.divisi || '')} · standard level: ${esc(levelLabel(p.levelKey || byNik[p.nik]?.levelKey) || p.level || '–')}</div>
+      <h2>Competency Profile</h2><table><tr><th>Competency</th><th>Category</th><th>Final</th><th></th></tr>${rows.map(r => `<tr><td>${esc(cname(r.cid))}</td><td>${esc(compById[r.cid]?.kategori || '')}</td><td><b>${fin(r.cid) ?? '–'}</b> / 5</td><td><div class="bar"><i style="width:${(fin(r.cid) || 0) * 20}%"></i></div></td></tr>`).join('')}</table>
+      <h2>Potential</h2><div>${pot ? `Skor Potensi <b>${f2(pot.potensi)}</b> / 5 · ${Object.entries(pot.values || {}).length} instrument(s) · ${esc(pot.tanggal)}` : 'Not assessed'}</div>
+      <h2>Recommendation</h2><div><b>${esc(fz.rekomendasi || '–')}</b></div>
+      <h2>Key Strengths</h2><div class="box">${esc(fz.kekuatan || '–')}</div><h2>Development Areas</h2><div class="box">${esc(fz.pengembangan || '–')}</div>
+      <p class="muted" style="margin-top:28px;">Confidential — Talent Placement &amp; Assessment Center, Anteraja.</p></body></html>`);
+    w.document.close();
+  }
+  bootPage({ allow: ['tpac'], init: async (profile) => {
+    me = profile; [cfg, ac] = await Promise.all([loadApConfig(), loadAcConfig()]);
+    let all; [batches, all, emps] = await Promise.all([grab('apBatches'), grab('competencies'), grab('employees')]);
+    comps = all.filter(c => c.kategori !== 'Technical').sort((a, b) => (KATEGORI_ORDER.indexOf(a.kategori) - KATEGORI_ORDER.indexOf(b.kategori)) || ((a.urutan ?? 999) - (b.urutan ?? 999))); compById = Object.fromEntries(all.map(c => [c.id, c]));
+    emps = emps.map(e => ({ ...e, nik: e.nik || e.id })); byNik = Object.fromEntries(emps.map(e => [e.nik, e]));
+    document.querySelectorAll('[data-close]').forEach(b => b.onclick = () => b.closest('.modal-bg').classList.remove('on'));
+    F('newBtn').onclick = () => openSetup(null); F('mSave').onclick = saveSetup; F('pq').oninput = drawPick;
+    F('aAdd').onclick = () => { draft.assessors.push({ email: '', nama: '', methods: [...draft.methods] }); drawSetup(); };
+    const id = new URLSearchParams(location.search).get('id');
+    if(!id){ await drawList(); return; }
+    await showBatch(id);
+  } });
+  async function showBatch(id){
+    B = batches.find(b => b.id === id); if(!B){ location.replace('batches.html'); return; }
+    F('listView').style.display = 'none'; F('detView').style.display = '';
+    F('bTitle').textContent = B.nama; F('bSub').textContent = `${B.tanggal || ''} · ${B.penyelenggara || ''} · ${(B.participants || []).length} participants · ${(B.competencies || []).length} competencies`;
+    [ratings, finals, pots] = await Promise.all([grab('apRatings', where('batchId', '==', B.id)), grab('apFinals', where('batchId', '==', B.id)), grab('apPotential')]);
+    F('editBtn').onclick = () => openSetup(B);
+    F('mDel').onclick = async () => { if(!confirm('Delete this batch with all its ratings? Results already sent to TMS stay there.')) return; for(const r of ratings) await deleteDoc(doc(db, 'apRatings', r.id)); for(const f of finals) await deleteDoc(doc(db, 'apFinals', f.id)); await deleteDoc(doc(db, 'apBatches', B.id)); location.replace('batches.html'); };
+    document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => { document.querySelectorAll('.tabs button').forEach(x => x.classList.toggle('on', x === b)); F('tabProg').style.display = b.dataset.tab === 'prog' ? '' : 'none'; F('tabInteg').style.display = b.dataset.tab === 'integ' ? '' : 'none'; });
+    curNik = B.participants?.[0]?.nik; drawProg(); drawPlist(); drawInteg();
+  }
+</script>
+<script type="module" src="./ap-shell.js?v=20261208a"></script>
+<script src="../lms-motion.js?v=20261109" defer></script>
+</body>
+</html>

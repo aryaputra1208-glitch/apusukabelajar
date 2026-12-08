@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Probation Monitoring — Anteraja Assessment Portal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../lms-design-system.css?v=20261105b">
+<link rel="expect" href="#ap-nav-ready" blocking="render">
+<link rel="stylesheet" href="../lms-glass.css?v=20261111b">
+
+<style>
+  .avatar { width: 28px; height: 28px; border-radius: 50%; }
+  .user-chip { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text-2); }
+  .wrap.wide { max-width: 1180px; }
+  .page-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+  .page-head .acts { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .page-head select, .page-head input { margin: 0; width: auto; }
+  .muted { color: var(--text-3); font-size: 12px; }
+  .panel { margin-bottom: 16px; }
+  .panel-h { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 14px 20px; border-bottom: 1px solid var(--border); }
+  .panel-h h3 { margin: 0; font-size: 15px; }
+  .pb { padding: 16px 20px; }
+  .dash-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-bottom: 16px; }
+  .dk { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-card); padding: 14px 16px; }
+  .dk .n { font-size: 26px; font-weight: 700; color: var(--pink); font-family: var(--font-display); }
+  .dk .l { font-weight: 700; font-size: 13px; margin-top: 2px; } .dk .s { font-size: 11.5px; color: var(--text-3); margin-top: 2px; }
+  .dk.warn .n { color: #B45309; } .dk.bad .n { color: #DC2626; }
+  table.t { width: 100%; border-collapse: collapse; font-size: 13px; }
+  table.t th { text-align: left; font-size: 11px; font-weight: 700; color: var(--text-3); padding: 9px 12px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+  table.t td { padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+  table.t tr.click { cursor: pointer; } table.t tr.click:hover td { background: rgba(230,0,122,.04); }
+  table.t .num { text-align: right; font-variant-numeric: tabular-nums; }
+  .tags { display: flex; gap: 6px; flex-wrap: wrap; }
+  .tag { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; padding: 4px 6px 4px 10px; border-radius: 99px; background: rgba(120,120,128,.12); }
+  .tag button { border: none; background: none; cursor: pointer; color: var(--text-3); font-size: 14px; line-height: 1; padding: 0 2px; }
+  .inline { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 13px; }
+  .inline input, .inline select { margin: 0; width: auto; }
+  .modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,.35); z-index: 60; display: none; align-items: flex-start; justify-content: center; padding: 40px 16px; overflow: auto; }
+  .modal-bg.on { display: flex; }
+  .modal { background: var(--surface); border-radius: var(--r-card); width: min(980px, 100%); box-shadow: 0 24px 60px rgba(0,0,0,.2); }
+  .modal .mh { display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; border-bottom: 1px solid var(--border); position: sticky; top: 0; background: var(--surface); border-radius: var(--r-card) var(--r-card) 0 0; z-index: 2; }
+  .modal .mh h3 { margin: 0; font-size: 16px; }
+  .modal .mb { padding: 16px 20px; }
+  .modal .mf { display: flex; justify-content: flex-end; gap: 8px; padding: 12px 20px; border-top: 1px solid var(--border); }
+  .x { border: 0; background: none; font-size: 18px; cursor: pointer; color: var(--text-3); }
+  .flag { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 99px; }
+  .flag.red { background: #FEE2E2; color: #B91C1C; } .flag.amber { background: #FEF3C7; color: #92400E; } .flag.green { background: #DCFCE7; color: #166534; } .flag.blue { background: #DBEAFE; color: #1D4ED8; } .flag.gray { background: rgba(120,120,128,.14); color: var(--text-2); }
+  .empty { padding: 28px; text-align: center; color: var(--text-3); font-size: 13px; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; } @media (max-width: 800px) { .grid2 { grid-template-columns: 1fr; } }
+  label.f { display: block; font-size: 12px; font-weight: 600; color: var(--text-2); margin-bottom: 4px; }
+
+  .kgrid { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  .kgrid th { font-size: 11px; color: var(--text-3); text-align: left; padding: 6px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+  .kgrid td { padding: 5px 6px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+  .kgrid input, .kgrid select { margin: 0; padding: 6px 8px; font-size: 12.5px; }
+  .kgrid .num { text-align: right; font-variant-numeric: tabular-nums; }
+  .mcol { min-width: 96px; }
+  .kgrid select { min-width: 92px; width: auto; }
+  #detM .modal { width: min(1180px, 100%); }
+  .bar { height: 6px; border-radius: 99px; background: rgba(120,120,128,.15); overflow: hidden; width: 90px; display: inline-block; vertical-align: middle; margin-right: 6px; }
+  .bar i { display: block; height: 100%; background: #16A34A; } .bar i.r { background: #DC2626; } .bar i.a { background: #D97706; }
+  .pick { max-height: 340px; overflow: auto; border: 1px solid var(--border); border-radius: 10px; }
+  .pick label { display: flex; gap: 10px; align-items: center; padding: 8px 12px; border-bottom: 1px solid var(--border); font-size: 13px; cursor: pointer; }
+  .pick label:last-child { border-bottom: 0; } .pick input { width: auto; margin: 0; }
+  .sumbox { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 14px; }
+  .sumbox div { background: var(--surface-2); border-radius: 10px; padding: 10px 12px; } .sumbox b { display: block; font-size: 18px; } .sumbox span { font-size: 11.5px; color: var(--text-3); }
+  .dec { display: flex; gap: 8px; flex-wrap: wrap; } .dec label { display: flex; gap: 6px; align-items: center; border: 1px solid var(--border); border-radius: 99px; padding: 6px 12px; cursor: pointer; font-size: 13px; } .dec input { width: auto; margin: 0; }
+  @media (max-width: 800px) { .sumbox { grid-template-columns: 1fr 1fr; } }
+
+</style>
+</head>
+<body><script>/* sidebar Assessment Portal dari cache — inline supaya ikut paint pertama (tanpa kedip) */(function () { try { var c = JSON.parse(sessionStorage.getItem('apNavCache') || 'null'); if (!c || !c.html) return; var st = document.createElement('style'); st.id = 'ap-shell-css'; st.textContent = c.css; document.head.appendChild(st); var box = document.createElement('div'); box.innerHTML = c.html; var nav = box.firstElementChild; if (c.sig) nav.setAttribute('data-sig', c.sig); var cur = location.pathname.split('/').pop() || 'index.html'; nav.querySelectorAll('a.as-item').forEach(function (a) { a.classList.toggle('active', a.getAttribute('href') === cur); }); document.body.prepend(nav); document.body.classList.add('has-admin-sidebar'); } catch (e) {} })();</script><i id="ap-nav-ready" hidden></i><script>/* loading screen portal — tampil sampai halaman siap (appShell muncul / gate berisi pesan) */(function(){var id=document.documentElement.lang==='id';/* cek versi: kalau browser masih menyimpan halaman versi lama, muat ulang sekali */var BUILD='20261208-094515';try{fetch('build.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=(v||'').trim();if(v&&v!==BUILD&&sessionStorage.getItem('tmsBuildReload')!==v){sessionStorage.setItem('tmsBuildReload',v);location.reload()}}).catch(function(){})}catch(e){}var css='body.tms-loading #gate{display:none!important}.tms-loader{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;z-index:36;transition:opacity .35s ease;background:rgba(246,246,250,.35);-webkit-backdrop-filter:blur(18px) saturate(1.1);backdrop-filter:blur(18px) saturate(1.1)}body.has-admin-sidebar .tms-loader{left:232px}.tms-loader.out{opacity:0;pointer-events:none}.tms-loader .bx{display:flex;flex-direction:column;align-items:center;gap:14px;padding:28px 34px;border-radius:20px;background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.7);box-shadow:0 12px 40px rgba(0,0,0,.08);min-width:240px}.tms-loader .t{font-weight:700;font-size:15px;color:#1d1d1f}.tms-loader .s{font-size:12.5px;color:#86868b;text-align:center;max-width:260px}.tms-loader .s:empty{display:none}.tms-loader .bar{width:200px;height:5px;border-radius:99px;background:rgba(230,0,122,.12);overflow:hidden}.tms-loader .bar i{display:block;width:40%;height:100%;border-radius:99px;background:#E6007A;animation:tmsBar 1.1s ease-in-out infinite}@keyframes tmsBar{0%{transform:translateX(-100%)}100%{transform:translateX(250%)}}@media (max-width:900px){body.has-admin-sidebar .tms-loader{left:0}}@media (prefers-reduced-motion:reduce){.tms-loader .bar i{animation-duration:2.4s}}';var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);document.body.classList.add('tms-loading');var L=document.createElement('div');L.className='tms-loader';L.setAttribute('role','status');L.innerHTML='<div class="bx"><div class="t">'+(id?'Memuat data…':'Loading data…')+'</div><div class="bar"><i></i></div><div class="s"></div></div>';document.body.appendChild(L);var sub=L.querySelector('.s');var t1=setTimeout(function(){sub.textContent=id?'Sebentar lagi…':'Almost there…'},3500);var t2=setTimeout(function(){sub.textContent=id?'Lebih lama dari biasanya. Cek koneksi, lalu refresh kalau tidak kunjung muncul.':'Taking longer than usual. Check your connection, then refresh if nothing appears.'},15000);window.tmsReady=window.appReady=function(){window.__tmsReady=true;check()};function ready(){var g=document.getElementById('gate'),gt=document.getElementById('gateTitle');if(window.__tmsReady)return true;if(g&&g.style.display!=='none'&&gt&&gt.textContent.trim()&&!/^(loading|memuat)/i.test(gt.textContent.trim()))return true;return false}var mo;function check(){if(!ready())return;mo&&mo.disconnect();clearTimeout(t1);clearTimeout(t2);document.body.classList.remove('tms-loading');L.classList.add('out');setTimeout(function(){L.remove()},380)}mo=new MutationObserver(check);mo.observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['style','class'],characterData:true});})();</script>
+
+<div id="gate" class="locked-state" style="display:none;">
+  <p class="text-h2" id="gateTitle" style="margin-bottom:8px;">Loading...</p>
+  <p class="text-sub" id="gateSub"></p>
+</div>
+
+<div id="appShell" style="display:none;">
+  <div class="topbar">
+    <div style="display:flex; align-items:center; gap:16px;">
+      <a href="index.html" class="sidebar-logo" style="margin:0; text-decoration:none;">anteraja Assessment</a>
+    </div>
+    <div class="user-chip"><img class="avatar" id="userAvatar" src=""><span id="userName"></span></div>
+  </div>
+  <div class="wrap wide">
+    <div class="page-head"><h1 class="text-h1" style="margin:0;">Probation Monitoring</h1>
+      <div class="acts"><button class="btn btn-primary" id="enrollBtn">+ Enroll Employees</button></div></div>
+    <div class="dash-kpis">
+      <div class="dk"><div class="n" id="kAct">-</div><div class="l">On Probation</div><div class="s">Not decided yet</div></div>
+      <div class="dk bad"><div class="n" id="kRisk">-</div><div class="l">At Risk</div><div class="s" id="kRiskS">Projected below target</div></div>
+      <div class="dk warn"><div class="n" id="kPend">-</div><div class="l">Waiting Validation</div><div class="s">Submitted, supervisor not validated yet</div></div>
+      <div class="dk warn"><div class="n" id="kLate">-</div><div class="l">Late Input</div><div class="s">Month ended + due days, no input</div></div>
+      <div class="dk"><div class="n" id="kDec">-</div><div class="l">Awaiting Decision</div><div class="s">Probation period finished</div></div>
+    </div>
+    <div class="card panel" style="padding:0;">
+      <div class="panel-h"><h3>Employees On Probation</h3>
+        <div class="inline"><input type="search" id="q" placeholder="Search name / NIK" style="width:200px;">
+          <select id="fStage"><option value="">All stages</option><option value="kpi">KPI Setting</option><option value="running">Running</option><option value="decision">Awaiting Decision</option><option value="decided">Decided</option></select>
+          <label class="inline" style="font-weight:500;"><input type="checkbox" id="fRisk" style="width:auto;"> At risk only</label></div></div>
+      <div style="overflow:auto;"><table class="t"><thead><tr><th>Employee</th><th>Supervisor</th><th>Period</th><th>Month</th><th>Stage</th><th>Achievement (validated)</th><th>Projection</th><th>Flags</th></tr></thead><tbody id="rows"></tbody></table></div>
+    </div>
+
+    <div class="modal-bg" id="enrollM"><div class="modal" style="width:min(720px,100%);">
+      <div class="mh"><h3>Enroll Employees To Probation</h3><button class="x" data-close>✕</button></div>
+      <div class="mb"><div class="grid2"><div><label class="f">Search employees</label><input type="search" id="eq" placeholder="Name / NIK / position"></div>
+        <div><label class="f">Probation start date</label><input type="date" id="eStart"><div class="muted">Empty = each employee's join date (Tgl Masuk), else today.</div></div></div>
+        <div class="pick" id="eList" style="margin-top:10px;"></div><div class="muted" id="eSel" style="margin-top:8px;"></div></div>
+      <div class="mf"><button class="btn btn-outline" data-close>Cancel</button><button class="btn btn-primary" id="eSave">Enroll</button></div></div></div>
+
+    <div class="modal-bg" id="detM"><div class="modal">
+      <div class="mh"><div><h3 id="dTitle"></h3><div class="muted" id="dSub"></div></div><button class="x" data-close>✕</button></div>
+      <div class="mb" id="dBody"></div>
+      <div class="mf"><button class="btn btn-outline" id="dDelete" style="margin-right:auto; color:#DC2626;">Remove From Probation</button><button class="btn btn-outline" data-close>Close</button><button class="btn btn-primary" id="dSave">Save</button></div></div></div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script type="module">
+  import { F, esc, toast, bootPage, loadApConfig, grab, db, uid, todayISO, f1, pct, probationStatus, probationCalc, monthWindow, addMonths, STAGE, DECISION, AGG } from './ap-data.js?v=20261208a';
+  import { doc, setDoc, deleteDoc, serverTimestamp } from '../fb/firebase-firestore.js?v=20261204a';
+  let cfg, me, list = [], emps = [], byNik = {}, cur = null;
+  const empActive = e => !/resign|non.?aktif|inactive/i.test(String(e.status || '')) && !e.tanggalResign;
+  const bar = v => v == null ? '–' : `<span class="bar"><i class="${v < cfg.probation.threshold ? (v < cfg.probation.threshold * 0.85 ? 'r' : 'a') : ''}" style="width:${Math.min(100, v / 1.2)}%"></i></span>${pct(v)}`;
+  function flagsOf(s){ const f = [];
+    if(s.risk) f.push('<span class="flag red">At Risk</span>'); else if(s.early) f.push('<span class="flag amber">Early Warning</span>');
+    if(s.pending.length) f.push(`<span class="flag blue">Validate M${s.pending.join(', M')}</span>`);
+    if(s.revision.length) f.push(`<span class="flag amber">Revision M${s.revision.join(', M')}</span>`);
+    if(s.overdue.length) f.push(`<span class="flag amber">Late M${s.overdue.join(', M')}</span>`);
+    return f.join(' ') || '<span class="muted">–</span>'; }
+  function draw(){
+    const q = F('q').value.toLowerCase(), st = F('fStage').value, risk = F('fRisk').checked;
+    const rows = list.map(p => ({ p, s: probationStatus(p, cfg) })).filter(({ p, s }) => (!q || `${p.nama} ${p.nik} ${p.jabatan}`.toLowerCase().includes(q)) && (!st || s.stage === st) && (!risk || s.risk))
+      .sort((a, b) => (b.s.risk - a.s.risk) || String(a.p.startDate).localeCompare(String(b.p.startDate)));
+    F('rows').innerHTML = rows.map(({ p, s }) => `<tr class="click" data-id="${p.id}"><td><b>${esc(p.nama)}</b><div class="muted">${esc(p.nik)} · ${esc(p.jabatan || '')}</div></td>
+      <td>${esc(p.atasanNama || '–')}<div class="muted">${esc(p.atasanEmail || 'no email')}</div></td>
+      <td style="white-space:nowrap;">${esc(p.startDate)} → ${esc(s.end)}</td><td>${s.stage === 'decided' ? '–' : `${s.curMonth}/${p.months}`}</td>
+      <td>${p.decision ? `<span class="flag ${p.decision.result === 'pass' ? 'green' : p.decision.result === 'fail' ? 'red' : 'amber'}">${DECISION[p.decision.result]}</span>` : `<span class="flag gray">${STAGE[s.stage]}</span>`}</td>
+      <td>${bar(s.score)}<div class="muted">${s.monthsDone}/${p.months} months validated</div></td><td>${bar(s.projScore)}</td><td>${flagsOf(s)}</td></tr>`).join('') || `<tr><td colspan="8" class="empty">No employees on probation yet. Click <b>Enroll Employees</b>.</td></tr>`;
+    F('rows').querySelectorAll('tr[data-id]').forEach(tr => tr.onclick = () => openDetail(list.find(p => p.id === tr.dataset.id)));
+    const all = list.map(p => probationStatus(p, cfg)), open = all.filter(s => s.stage !== 'decided');
+    F('kAct').textContent = open.length; F('kRisk').textContent = open.filter(s => s.risk).length; F('kRiskS').textContent = `Projected < ${cfg.probation.threshold}% from month ${cfg.probation.flagMonth}`;
+    F('kPend').textContent = open.reduce((a, s) => a + s.pending.length, 0); F('kLate').textContent = open.reduce((a, s) => a + s.overdue.length, 0); F('kDec').textContent = open.filter(s => s.stage === 'decision').length;
+  }
+  /* ---------- enroll ---------- */
+  let picked = new Set();
+  function drawPick(){
+    const q = F('eq').value.toLowerCase(); const enrolled = new Set(list.filter(p => !p.decision).map(p => p.nik));
+    const rows = emps.filter(e => empActive(e) && (!q || `${e.nama} ${e.nik} ${e.jabatan}`.toLowerCase().includes(q))).slice(0, 200);
+    F('eList').innerHTML = rows.map(e => `<label><input type="checkbox" value="${esc(e.nik)}" ${picked.has(e.nik) ? 'checked' : ''} ${enrolled.has(e.nik) ? 'disabled' : ''}><span style="flex:1;"><b>${esc(e.nama)}</b> <span class="muted">${esc(e.nik)} · ${esc(e.jabatan || '')} · ${esc(e.divisi || '')}</span></span>${enrolled.has(e.nik) ? '<span class="flag gray">On probation</span>' : e.tanggalMasuk ? `<span class="muted">Joined ${esc(e.tanggalMasuk)}</span>` : ''}</label>`).join('') || '<div class="empty">No matching employees.</div>';
+    F('eList').querySelectorAll('input').forEach(c => c.onchange = () => { c.checked ? picked.add(c.value) : picked.delete(c.value); F('eSel').textContent = `${picked.size} selected`; });
+    F('eSel').textContent = `${picked.size} selected`;
+  }
+  async function enroll(){
+    if(!picked.size) return toast('Pick at least one employee.');
+    const out = [];
+    for(const nik of picked){ const e = byNik[nik]; const atas = byNik[e.atasanNik] || null; const start = F('eStart').value || e.tanggalMasuk || todayISO();
+      const p = { nik, nama: e.nama || '', jabatan: e.jabatan || '', level: e.level || '', divisi: e.divisi || '', departemen: e.departemen || '', email: String(e.email || '').toLowerCase(),
+        atasanNik: e.atasanNik || '', atasanNama: atas?.nama || '', atasanEmail: String(atas?.email || '').toLowerCase(), startDate: start, months: cfg.probation.months,
+        kpis: [], kpiAgreed: null, realisasi: {}, decision: null, createdAt: serverTimestamp(), createdBy: me.email };
+      p.viewerEmails = [p.email, p.atasanEmail].filter(Boolean);
+      const id = `${nik}__${start}`; await setDoc(doc(db, 'apProbation', id), p); out.push({ id, ...p }); }
+    list.push(...out); picked = new Set(); F('enrollM').classList.remove('on'); draw();
+    const noMail = out.filter(p => !p.email || !p.atasanEmail).length;
+    toast(`${out.length} enrolled.` + (noMail ? ` ${noMail} without employee/supervisor email — they cannot log in to fill or validate.` : '')); }
+  /* ---------- detail ---------- */
+  function openDetail(p){ cur = JSON.parse(JSON.stringify(p)); F('detM').classList.add('on'); drawDetail(); }
+  function drawDetail(){
+    const p = cur, s = probationStatus(p, cfg), c = probationCalc(p, cfg), N = p.months;
+    F('dTitle').textContent = p.nama; F('dSub').textContent = `${p.nik} · ${p.jabatan} · ${p.divisi} · supervisor: ${p.atasanNama || '–'} · ${p.startDate} → ${s.end}`;
+    const mh = [...Array(N)].map((_, i) => { const k = i + 1, w = monthWindow(p, k, cfg), m = p.realisasi?.[k];
+      const st = m?.status ? { draft: ['gray', 'Draft'], submitted: ['blue', 'Waiting validation'], approved: ['green', 'Validated'], revision: ['amber', 'Revision requested'] }[m.status] : (todayISO() > w.due ? ['amber', 'Late'] : todayISO() >= w.from ? ['gray', 'Open'] : ['gray', 'Not started']);
+      return `<th class="mcol">Month ${k}<div class="muted" style="font-weight:400;">${w.from} → ${w.to}</div><span class="flag ${st[0]}">${st[1]}</span></th>`; }).join('');
+    F('dBody').innerHTML = `
+      <div class="sumbox"><div><b>${STAGE[s.stage]}</b><span>Stage</span></div><div><b>${pct(c.score)}</b><span>Achievement (validated months)</span></div>
+        <div><b style="color:${s.risk ? '#DC2626' : 'inherit'}">${pct(c.projScore)}</b><span>Projection to month ${N} · target ${cfg.probation.threshold}%</span></div><div><b>${c.monthsDone}/${N}</b><span>Months validated</span></div></div>
+      ${s.risk ? `<div class="flag red" style="display:block; padding:10px 12px; border-radius:10px; margin-bottom:12px; font-size:12.5px;">At risk of not passing: the projection at the end of month ${N} is ${pct(c.projScore)}, below ${cfg.probation.threshold}%. Discuss with the supervisor.</div>` : ''}
+      <div class="panel-h" style="padding:0 0 8px; border:0;"><h3>KPI &amp; Monthly Realization</h3>
+        <span>${p.kpiAgreed ? `<span class="flag green">KPI agreed by ${esc(p.kpiAgreed.by)} · ${esc(p.kpiAgreed.at)}</span>` : '<span class="flag amber">KPI not agreed yet</span>'}</span></div>
+      <div style="overflow:auto;"><table class="kgrid"><thead><tr><th>KPI</th><th>Unit</th><th>Target</th><th>Weight %</th><th>Better</th><th>Counted as</th>${mh}<th class="num">Achv.</th><th class="num">Proj.</th><th></th></tr></thead><tbody>
+      ${p.kpis.map((k, i) => { const r = c.kpis[i]; return `<tr data-i="${i}"><td><input data-k="nama" value="${esc(k.nama)}" placeholder="KPI name" style="min-width:180px;"></td><td><input data-k="satuan" value="${esc(k.satuan || '')}" style="width:70px;"></td>
+        <td><input type="number" data-k="target" value="${k.target ?? ''}" style="width:90px;"></td><td><input type="number" data-k="bobot" value="${k.bobot ?? ''}" style="width:70px;"></td>
+        <td><select data-k="arah"><option value="higher" ${k.arah !== 'lower' ? 'selected' : ''}>Higher</option><option value="lower" ${k.arah === 'lower' ? 'selected' : ''}>Lower</option></select></td>
+        <td><select data-k="agregasi">${Object.entries(AGG).map(([a, l]) => `<option value="${a}" ${(k.agregasi || 'sum') === a ? 'selected' : ''}>${l}</option>`).join('')}</select></td>
+        ${[...Array(N)].map((_, j) => `<td><input type="number" data-m="${j + 1}" value="${p.realisasi?.[j + 1]?.values?.[k.id] ?? ''}" style="width:90px;"></td>`).join('')}
+        <td class="num">${pct(r?.achActual)}</td><td class="num">${pct(r?.achProj)}</td><td><button class="x" data-del="${i}">✕</button></td></tr>`; }).join('') || `<tr><td colspan="${9 + N}" class="muted">No KPI yet — add the KPIs agreed with the supervisor.</td></tr>`}
+      </tbody></table></div>
+      <div class="inline" style="margin-top:8px;"><button class="btn btn-outline btn-sm" id="kAdd">+ KPI</button>
+        <button class="btn btn-outline btn-sm" id="kAgree">${p.kpiAgreed ? 'Re-confirm KPI Agreed' : 'Mark KPI As Agreed With Supervisor'}</button>
+        <span class="muted">Weights total: <b>${p.kpis.reduce((a, k) => a + (Number(k.bobot) || 0), 0)}%</b>. Realization values typed here by TPAC are saved as <b>validated</b>.</span></div>
+      ${[...Array(N)].map((_, j) => { const m = p.realisasi?.[j + 1]; return m?.note || m?.reviewNote ? `<div class="muted" style="margin-top:6px;">Month ${j + 1}: ${m.note ? 'employee note: ' + esc(m.note) : ''} ${m.reviewNote ? '· supervisor: ' + esc(m.reviewNote) : ''}</div>` : ''; }).join('')}
+      <div class="panel-h" style="padding:18px 0 8px; border:0;"><h3>Final Decision</h3>${p.decision ? `<span class="muted">by ${esc(p.decision.by)} · ${esc(p.decision.at)}</span>` : ''}</div>
+      <div class="dec">${Object.entries(DECISION).map(([k, l]) => `<label><input type="radio" name="dec" value="${k}" ${p.decision?.result === k ? 'checked' : ''}> ${l}</label>`).join('')}<label><input type="radio" name="dec" value="" ${!p.decision ? 'checked' : ''}> Not decided</label></div>
+      <textarea id="decNote" rows="2" placeholder="Decision notes (e.g. extended 1 month to improve KPI X)" style="margin-top:8px;">${esc(p.decision?.note || '')}</textarea>`;
+    const body = F('dBody');
+    body.querySelectorAll('tr[data-i]').forEach(tr => { const k = p.kpis[Number(tr.dataset.i)];
+      tr.querySelectorAll('[data-k]').forEach(inp => inp.onchange = () => { const f = inp.dataset.k; k[f] = ['target', 'bobot'].includes(f) ? (inp.value === '' ? null : Number(inp.value)) : inp.value; drawDetail(); });
+      tr.querySelectorAll('[data-m]').forEach(inp => inp.onchange = () => { const mk = inp.dataset.m; const m = p.realisasi[mk] || (p.realisasi[mk] = { values: {} });
+        if(inp.value === '') delete m.values[k.id]; else m.values[k.id] = Number(inp.value);
+        m.status = 'approved'; m.reviewedBy = me.email; m.reviewedAt = todayISO(); m.byTpac = true; drawDetail(); });
+      tr.querySelector('[data-del]').onclick = () => { if(confirm(`Remove KPI "${k.nama || 'untitled'}"?`)){ p.kpis.splice(Number(tr.dataset.i), 1); drawDetail(); } }; });
+    F('kAdd').onclick = () => { p.kpis.push({ id: uid(), nama: '', satuan: '', target: null, bobot: null, arah: 'higher', agregasi: 'sum' }); drawDetail(); };
+    F('kAgree').onclick = () => { if(!p.kpis.length) return toast('Add the KPIs first.'); p.kpiAgreed = { by: me.email, at: todayISO() }; drawDetail(); };
+  }
+  async function saveDetail(){
+    const p = cur; const dv = document.querySelector('input[name=dec]:checked')?.value || '';
+    if(p.kpis.some(k => !String(k.nama).trim() || k.target == null)) return toast('Every KPI needs a name and a target.');
+    p.decision = dv ? { result: dv, note: F('decNote').value.trim(), by: me.email, at: todayISO() } : null;
+    const { id, ...data } = p; data.updatedAt = serverTimestamp(); data.updatedBy = me.email;
+    try { await setDoc(doc(db, 'apProbation', id), data); list[list.findIndex(x => x.id === id)] = p; F('detM').classList.remove('on'); draw(); toast('Saved.'); }
+    catch(err){ toast('Save failed: ' + err.message); }
+  }
+  bootPage({ allow: ['tpac'], init: async (profile) => {
+    me = profile; cfg = await loadApConfig();
+    [list, emps] = await Promise.all([grab('apProbation'), grab('employees')]);
+    emps = emps.map(e => ({ ...e, nik: e.nik || e.id })); byNik = Object.fromEntries(emps.map(e => [e.nik, e]));
+    ['q', 'fStage', 'fRisk'].forEach(id => F(id).addEventListener('input', draw));
+    document.querySelectorAll('[data-close]').forEach(b => b.onclick = () => b.closest('.modal-bg').classList.remove('on'));
+    F('enrollBtn').onclick = () => { picked = new Set(); F('eq').value = ''; F('eStart').value = ''; drawPick(); F('enrollM').classList.add('on'); };
+    F('eq').oninput = drawPick; F('eSave').onclick = enroll; F('dSave').onclick = saveDetail;
+    F('dDelete').onclick = async () => { if(!confirm(`Remove ${cur.nama} from probation monitoring? KPI and realization data are deleted.`)) return; await deleteDoc(doc(db, 'apProbation', cur.id)); list = list.filter(p => p.id !== cur.id); F('detM').classList.remove('on'); draw(); toast('Removed.'); };
+    const open = new URLSearchParams(location.search).get('id'); draw(); if(open){ const p = list.find(x => x.id === open); if(p) openDetail(p); }
+  } });
+</script>
+<script type="module" src="./ap-shell.js?v=20261208a"></script>
+<script src="../lms-motion.js?v=20261109" defer></script>
+</body>
+</html>
