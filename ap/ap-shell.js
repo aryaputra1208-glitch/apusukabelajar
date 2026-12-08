@@ -74,6 +74,7 @@ onAuth(async (user) => {
       { group: 'Assessment', items: r.tpac ? [
         { href: 'potential.html', icon: 'chart-bar', label: 'Potential Assessment' },
         { href: 'batches.html', icon: 'users', label: 'Competency Assessment' },
+        { href: 'results.html', icon: 'file-text', label: 'Results & Excel Import' },
       ] : [] },
       { group: 'Assessor Tasks', items: r.assessor ? [{ href: 'rate.html', icon: 'file-text', label: 'My Assessments' }] : [] },
       { group: 'Settings', items: r.tpac ? [{ href: 'settings.html', icon: 'settings', label: 'Instruments & Settings' }] : [] },
@@ -83,7 +84,7 @@ onAuth(async (user) => {
       ] },
       { group: 'Other Apps', items: [
         { href: '../index.html', icon: 'arrow-right', label: 'LMS' },
-        ...(r.tpac ? [{ href: '../tms/competencies.html', icon: 'arrow-right', label: 'TMS: Competency Dictionary' }] : []),
+        ...(r.tpac && !r.admin ? [{ href: '../tms/competencies.html', icon: 'arrow-right', label: 'TMS: Competency Dictionary' }] : []),
         ...(r.admin ? [{ href: '../tms/index.html', icon: 'arrow-right', label: 'TMS' }, { href: '../cms/index.html', icon: 'arrow-right', label: 'CMS' }] : []),
       ] },
     ];
