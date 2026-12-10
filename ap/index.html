@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Dashboard — Anteraja Assessment Portal</title>
+<title>Assessment Dashboard — Anteraja Assessment Portal</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../lms-design-system.css?v=20261105b">
@@ -22,11 +22,12 @@
   .panel-h { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 14px 20px; border-bottom: 1px solid var(--border); }
   .panel-h h3 { margin: 0; font-size: 15px; }
   .pb { padding: 16px 20px; }
-  .dash-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-bottom: 16px; }
   .dk { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-card); padding: 14px 16px; }
   .dk .n { font-size: 26px; font-weight: 700; color: var(--pink); font-family: var(--font-display); }
   .dk .l { font-weight: 700; font-size: 13px; margin-top: 2px; } .dk .s { font-size: 11.5px; color: var(--text-3); margin-top: 2px; }
-  .dk.warn .n { color: #B45309; } .dk.bad .n { color: #DC2626; }
+  a.dk { color: var(--text); } a.dk:hover { border-color: var(--pink); }
+  .dk.warn .n { color: #B45309; } .dk.bad .n { color: #DC2626; } .dk.good .n { color: #16A34A; }
+  .dash-sec:first-of-type { margin-top: 8px; }
   table.t { width: 100%; border-collapse: collapse; font-size: 13px; }
   table.t th { text-align: left; font-size: 11px; font-weight: 700; color: var(--text-3); padding: 9px 12px; border-bottom: 1px solid var(--border); white-space: nowrap; }
   table.t td { padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: middle; }
@@ -58,7 +59,7 @@
 
 </style>
 </head>
-<body><script>/* sidebar Assessment Portal dari cache — inline supaya ikut paint pertama (tanpa kedip) */(function () { try { var c = JSON.parse(sessionStorage.getItem('apNavCache') || 'null'); if (!c || !c.html) return; var st = document.createElement('style'); st.id = 'ap-shell-css'; st.textContent = c.css; document.head.appendChild(st); var box = document.createElement('div'); box.innerHTML = c.html; var nav = box.firstElementChild; if (c.sig) nav.setAttribute('data-sig', c.sig); var cur = location.pathname.split('/').pop() || 'index.html'; nav.querySelectorAll('a.as-item').forEach(function (a) { a.classList.toggle('active', a.getAttribute('href') === cur); }); document.body.prepend(nav); document.body.classList.add('has-admin-sidebar'); } catch (e) {} })();</script><i id="ap-nav-ready" hidden></i><script>/* loading screen portal — tampil sampai halaman siap (appShell muncul / gate berisi pesan) */(function(){var id=document.documentElement.lang==='id';/* cek versi: kalau browser masih menyimpan halaman versi lama, muat ulang sekali */var BUILD='20261208-095721';try{fetch('build.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=(v||'').trim();if(v&&v!==BUILD&&sessionStorage.getItem('tmsBuildReload')!==v){sessionStorage.setItem('tmsBuildReload',v);location.reload()}}).catch(function(){})}catch(e){}var css='body.tms-loading #gate{display:none!important}.tms-loader{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;z-index:36;transition:opacity .35s ease;background:rgba(246,246,250,.35);-webkit-backdrop-filter:blur(18px) saturate(1.1);backdrop-filter:blur(18px) saturate(1.1)}body.has-admin-sidebar .tms-loader{left:232px}.tms-loader.out{opacity:0;pointer-events:none}.tms-loader .bx{display:flex;flex-direction:column;align-items:center;gap:14px;padding:28px 34px;border-radius:20px;background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.7);box-shadow:0 12px 40px rgba(0,0,0,.08);min-width:240px}.tms-loader .t{font-weight:700;font-size:15px;color:#1d1d1f}.tms-loader .s{font-size:12.5px;color:#86868b;text-align:center;max-width:260px}.tms-loader .s:empty{display:none}.tms-loader .bar{width:200px;height:5px;border-radius:99px;background:rgba(230,0,122,.12);overflow:hidden}.tms-loader .bar i{display:block;width:40%;height:100%;border-radius:99px;background:#E6007A;animation:tmsBar 1.1s ease-in-out infinite}@keyframes tmsBar{0%{transform:translateX(-100%)}100%{transform:translateX(250%)}}@media (max-width:900px){body.has-admin-sidebar .tms-loader{left:0}}@media (prefers-reduced-motion:reduce){.tms-loader .bar i{animation-duration:2.4s}}';var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);document.body.classList.add('tms-loading');var L=document.createElement('div');L.className='tms-loader';L.setAttribute('role','status');L.innerHTML='<div class="bx"><div class="t">'+(id?'Memuat data…':'Loading data…')+'</div><div class="bar"><i></i></div><div class="s"></div></div>';document.body.appendChild(L);var sub=L.querySelector('.s');var t1=setTimeout(function(){sub.textContent=id?'Sebentar lagi…':'Almost there…'},3500);var t2=setTimeout(function(){sub.textContent=id?'Lebih lama dari biasanya. Cek koneksi, lalu refresh kalau tidak kunjung muncul.':'Taking longer than usual. Check your connection, then refresh if nothing appears.'},15000);window.tmsReady=window.appReady=function(){window.__tmsReady=true;check()};function ready(){var g=document.getElementById('gate'),gt=document.getElementById('gateTitle');if(window.__tmsReady)return true;if(g&&g.style.display!=='none'&&gt&&gt.textContent.trim()&&!/^(loading|memuat)/i.test(gt.textContent.trim()))return true;return false}var mo;function check(){if(!ready())return;mo&&mo.disconnect();clearTimeout(t1);clearTimeout(t2);document.body.classList.remove('tms-loading');L.classList.add('out');setTimeout(function(){L.remove()},380)}mo=new MutationObserver(check);mo.observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['style','class'],characterData:true});})();</script>
+<body><script>/* sidebar Assessment Portal dari cache — inline supaya ikut paint pertama (tanpa kedip) */(function () { try { var c = JSON.parse(sessionStorage.getItem('apNavCache') || 'null'); if (!c || !c.html) return; var st = document.createElement('style'); st.id = 'ap-shell-css'; st.textContent = c.css; document.head.appendChild(st); var box = document.createElement('div'); box.innerHTML = c.html; var nav = box.firstElementChild; if (c.sig) nav.setAttribute('data-sig', c.sig); var cur = location.pathname.split('/').pop() || 'index.html'; nav.querySelectorAll('a.as-item').forEach(function (a) { a.classList.toggle('active', a.getAttribute('href') === cur); }); document.body.prepend(nav); document.body.classList.add('has-admin-sidebar'); } catch (e) {} })();</script><i id="ap-nav-ready" hidden></i><script>/* loading screen portal — tampil sampai halaman siap (appShell muncul / gate berisi pesan) */(function(){var id=document.documentElement.lang==='id';/* cek versi: kalau browser masih menyimpan halaman versi lama, muat ulang sekali */var BUILD='20261210-163850';try{fetch('build.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=(v||'').trim();if(v&&v!==BUILD&&sessionStorage.getItem('tmsBuildReload')!==v){sessionStorage.setItem('tmsBuildReload',v);location.reload()}}).catch(function(){})}catch(e){}var css='body.tms-loading #gate{display:none!important}.tms-loader{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;z-index:36;transition:opacity .35s ease;background:rgba(246,246,250,.35);-webkit-backdrop-filter:blur(18px) saturate(1.1);backdrop-filter:blur(18px) saturate(1.1)}body.has-admin-sidebar .tms-loader{left:232px}.tms-loader.out{opacity:0;pointer-events:none}.tms-loader .bx{display:flex;flex-direction:column;align-items:center;gap:14px;padding:28px 34px;border-radius:20px;background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.7);box-shadow:0 12px 40px rgba(0,0,0,.08);min-width:240px}.tms-loader .t{font-weight:700;font-size:15px;color:#1d1d1f}.tms-loader .s{font-size:12.5px;color:#86868b;text-align:center;max-width:260px}.tms-loader .s:empty{display:none}.tms-loader .bar{width:200px;height:5px;border-radius:99px;background:rgba(230,0,122,.12);overflow:hidden}.tms-loader .bar i{display:block;width:40%;height:100%;border-radius:99px;background:#E6007A;animation:tmsBar 1.1s ease-in-out infinite}@keyframes tmsBar{0%{transform:translateX(-100%)}100%{transform:translateX(250%)}}@media (max-width:900px){body.has-admin-sidebar .tms-loader{left:0}}@media (prefers-reduced-motion:reduce){.tms-loader .bar i{animation-duration:2.4s}}';var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);document.body.classList.add('tms-loading');var L=document.createElement('div');L.className='tms-loader';L.setAttribute('role','status');L.innerHTML='<div class="bx"><div class="t">'+(id?'Memuat data…':'Loading data…')+'</div><div class="bar"><i></i></div><div class="s"></div></div>';document.body.appendChild(L);var sub=L.querySelector('.s');var t1=setTimeout(function(){sub.textContent=id?'Sebentar lagi…':'Almost there…'},3500);var t2=setTimeout(function(){sub.textContent=id?'Lebih lama dari biasanya. Cek koneksi, lalu refresh kalau tidak kunjung muncul.':'Taking longer than usual. Check your connection, then refresh if nothing appears.'},15000);window.tmsReady=window.appReady=function(){window.__tmsReady=true;check()};function ready(){var g=document.getElementById('gate'),gt=document.getElementById('gateTitle');if(window.__tmsReady)return true;if(g&&g.style.display!=='none'&&gt&&gt.textContent.trim()&&!/^(loading|memuat)/i.test(gt.textContent.trim()))return true;return false}var mo;function check(){if(!ready())return;mo&&mo.disconnect();clearTimeout(t1);clearTimeout(t2);document.body.classList.remove('tms-loading');L.classList.add('out');setTimeout(function(){L.remove()},380)}mo=new MutationObserver(check);mo.observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['style','class'],characterData:true});})();</script>
 
 <div id="gate" class="locked-state" style="display:none;">
   <p class="text-h2" id="gateTitle" style="margin-bottom:8px;">Loading...</p>
@@ -73,48 +74,179 @@
     <div class="user-chip"><img class="avatar" id="userAvatar" src=""><span id="userName"></span></div>
   </div>
   <div class="wrap wide">
-    <div class="page-head"><h1 class="text-h1" style="margin:0;">Assessment Portal</h1><span class="muted">Talent Placement &amp; Assessment Center</span></div>
-    <div class="sec-t">Probation</div>
+    <div class="page-head"><div><h1 class="text-h1" style="margin:0;">Assessment Dashboard</h1><span class="muted">Talent Placement &amp; Assessment Center</span></div>
+      <div class="acts"><select id="fCo"><option value="">All Companies</option></select><select id="fDiv"><option value="">All Divisions</option></select><select id="fLvl"><option value="">All Levels</option></select></div></div>
+
+    <div class="dash-sec"><h2>Potential</h2><span class="muted" id="potNote"></span></div>
+    <div class="dash-kpis">
+      <a class="dk" href="potential.html" style="text-decoration:none;"><div class="n" id="kAss">-</div><div class="l">Employees Assessed</div><div class="s" id="kAssS"></div></a>
+      <div class="dk"><div class="n" id="kCov">-</div><div class="l">Coverage</div><div class="s" id="kCovS"></div></div>
+      <div class="dk"><div class="n" id="kAvg">-</div><div class="l">Average Skor Potensi</div><div class="s" id="kAvgS"></div></div>
+      <div class="dk good"><div class="n" id="kHi">-</div><div class="l" id="kHiL">High Potential</div><div class="s" id="kHiS"></div></div>
+    </div>
+    <div class="dash-card" style="margin-bottom:16px;"><h3>Skor Potensi Distribution</h3><div class="hint">Latest score per employee, grouped by the potential bands in HAV Map Setup.</div><div id="cBell"></div></div>
+    <div class="dash-grid g2">
+      <div class="dash-card"><h3>Assessment Trend</h3><div class="hint">Assessments per month (bars) and average Skor Potensi (line), last 12 months.</div><div id="cTrend"></div></div>
+      <div class="dash-card"><h3>Potential Bands</h3><div class="hint">Share of assessed employees per band.</div><div id="cBand"></div></div>
+    </div>
+    <div class="dash-grid g2">
+      <div class="dash-card"><h3>By Division</h3><div class="hint">Bar = coverage (assessed of active employees). Right = assessed/total · average score.</div><div id="cDiv"></div></div>
+      <div class="dash-card"><h3>By Level</h3><div class="hint">Bar = coverage. Right = assessed/total · average score.</div><div id="cLvl"></div></div>
+    </div>
+    <div class="dash-grid g2">
+      <div class="dash-card"><h3 id="cIqT">IQ Category</h3><div class="hint">From Potential Assessment records entered in the portal.</div><div id="cIq"></div></div>
+      <div class="dash-card"><h3 id="cDiscT">DISC Dominant Type</h3><div class="hint">From Potential Assessment records entered in the portal.</div><div id="cDisc"></div></div>
+    </div>
+    <div class="card panel" style="padding:0;"><div class="panel-h"><h3>Highest Potential</h3><span class="muted">Top 10 by latest Skor Potensi</span></div><div style="overflow-x:auto;"><table class="t"><thead><tr><th>Employee</th><th>Division</th><th>Level</th><th>Assessed</th><th class="num">Skor Potensi</th><th>Band</th></tr></thead><tbody id="top"></tbody></table></div></div>
+
+    <div class="dash-sec"><h2>Leadership Competency</h2><span class="muted">Locked batch results only</span></div>
+    <div class="dash-kpis">
+      <a class="dk" href="batches.html" style="text-decoration:none;"><div class="n" id="kBatch">-</div><div class="l">Open Batches</div><div class="s" id="kBatchS"></div></a>
+      <a class="dk" href="batches.html" style="text-decoration:none;"><div class="n" id="kRate">-</div><div class="l">Assessor Ratings</div><div class="s">Submitted of expected</div></a>
+      <div class="dk"><div class="n" id="kFin">-</div><div class="l">Participants Finalized</div><div class="s">Locked and sent to TMS</div></div>
+      <div class="dk"><div class="n" id="kCAvg">-</div><div class="l">Average Final Score</div><div class="s">All competencies, scale 1–5</div></div>
+    </div>
+    <div class="dash-grid g2">
+      <div class="dash-card"><h3>Average Score Per Competency</h3><div class="hint">Final scores from locked results. Marker = 3,00.</div><div id="cComp"></div></div>
+      <div class="dash-card"><h3>Recommendations</h3><div class="hint">Final recommendation per participant.</div><div id="cRec"></div></div>
+    </div>
+    <div class="card panel" style="padding:0;"><div class="panel-h"><h3>Assessment Batches</h3><a href="batches.html" class="muted">View all →</a></div><div id="bl"></div></div>
+
+    <div class="dash-sec"><h2>Probation</h2><a href="probation.html" class="muted">Probation Monitoring →</a></div>
     <div class="dash-kpis">
       <a class="dk" href="probation.html" style="text-decoration:none;"><div class="n" id="kAct">-</div><div class="l">On Probation</div><div class="s">Not decided yet</div></a>
       <a class="dk bad" href="probation.html" style="text-decoration:none;"><div class="n" id="kRisk">-</div><div class="l">At Risk</div><div class="s" id="kRiskS"></div></a>
       <a class="dk warn" href="probation.html" style="text-decoration:none;"><div class="n" id="kPend">-</div><div class="l">Waiting Supervisor Validation</div><div class="s">Monthly realizations</div></a>
       <a class="dk warn" href="probation.html" style="text-decoration:none;"><div class="n" id="kLate">-</div><div class="l">Late Monthly Input</div><div class="s">Past the due date</div></a>
     </div>
-    <div class="sec-t">Assessment</div>
-    <div class="dash-kpis">
-      <a class="dk" href="batches.html" style="text-decoration:none;"><div class="n" id="kBatch">-</div><div class="l">Open Batches</div><div class="s" id="kBatchS"></div></a>
-      <a class="dk" href="batches.html" style="text-decoration:none;"><div class="n" id="kRate">-</div><div class="l">Assessor Ratings</div><div class="s">Submitted of expected</div></a>
-      <a class="dk" href="results.html" style="text-decoration:none;"><div class="n" id="kSent">-</div><div class="l">Results In TMS</div><div class="s">Employees with an AC result</div></a>
-      <a class="dk" href="potential.html" style="text-decoration:none;"><div class="n" id="kPot">-</div><div class="l">Potential Assessed</div><div class="s">Employees with Skor Potensi</div></a>
-    </div>
-    <div class="two">
-      <div class="card panel" style="padding:0;"><div class="panel-h"><h3>Probation Needing Attention</h3><a href="probation.html" class="muted">View all →</a></div><div id="attn"></div></div>
-      <div class="card panel" style="padding:0;"><div class="panel-h"><h3>Assessment Batches</h3><a href="batches.html" class="muted">View all →</a></div><div id="bl"></div></div>
-    </div>
+    <div class="card panel" style="padding:0;"><div class="panel-h"><h3>Probation Needing Attention</h3><a href="probation.html" class="muted">View all →</a></div><div id="attn"></div></div>
   </div>
 </div>
 <div class="toast" id="toast"></div>
 
 <script type="module">
-  import { F, esc, bootPage, loadApConfig, grab, pct, probationStatus } from './ap-data.js?v=20261208a';
+  import { F, esc, f2, bootPage, loadApConfig, grab, pct, probationStatus, instrumentResult } from './ap-data.js?v=20261208a';
+  import { db } from '../firebase-shared.js?v=20261204b';
+  import { doc, getDoc } from '../fb/firebase-firestore.js?v=20261204a';
+  import { havNormalize } from '../competency-shared.js?v=20261204a';
+  import { donut, hbars, vbars, bellCurve, empty, avg, PALETTE } from '../tms/mini-charts.js?v=20261210a';
+
+  const LVL_ORDER = ['staff', 'coordinator', 'supervisor', 'section head', 'department head', 'avp', 'vp', 'svp', 'division head'];
+  const lvlRank = l => { const i = LVL_ORDER.indexOf(String(l || '').toLowerCase()); return i < 0 ? 99 : i; };
+  const BAND_COLORS = { 3: ['#DC2626', '#F59E0B', '#16A34A'], 4: ['#DC2626', '#F59E0B', '#3B82F6', '#16A34A'], 5: ['#DC2626', '#F97316', '#F59E0B', '#3B82F6', '#16A34A'] };
+  const nf = n => n == null || isNaN(n) ? '-' : f2(n).replace('.', ',');
+  const today = new Date().toISOString().slice(0, 10);
+  const isActive = e => (e.status || 'Aktif') === 'Aktif' && !(e.tanggalResign && e.tanggalResign <= today);
+  const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+  /** bar (jumlah) + garis (rata-rata) per bulan */
+  function trendChart(months) {
+    const W = 560, H = 210, L = 30, R = 34, T = 22, B = 34, n = months.length, cw = (W - L - R) / n;
+    const maxC = Math.max(1, ...months.map(m => m.c)), y = c => T + (H - T - B) * (1 - c / maxC), yp = v => T + (H - T - B) * (1 - (v - 1) / 4);
+    if (!months.some(m => m.c)) return empty('No assessments in the last 12 months.');
+    const bars = months.map((m, i) => { const x = L + i * cw + cw * .2, w = cw * .6;
+      return `<rect x="${x}" y="${y(m.c)}" width="${w}" height="${H - B - y(m.c)}" rx="4" fill="rgba(230,0,122,.22)"><title>${m.lb}: ${m.c} assessed${m.a != null ? ', average ' + nf(m.a) : ''}</title></rect>`
+        + (m.c ? `<text x="${x + w / 2}" y="${y(m.c) - 4}" font-size="10" text-anchor="middle" fill="#86868b">${m.c}</text>` : '')
+        + `<text x="${x + w / 2}" y="${H - B + 14}" font-size="10" text-anchor="middle" fill="#86868b">${m.lb}</text>`; }).join('');
+    const pts = months.map((m, i) => m.a == null ? null : [L + i * cw + cw / 2, yp(m.a), m.a]).filter(Boolean);
+    const line = pts.length > 1 ? `<polyline points="${pts.map(p => p[0] + ',' + p[1]).join(' ')}" fill="none" stroke="#E6007A" stroke-width="2"/>` : '';
+    const dots = pts.map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="3.5" fill="#E6007A"><title>Average ${nf(p[2])}</title></circle><text x="${p[0]}" y="${p[1] - 8}" font-size="10" font-weight="700" text-anchor="middle" fill="#E6007A">${nf(p[2])}</text>`).join('');
+    const axis = [1, 3, 5].map(v => `<text x="${W - R + 6}" y="${yp(v) + 3}" font-size="9.5" fill="#E6007A">${v}</text><line x1="${L}" x2="${W - R}" y1="${yp(v)}" y2="${yp(v)}" stroke="rgba(120,120,128,.12)"/>`).join('');
+    return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block;">${axis}${bars}${line}${dots}</svg>
+      <div class="muted" style="display:flex;gap:16px;margin-top:4px;"><span><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:rgba(230,0,122,.22);vertical-align:-1px;"></i> Assessed</span><span><i style="display:inline-block;width:14px;height:2px;background:#E6007A;vertical-align:3px;"></i> Average Skor Potensi (right axis)</span></div>`;
+  }
+
   bootPage({ allow: ['tpac'], init: async () => {
     const cfg = await loadApConfig();
-    const [prob, batches, ratings, finals, ac, pots] = await Promise.all([grab('apProbation'), grab('apBatches'), grab('apRatings'), grab('apFinals'), grab('acResults'), grab('apPotential')]);
+    const [prob, batches, ratings, finals, ac, pots, emps, comps, havSnap] = await Promise.all([grab('apProbation'), grab('apBatches'), grab('apRatings'), grab('apFinals'), grab('acResults'), grab('apPotential'), grab('employees'), grab('competencies'), getDoc(doc(db, 'settings', 'havConfig')).catch(() => null)]);
+    const hav = havNormalize(havSnap && havSnap.exists() ? havSnap.data() : null);
+    const bands = hav.potLevels.map((l, i) => ({ label: l.label, min: l.min, color: BAND_COLORS[hav.size][i] }));
+    const bandOf = v => [...bands].reverse().find(b => v >= b.min) || bands[0];
+    const byNik = Object.fromEntries(emps.map(e => [e.nik, e]));
+    const cname = Object.fromEntries(comps.map(c => [c.id, c.nama]));
+
+    // filter options
+    const uniq = k => [...new Set(emps.map(e => e[k]).filter(Boolean))];
+    F('fCo').innerHTML += uniq('company').sort().map(v => `<option>${esc(v)}</option>`).join('');
+    F('fDiv').innerHTML += uniq('divisi').sort().map(v => `<option>${esc(v)}</option>`).join('');
+    F('fLvl').innerHTML += uniq('level').sort((a, b) => lvlRank(a) - lvlRank(b) || a.localeCompare(b)).map(v => `<option>${esc(v)}</option>`).join('');
+
+    // probation (tidak ikut filter)
     const st = prob.map(p => ({ p, s: probationStatus(p, cfg) })), open = st.filter(x => x.s.stage !== 'decided');
     F('kAct').textContent = open.length; F('kRisk').textContent = open.filter(x => x.s.risk).length; F('kRiskS').textContent = `Projected < ${cfg.probation.threshold}% from month ${cfg.probation.flagMonth}`;
     F('kPend').textContent = open.reduce((a, x) => a + x.s.pending.length, 0); F('kLate').textContent = open.reduce((a, x) => a + x.s.overdue.length, 0);
-    const exp = b => (b.assessors || []).reduce((a, x) => a + (x.methods || []).length, 0) * (b.participants || []).length;
-    const openB = batches.filter(b => finals.filter(f => f.batchId === b.id && f.locked).length < (b.participants || []).length);
-    F('kBatch').textContent = openB.length; F('kBatchS').textContent = `${batches.length} in total`;
-    F('kRate').textContent = `${ratings.filter(r => r.status === 'submitted').length}/${batches.reduce((a, b) => a + exp(b), 0)}`;
-    F('kSent').textContent = new Set(ac.map(r => r.nik)).size; F('kPot').textContent = new Set(pots.map(r => r.nik)).size;
     const attn = open.filter(x => x.s.risk || x.s.early || x.s.overdue.length || x.s.pending.length || x.s.stage === 'kpi' || x.s.stage === 'decision')
       .sort((a, b) => (b.s.risk - a.s.risk) || (b.s.overdue.length - a.s.overdue.length)).slice(0, 10);
     F('attn').innerHTML = attn.map(({ p, s }) => `<a class="lrow" href="probation.html?id=${encodeURIComponent(p.id)}"><span><b>${esc(p.nama)}</b> <span class="muted">${esc(p.jabatan || '')} · month ${s.curMonth}/${p.months}</span></span><span>${
       s.risk ? `<span class="flag red">At risk · ${pct(s.projScore)}</span>` : s.stage === 'kpi' ? '<span class="flag amber">KPI not set</span>' : s.stage === 'decision' ? '<span class="flag blue">Decide</span>' : s.overdue.length ? `<span class="flag amber">Late M${s.overdue.join(', M')}</span>` : s.pending.length ? `<span class="flag blue">Validation pending</span>` : `<span class="flag amber">Early warning</span>`}</span></a>`).join('') || '<div class="empty">Nothing needs attention.</div>';
-    F('bl').innerHTML = [...batches].sort((a, b) => String(b.tanggal).localeCompare(String(a.tanggal))).slice(0, 8).map(b => { const sub = ratings.filter(r => r.batchId === b.id && r.status === 'submitted').length, lk = finals.filter(f => f.batchId === b.id && f.locked).length;
-      return `<a class="lrow" href="batches.html?id=${b.id}"><span><b>${esc(b.nama)}</b> <span class="muted">${esc(b.tanggal || '')}</span></span><span class="muted">${sub}/${exp(b)} ratings · ${lk}/${(b.participants || []).length} final</span></a>`; }).join('') || '<div class="empty">No batches yet.</div>';
+
+    const exp = b => (b.assessors || []).reduce((a, x) => a + (x.methods || []).length, 0) * (b.participants || []).length;
+
+    function draw() {
+      const co = F('fCo').value, dv = F('fDiv').value, lv = F('fLvl').value;
+      const inScope = nik => { const e = byNik[nik]; if (!co && !dv && !lv) return true; return !!e && (!co || e.company === co) && (!dv || e.divisi === dv) && (!lv || e.level === lv); };
+      const active = emps.filter(isActive).filter(e => inScope(e.nik));
+
+      // ---- potensi: semua record bernilai, terbaru per NIK
+      const recs = ac.filter(r => r.potensi != null && r.potensi !== '' && !isNaN(Number(r.potensi)) && inScope(r.nik)).map(r => ({ ...r, v: Number(r.potensi) }));
+      const latest = {}; recs.forEach(r => { if (!latest[r.nik] || String(r.tanggal) > String(latest[r.nik].tanggal)) latest[r.nik] = r; });
+      const L = Object.values(latest), activeNik = new Set(active.map(e => e.nik)), Lact = L.filter(r => activeNik.has(r.nik));
+      const scores = L.map(r => r.v), a = avg(scores), top = bands[bands.length - 1];
+      const hi = L.filter(r => r.v >= top.min).length;
+      F('kAss').textContent = L.length; F('kAssS').textContent = `${recs.length} assessment record${recs.length === 1 ? '' : 's'} in total`;
+      F('kCov').textContent = active.length ? Math.round(Lact.length / active.length * 100) + '%' : '-'; F('kCovS').textContent = `${Lact.length} of ${active.length} active employees`;
+      F('kAvg').textContent = nf(a); F('kAvgS').textContent = scores.length ? `Range ${nf(Math.min(...scores))} – ${nf(Math.max(...scores))}` : 'No scores yet';
+      F('kHiL').textContent = top.label + ' Potential'; F('kHi').textContent = hi; F('kHiS').textContent = L.length ? `${Math.round(hi / L.length * 100)}% of assessed · score ≥ ${nf(top.min)}` : '';
+      F('potNote').textContent = `Bands: ${bands.map(b => `${b.label} ≥ ${nf(b.min)}`).join(' · ')}`;
+      F('cBell').innerHTML = bellCurve(scores, bands, { lo: 1, hi: 5, step: 0.25 });
+      F('cBand').innerHTML = donut([...bands].reverse().map(b => ({ label: b.label, color: b.color, v: L.filter(r => bandOf(r.v) === b).length })), `<b>${L.length}</b>assessed`);
+
+      // tren 12 bulan
+      const now = new Date(), months = [];
+      for (let i = 11; i >= 0; i--) { const d = new Date(now.getFullYear(), now.getMonth() - i, 1), key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+        const rs = recs.filter(r => String(r.tanggal || '').slice(0, 7) === key); months.push({ lb: `${MON[d.getMonth()]} ${String(d.getFullYear()).slice(2)}`, c: rs.length, a: avg(rs.map(r => r.v)) }); }
+      F('cTrend').innerHTML = trendChart(months);
+
+      // per divisi / level
+      const group = (key, sort) => { const g = {}; active.forEach(e => { const k = e[key] || '(blank)'; (g[k] ||= { tot: 0, done: [] }).tot++; });
+        Lact.forEach(r => { const k = byNik[r.nik]?.[key] || '(blank)'; g[k]?.done.push(r.v); });
+        return Object.entries(g).sort(sort).map(([k, x]) => ({ label: k, value: x.tot ? x.done.length / x.tot * 100 : 0, color: x.done.length ? bandOf(avg(x.done)).color : 'rgba(120,120,128,.3)',
+          right: `${x.done.length}/${x.tot} · <b>${x.done.length ? nf(avg(x.done)) : '–'}</b>` })); };
+      F('cDiv').innerHTML = hbars(group('divisi', (a, b) => b[1].done.length - a[1].done.length || b[1].tot - a[1].tot).slice(0, 12), { max: 100 });
+      F('cLvl').innerHTML = hbars(group('level', (a, b) => lvlRank(a[0]) - lvlRank(b[0])), { max: 100 });
+
+      // instrumen (data form portal)
+      const pl = {}; pots.filter(p => inScope(p.nik)).forEach(p => { if (!pl[p.nik] || String(p.tanggal) > String(pl[p.nik].tanggal)) pl[p.nik] = p; });
+      const P = Object.values(pl);
+      const iq = cfg.instruments.find(i => i.tipe === 'score'), disc = cfg.instruments.find(i => i.tipe === 'profile');
+      if (iq) { F('cIqT').textContent = iq.nama + ' Category'; F('cIq').innerHTML = vbars((iq.norms || []).map((nm, i) => ({ label: nm.label, color: PALETTE[[0, 1, 2, 6, 3][i] ?? 7], v: P.filter(p => instrumentResult(iq, p.values?.[iq.id])?.label === nm.label).length }))); }
+      else F('cIq').innerHTML = empty('No score-type instrument in settings.');
+      if (disc) { F('cDiscT').textContent = disc.nama + ' Dominant Type'; const cnt = {}; P.forEach(p => { const r = instrumentResult(disc, p.values?.[disc.id]); if (r) cnt[r.label] = (cnt[r.label] || 0) + 1; });
+        const parts = Object.entries(cnt).sort((a, b) => b[1] - a[1]); const shown = parts.slice(0, 7), rest = parts.slice(7).reduce((n, x) => n + x[1], 0);
+        F('cDisc').innerHTML = donut([...shown.map(([k, v], i) => ({ label: k, v, color: PALETTE[[2, 5, 3, 1, 4, 6, 0][i]] })), ...(rest ? [{ label: 'Other', v: rest, color: PALETTE[7] }] : [])], `<b>${P.length}</b>profiles`); }
+      else F('cDisc').innerHTML = empty('No profile-type instrument in settings.');
+
+      F('top').innerHTML = [...L].sort((a, b) => b.v - a.v).slice(0, 10).map(r => { const e = byNik[r.nik] || {}, b = bandOf(r.v);
+        return `<tr><td><b>${esc(e.nama || r.nama || r.nik)}</b><div class="muted">${esc(r.nik)} · ${esc(e.jabatan || '')}</div></td><td>${esc(e.divisi || '–')}</td><td>${esc(e.level || '–')}</td><td>${esc(r.tanggal || '–')}</td><td class="num"><b>${nf(r.v)}</b></td><td><span class="flag" style="background:${b.color}22;color:${b.color};">${esc(b.label)}</span></td></tr>`; }).join('')
+        || '<tr><td colspan="6"><div class="empty">No potential scores yet.</div></td></tr>';
+
+      // ---- kompetensi leadership
+      const fin = finals.filter(f => f.locked && inScope(f.nik));
+      const B = batches.filter(b => !co && !dv && !lv || (b.participants || []).some(p => inScope(p.nik || p)));
+      const openB = B.filter(b => finals.filter(f => f.batchId === b.id && f.locked).length < (b.participants || []).length);
+      F('kBatch').textContent = openB.length; F('kBatchS').textContent = `${B.length} in total`;
+      F('kRate').textContent = `${ratings.filter(r => r.status === 'submitted' && B.some(b => b.id === r.batchId)).length}/${B.reduce((n, b) => n + exp(b), 0)}`;
+      F('kFin').textContent = fin.length;
+      const per = {}; fin.forEach(f => Object.entries(f.finals || {}).forEach(([cid, s]) => { const n = Number(s); if (!isNaN(n) && s !== '' && s != null) (per[cid] ||= []).push(n); }));
+      F('kCAvg').textContent = nf(avg(Object.values(per).flat()));
+      F('cComp').innerHTML = hbars(Object.entries(per).map(([cid, xs]) => ({ label: cname[cid] || cid, value: avg(xs), color: avg(xs) >= 3 ? '#16A34A' : '#F59E0B', right: `<b>${nf(avg(xs))}</b> · n=${xs.length}` })).sort((a, b) => b.value - a.value), { max: 5, marker: 3 });
+      const rc = {}; fin.forEach(f => { if (f.rekomendasi) rc[f.rekomendasi] = (rc[f.rekomendasi] || 0) + 1; });
+      F('cRec').innerHTML = donut(Object.entries(rc).sort((a, b) => b[1] - a[1]).map(([k, v], i) => ({ label: k, v, color: PALETTE[[3, 2, 1, 0, 4, 6, 7][i] ?? 7] })), `<b>${fin.length}</b>finalized`);
+      F('bl').innerHTML = [...B].sort((a, b) => String(b.tanggal).localeCompare(String(a.tanggal))).slice(0, 8).map(b => { const sub = ratings.filter(r => r.batchId === b.id && r.status === 'submitted').length, lk = finals.filter(f => f.batchId === b.id && f.locked).length;
+        return `<a class="lrow" href="batches.html?id=${b.id}"><span><b>${esc(b.nama)}</b> <span class="muted">${esc(b.tanggal || '')}</span></span><span class="muted">${sub}/${exp(b)} ratings · ${lk}/${(b.participants || []).length} final</span></a>`; }).join('') || '<div class="empty">No batches yet.</div>';
+    }
+    ['fCo', 'fDiv', 'fLvl'].forEach(id => F(id).onchange = draw);
+    draw();
   } });
 </script>
 <script type="module" src="./ap-shell.js?v=20261208b"></script>
