@@ -66,7 +66,7 @@ const TOOL = { name: 'talent_query', description: 'Search the employee talent ta
   count_by: { type: 'string', description: 'Optional field to group and count the results by, when the user asks how many per X.' },
   limit: { type: 'integer', description: 'Max rows to list; default 50.' },
 }, required: ['reply', 'filters'] } };
-const system = () => `You are the Talent Search assistant in Anteraja's Talent Management System (an Indonesian logistics company). HR users ask in Indonesian or English. Translate each question into ONE call of talent_query over this table (one row per active employee; the latest performance period is used). Today is ${today}.
+const system = () => `You are the Talent Search assistant in Anteraja's Talent Management System (an Indonesian logistics company). HR users ask in Indonesian or English. Always answer by calling the talent_query tool exactly once (never answer in plain text unless you must ask a clarifying question). Translate each question into ONE call of talent_query over this table (one row per active employee; the latest performance period is used). Today is ${today}.
 Fields (name · type · allowed values or meaning):
 ${fields.map(([n, t, v]) => `- ${n} · ${t} · ${Array.isArray(v) ? v.join(' | ') : v}`).join('\n')}
 Rules:
@@ -84,12 +84,16 @@ async function ask(question){
   msgs.push({ role: 'user', content: question });
   const base = String(STORAGE_URL || '').replace(/\/+$/, '');
   if(!base) throw new Error('Talent Search needs the Cloudflare Worker (STORAGE_URL in fb/config.js).');
-  const r = await fetch(base + '/ai/claude', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ system: system(), messages: msgs, tools: [TOOL], tool_choice: { type: 'tool', name: 'talent_query' }, max_tokens: 1200 }) });
+  const r = await fetch(base + '/ai/claude', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ system: system(), messages: msgs, tools: [TOOL], max_tokens: 1200 }) });
   const out = await r.json().catch(() => ({}));
   if(!r.ok) throw new Error(out.error || ('AI error ' + r.status));
   const tu = (out.content || []).find(c => c.type === 'tool_use');
-  if(!tu) throw new Error('The AI did not return a search.');
-  return tu.input;
+  if(tu) return tu.input;
+  const text = (out.content || []).filter(c => c.type === 'text').map(c => c.text).join('\n').trim();
+  const js = text.match(/\{[\s\S]*"filters"[\s\S]*\}/); // kadang model menulis JSON sebagai teks
+  if(js){ try { return JSON.parse(js[0]); } catch(_) {} }
+  if(text) return { reply: text, filters: [], limit: 0 }; // pertanyaan balik / penjelasan
+  throw new Error('The AI did not return a search.');
 }
 
 /* ---------- jalankan filter ---------- */
