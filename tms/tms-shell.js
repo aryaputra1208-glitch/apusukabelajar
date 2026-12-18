@@ -106,6 +106,6 @@ onAuth(async (user) => {
     ];
     const roleLabel = isAdmin ? 'HR/OD (Admin)' : isAc ? 'Assessment Center' : nMentor ? 'Department Head · Mentor' : 'Employee';
     render(nav, roleLabel);
-    if (isAdmin) import('./talent-chat.js?v=20261218b').then(m => m.mountTalentSearch()).catch(err => console.error('Talent Search: gagal dimuat', err));
+    if (isAdmin) import('./talent-chat.js?v=20261218c').then(m => m.mountTalentSearch()).catch(err => console.error('Talent Search: gagal dimuat', err));
   } catch (err) { console.error('Sidebar TMS: gagal memuat', err.code, err.message); }
 });

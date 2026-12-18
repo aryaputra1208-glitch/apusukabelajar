@@ -135,9 +135,6 @@ const CSS = `
 .ts-h b { font-size: 15px; } .ts-h .ts-sub { font-size: 11.5px; color: var(--text-3, #86868b); }
 .ts-h button { border: 0; background: none; font-size: 18px; cursor: pointer; color: var(--text-3, #86868b); }
 .ts-body { flex: 1; overflow-y: auto; padding: 14px 18px; font-size: 13px; }
-.ts-ex { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
-.ts-ex button { text-align: left; border: 1px solid var(--border, #e5e5ea); background: var(--surface, #fff); border-radius: 12px; padding: 8px 12px; font: inherit; font-size: 12.5px; color: var(--text-2, #424245); cursor: pointer; }
-.ts-ex button:hover { border-color: var(--pink, #E6007A); color: var(--pink, #E6007A); }
 .ts-q { display: flex; justify-content: flex-end; margin-top: 14px; } .ts-q div { background: var(--pink, #E6007A); color: #fff; padding: 8px 12px; border-radius: 14px 14px 4px 14px; max-width: 85%; }
 .ts-a { margin-top: 8px; } .ts-a .rp { line-height: 1.5; margin-bottom: 6px; }
 .ts-crit { display: flex; gap: 5px; flex-wrap: wrap; margin-bottom: 6px; } .ts-crit span { font-size: 11px; padding: 2px 8px; border-radius: 99px; background: rgba(120,120,128,.12); color: var(--text-2, #424245); }
@@ -151,7 +148,6 @@ const CSS = `
 .ts-in textarea { flex: 1; margin: 0; resize: none; height: 42px; font: inherit; font-size: 13px; padding: 10px 12px; border: 1px solid var(--border, #e5e5ea); border-radius: 12px; }
 .ts-in button { border: 0; border-radius: 12px; background: var(--pink, #E6007A); color: #fff; padding: 0 16px; font-weight: 600; cursor: pointer; } .ts-in button:disabled { opacity: .5; }
 @media (max-width: 600px) { .ts-panel { right: 16px; bottom: 84px; } .ts-fab { right: 16px; bottom: 16px; } }`;
-const EXAMPLES = ['Siapa saja supervisor yang high potential tapi masih punya gap Leading Others?', 'Kandidat suksesor Department Head di Operation, urutkan dari potensi tertinggi', 'Berapa orang high potential per divisi?', 'Karyawan probation yang berisiko tidak lulus'];
 
 function render(spec, el){
   const { list, bad } = run(spec); const lim = spec.limit === 0 ? 0 : Math.min(spec.limit || 50, 200);
@@ -177,7 +173,7 @@ export function mountTalentSearch(){
   const fab = document.createElement('button'); fab.className = 'ts-fab'; fab.title = 'Talent Search (AI)'; fab.setAttribute('aria-label', 'Talent Search'); fab.innerHTML = iconSvg('sparkles', { size: 24 });
   const pn = document.createElement('div'); pn.className = 'ts-panel'; pn.setAttribute('role', 'dialog'); pn.setAttribute('aria-label', 'Talent Search');
   pn.innerHTML = `<div class="ts-h"><div><b>Talent Search</b><div class="ts-sub" data-info>Ask in plain language. Employee data stays in your browser.</div></div><button data-x title="Close">×</button></div>
-    <div class="ts-body" data-body><div class="ts-think">Try one of these:</div><div class="ts-ex">${EXAMPLES.map(e => `<button type="button">${esc(e)}</button>`).join('')}</div><div data-thread></div></div>
+    <div class="ts-body" data-body><div data-thread></div></div>
     <div class="ts-in"><textarea data-q placeholder="Ask about your talent pool…"></textarea><button data-send>Search</button></div>`;
   document.body.append(fab, pn);
   const Q = s => pn.querySelector(s), thread = Q('[data-thread]'), body = Q('[data-body]');
@@ -193,7 +189,6 @@ export function mountTalentSearch(){
     catch(err){ console.error('Talent Search gagal:', err); el.innerHTML = `<div class="ts-err">${esc(err.message)}</div>`; }
     finally { Q('[data-send]').disabled = false; t.scrollIntoView({ block: 'start', behavior: 'smooth' }); Q('[data-q]').focus(); }
   }
-  pn.querySelectorAll('.ts-ex button').forEach(b => b.onclick = () => submit(b.textContent));
   Q('[data-send]').onclick = () => submit();
   Q('[data-q]').addEventListener('keydown', e => { if(e.key === 'Enter' && !e.shiftKey){ e.preventDefault(); submit(); } });
 }
