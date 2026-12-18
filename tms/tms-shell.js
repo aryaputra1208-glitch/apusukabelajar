@@ -88,7 +88,6 @@ onAuth(async (user) => {
       { group: 'Talent', items: isAdmin ? [
         { href: 'profile.html', icon: 'user-check', label: 'Talent Profile' },
         { href: 'idp.html', icon: 'check', label: 'IDP' },
-        { href: 'talent-search.html', icon: 'sparkles', label: 'Talent Search' },
       ] : [] },
       { group: 'Data Input', items: isAdmin ? [
         { href: 'employees.html', icon: 'users', label: 'Employees' },
@@ -107,5 +106,6 @@ onAuth(async (user) => {
     ];
     const roleLabel = isAdmin ? 'HR/OD (Admin)' : isAc ? 'Assessment Center' : nMentor ? 'Department Head · Mentor' : 'Employee';
     render(nav, roleLabel);
+    if (isAdmin) import('./talent-chat.js?v=20261218a').then(m => m.mountTalentSearch()).catch(err => console.error('Talent Search: gagal dimuat', err));
   } catch (err) { console.error('Sidebar TMS: gagal memuat', err.code, err.message); }
 });
