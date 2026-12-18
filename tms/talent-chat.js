@@ -141,6 +141,7 @@ const CSS = `
 .ts-cnt { font-size: 11.5px; color: var(--text-3, #86868b); margin-bottom: 6px; }
 .ts-tbl { width: 100%; border-collapse: collapse; font-size: 12px; } .ts-tbl th { text-align: left; font-size: 10.5px; color: var(--text-3, #86868b); padding: 6px 6px; border-bottom: 1px solid var(--border, #e5e5ea); white-space: nowrap; }
 .ts-tbl td { padding: 7px 6px; border-bottom: 1px solid var(--border, #e5e5ea); vertical-align: top; } .ts-tbl tr[data-nik] { cursor: pointer; } .ts-tbl tr[data-nik]:hover td { background: rgba(230,0,122,.05); }
+.ts-tbl tr.seen td { background: rgba(230,0,122,.06); } .ts-tbl tr.seen td:first-child b::after { content: ' ✓'; color: var(--pink, #E6007A); font-weight: 600; }
 .ts-tbl .m { color: var(--text-3, #86868b); font-size: 11px; } .ts-tbl .n { text-align: right; font-variant-numeric: tabular-nums; }
 .ts-grp { border: 1px solid var(--border, #e5e5ea); border-radius: 10px; padding: 8px 12px; margin-bottom: 8px; } .ts-grp div { display: flex; justify-content: space-between; padding: 3px 0; }
 .ts-err { color: #B91C1C; } .ts-think { color: var(--text-3, #86868b); }
@@ -163,31 +164,49 @@ function render(spec, el){
     ${list.length ? `<table class="ts-tbl"><thead><tr><th>Name</th><th>Division</th>${cols.map(c => `<th>${esc(label(c))}</th>`).join('')}</tr></thead><tbody>
       ${list.slice(0, lim).map(r => `<tr data-nik="${esc(r.nik)}" data-per="${esc(r._periode)}"><td><b>${esc(r.nama)}</b><div class="m">${esc(r.jabatan)}</div></td><td>${esc(r.divisi)}<div class="m">${esc(r.level)}</div></td>${cols.map(c => `<td class="${typeof r[c] === 'number' ? 'n' : ''}">${esc(fmt(r[c]))}</td>`).join('')}</tr>`).join('')}
     </tbody></table>` : ''}`}`;
-  el.querySelectorAll('tr[data-nik]').forEach(tr => tr.onclick = () => { if(tr.dataset.per) location.href = `profile.html?nik=${encodeURIComponent(tr.dataset.nik)}&periode=${encodeURIComponent(tr.dataset.per)}`; });
+  el.querySelectorAll('tr[data-nik]').forEach(tr => { if(seen.has(tr.dataset.nik)) tr.classList.add('seen'); tr.onclick = () => { if(!tr.dataset.per) return; seen.add(tr.dataset.nik); persist({ open: false }); location.href = `profile.html?nik=${encodeURIComponent(tr.dataset.nik)}&periode=${encodeURIComponent(tr.dataset.per)}`; }; });
 }
 
 let mounted = false, loading = null;
+// riwayat percakapan disimpan per sesi browser supaya tidak hilang saat pindah halaman (mis. buka Talent Profile)
+const KEY = 'tmsTalentChat';
+const seen = new Set();
+let persist = () => {};
+function restore(){ try { return JSON.parse(sessionStorage.getItem(KEY) || 'null') || {}; } catch(_) { return {}; } }
 export function mountTalentSearch(){
   if(mounted || document.querySelector('.ts-fab')) return; mounted = true;
   const st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
   const fab = document.createElement('button'); fab.className = 'ts-fab'; fab.title = 'Talent Search (AI)'; fab.setAttribute('aria-label', 'Talent Search'); fab.innerHTML = iconSvg('sparkles', { size: 24 });
   const pn = document.createElement('div'); pn.className = 'ts-panel'; pn.setAttribute('role', 'dialog'); pn.setAttribute('aria-label', 'Talent Search');
-  pn.innerHTML = `<div class="ts-h"><div><b>Talent Search</b><div class="ts-sub" data-info>Ask in plain language. Employee data stays in your browser.</div></div><button data-x title="Close">×</button></div>
+  pn.innerHTML = `<div class="ts-h"><div><b>Talent Search</b><div class="ts-sub" data-info>Ask in plain language. Employee data stays in your browser.</div></div><div style="display:flex;align-items:center;gap:4px;"><button data-clear title="Clear history" style="font-size:12px;">Clear</button><button data-x title="Close">×</button></div></div>
     <div class="ts-body" data-body><div data-thread></div></div>
     <div class="ts-in"><textarea data-q placeholder="Ask about your talent pool…"></textarea><button data-send>Search</button></div>`;
   document.body.append(fab, pn);
   const Q = s => pn.querySelector(s), thread = Q('[data-thread]'), body = Q('[data-body]');
   const ensure = () => loading || (loading = load().then(info => { Q('[data-info]').textContent = info; }).catch(err => { loading = null; throw err; }));
-  fab.onclick = () => { pn.classList.toggle('on'); if(pn.classList.contains('on')){ Q('[data-q]').focus(); ensure().catch(err => console.error('Talent Search: gagal memuat data', err)); } };
-  Q('[data-x]').onclick = () => pn.classList.remove('on');
+  persist = (extra = {}) => { try { sessionStorage.setItem(KEY, JSON.stringify({ open: pn.classList.contains('on'), items: history.slice(-20), scroll: body.scrollTop, seen: [...seen], ...extra })); } catch(_) {} };
+  const open = () => { pn.classList.add('on'); Q('[data-q]').focus(); ensure().catch(err => console.error('Talent Search: gagal memuat data', err)); };
+  fab.onclick = () => { if(pn.classList.contains('on')) pn.classList.remove('on'); else open(); persist(); };
+  Q('[data-x]').onclick = () => { pn.classList.remove('on'); persist(); };
+  Q('[data-clear]').onclick = () => { history.length = 0; seen.clear(); thread.innerHTML = ''; persist(); Q('[data-q]').focus(); };
+  body.addEventListener('scroll', () => { clearTimeout(body._t); body._t = setTimeout(() => persist(), 200); });
+  const addTurn = q => { const t = document.createElement('div'); t.innerHTML = `<div class="ts-q"><div>${esc(q)}</div></div><div class="ts-a"><div class="ts-think">Thinking…</div></div>`; thread.appendChild(t); return t; };
+  // pulihkan riwayat sesi ini
+  const saved = restore(); (saved.seen || []).forEach(n => seen.add(n));
+  if((saved.items || []).length){
+    history.push(...saved.items);
+    const els = saved.items.map(h => addTurn(h.q).querySelector('.ts-a'));
+    ensure().then(() => { saved.items.forEach((h, i) => render(h.spec, els[i])); body.scrollTop = saved.scroll || body.scrollHeight; })
+      .catch(err => els.forEach(el => el.innerHTML = `<div class="ts-err">${esc(err.message)}</div>`));
+  }
+  if(saved.open) open();
   async function submit(text){
     const q = String(text || Q('[data-q]').value).trim(); if(!q) return;
     Q('[data-q]').value = ''; Q('[data-send]').disabled = true;
-    const t = document.createElement('div'); t.innerHTML = `<div class="ts-q"><div>${esc(q)}</div></div><div class="ts-a"><div class="ts-think">Thinking…</div></div>`;
-    thread.appendChild(t); body.scrollTop = body.scrollHeight; const el = t.querySelector('.ts-a');
+    const t = addTurn(q); body.scrollTop = body.scrollHeight; const el = t.querySelector('.ts-a');
     try { await ensure(); const spec = await ask(q); history.push({ q, spec }); render(spec, el); }
     catch(err){ console.error('Talent Search gagal:', err); el.innerHTML = `<div class="ts-err">${esc(err.message)}</div>`; }
-    finally { Q('[data-send]').disabled = false; t.scrollIntoView({ block: 'start', behavior: 'smooth' }); Q('[data-q]').focus(); }
+    finally { Q('[data-send]').disabled = false; t.scrollIntoView({ block: 'start', behavior: 'smooth' }); Q('[data-q]').focus(); setTimeout(() => persist(), 400); }
   }
   Q('[data-send]').onclick = () => submit();
   Q('[data-q]').addEventListener('keydown', e => { if(e.key === 'Enter' && !e.shiftKey){ e.preventDefault(); submit(); } });
