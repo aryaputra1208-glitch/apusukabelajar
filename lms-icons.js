@@ -28,6 +28,8 @@ const RAW = {
   'arrow-right': '<path d="M5 12l14 0"/><path d="M13 18l6 -6"/><path d="M13 6l6 6"/>',
   inbox: '<path d="M4 4m0 1a1 1 0 0 1 1 -1h14a1 1 0 0 1 1 1v0a1 1 0 0 1 -1 1h-14a1 1 0 0 1 -1 -1z" transform="translate(0 -1)" opacity="0"/><path d="M4 12l4 0l2 3l4 0l2 -3l4 0"/><path d="M5.45 5.11l-2.45 6.89v6a2 2 0 0 0 2 2h14a2 2 0 0 0 2 -2v-6l-2.45 -6.89a2 2 0 0 0 -1.9 -1.11h-9.3a2 2 0 0 0 -1.9 1.11z"/>',
   'device-floppy': '<path d="M6 4h10l4 4v10a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2"/><path d="M12 14m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path d="M14 4l0 4l-6 0l0 -4"/>',
+  logout: '<path d="M14 8v-2a2 2 0 0 0 -2 -2h-7a2 2 0 0 0 -2 2v12a2 2 0 0 0 2 2h7a2 2 0 0 0 2 -2v-2"/><path d="M9 12h12l-3 -3"/><path d="M18 15l3 -3"/>',
+  selector: '<path d="M8 9l4 -4l4 4"/><path d="M16 15l-4 4l-4 -4"/>',
   refresh: '<path d="M20 11a8.1 8.1 0 0 0 -15.5 -2m-.5 -4v4h4"/><path d="M4 13a8.1 8.1 0 0 0 15.5 2m.5 4v-4h-4"/>',
 };
 
