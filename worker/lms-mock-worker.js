@@ -7,6 +7,7 @@
      POST   /w                 → tulis banyak sekaligus { ops: [{ t:'set'|'del', col, id, data }] }
      PUT    /f/:path           → simpan file (body = isi file)
      GET    /f/:path           → ambil file
+     POST   /ai/claude         → teruskan ke Claude API (secret ANTHROPIC_API_KEY; model dari CLAUDE_MODEL atau default)
    Catatan: tanpa login/keamanan — khusus mockup. */
 const CORS = {
   'Access-Control-Allow-Origin': '*',
@@ -22,6 +23,17 @@ export default {
     const url = new URL(req.url);
     const parts = url.pathname.split('/').filter(Boolean).map(decodeURIComponent);
     try {
+      // ---- AI (Talent Search di TMS) ----
+      if (parts[0] === 'ai' && parts[1] === 'claude' && req.method === 'POST') {
+        if (!env.ANTHROPIC_API_KEY) return json({ error: 'Secret ANTHROPIC_API_KEY belum dipasang di Worker (Settings → Variables and Secrets).' }, 500);
+        const b = await req.json();
+        const body = { model: env.CLAUDE_MODEL || 'claude-sonnet-5-5', max_tokens: Math.min(Number(b.max_tokens) || 1500, 4000), system: b.system, messages: b.messages,
+          ...(b.tools ? { tools: b.tools } : {}), ...(b.tool_choice ? { tool_choice: b.tool_choice } : {}) };
+        const r = await fetch('https://api.anthropic.com/v1/messages', { method: 'POST', headers: { 'x-api-key': env.ANTHROPIC_API_KEY, 'anthropic-version': '2023-06-01', 'content-type': 'application/json' }, body: JSON.stringify(body) });
+        const out = await r.json();
+        if (!r.ok) return json({ error: out?.error?.message || ('Claude API error ' + r.status) }, r.status);
+        return json(out);
+      }
       if (!env.DB) return json({ error: 'D1 binding "DB" belum dipasang di Settings → Bindings.' }, 500);
       if (!tableReady) {
         await env.DB.prepare('CREATE TABLE IF NOT EXISTS docs (col TEXT NOT NULL, id TEXT NOT NULL, data TEXT NOT NULL, PRIMARY KEY (col, id))').run();

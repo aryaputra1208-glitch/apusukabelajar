@@ -88,6 +88,7 @@ onAuth(async (user) => {
       { group: 'Talent', items: isAdmin ? [
         { href: 'profile.html', icon: 'user-check', label: 'Talent Profile' },
         { href: 'idp.html', icon: 'check', label: 'IDP' },
+        { href: 'talent-search.html', icon: 'sparkles', label: 'Talent Search' },
       ] : [] },
       { group: 'Data Input', items: isAdmin ? [
         { href: 'employees.html', icon: 'users', label: 'Employees' },
