@@ -4,7 +4,7 @@
 // Memakai class yang sama dengan sidebar admin LMS (admin-sidebar) supaya ikut gaya glass & animasi lensa.
 
 import { db, onAuth, ensureUserProfile, isCmsTeam } from '../firebase-shared.js?v=20261204b';
-import { SHELL_CSS, sidebarHtml, appsFor } from '../nav-shell.js?v=20261218d';
+import { SHELL_CSS, sidebarHtml, appsFor } from '../nav-shell.js?v=20261218e';
 
 const CSS = SHELL_CSS;
 
@@ -17,7 +17,7 @@ function render(nav, roleLabel, ctx = {}) {
   const sig = String(inner.length) + ':' + inner.slice(-200);
   const html = `<nav class="admin-sidebar" aria-label="CMS menu">${inner}</nav>`;
   try { sessionStorage.setItem('cmsNavCache', JSON.stringify({ html, css: CSS, sig })); } catch {}
-  if (!document.getElementById('cms-shell-css')) { const style = document.createElement('style'); style.id = 'cms-shell-css'; style.textContent = CSS; document.head.appendChild(style); }
+  { let st = document.getElementById('cms-shell-css'); if (!st) { st = document.createElement('style'); st.id = 'cms-shell-css'; document.head.appendChild(st); } if (st.textContent !== CSS) st.textContent = CSS; } // CSS dari cache bisa versi lama → selalu disamakan
   let aside = document.querySelector('.admin-sidebar');
   // sidebar dari cache (tms-shell-early.js) dipertahankan; isinya hanya diganti kalau menu berubah — tanpa kedip
   if (!aside) { aside = document.createElement('nav'); aside.className = 'admin-sidebar'; aside.setAttribute('aria-label', 'CMS menu'); document.body.prepend(aside); }

@@ -67,7 +67,7 @@ export function sidebarHtml({ app, roleLabel, nav, apps = [], user = {}, root = 
   const list = APPS.map(a => ({ ...a, href: apps.find(x => x.key === a.key)?.href })).filter(a => a.href || a.key === app);
   const multi = list.length > 1;
   const head = `<button class="as-switch" type="button" data-as-switch aria-expanded="false" ${multi ? '' : 'disabled'} title="${multi ? (lang === 'id' ? 'Pindah aplikasi' : 'Switch app') : ''}">
-      <span class="as-mark">${me.ab}</span><span class="as-name"><b>anteraja ${esc(me.short || me.name)}</b><small>${esc(roleLabel)}</small></span>${multi ? iconSvg('selector', { size: 16 }) : ''}</button>
+      <span class="as-mark">${me.ab}</span><span class="as-name"><b>${esc(me.short || me.name)}</b><small>anteraja · ${esc(roleLabel)}</small></span>${multi ? iconSvg('selector', { size: 16 }) : ''}</button>
     ${multi ? `<div class="as-apps" data-as-apps><div class="as-ah">${lang === 'id' ? 'Aplikasi' : 'Apps'}</div>${list.map(a => `<a class="as-app ${a.key === app ? 'cur' : ''}" href="${a.key === app ? 'index.html' : esc(root + a.href)}" ${a.key === app ? 'aria-current="page"' : ''}>
       <span class="as-am">${a.ab}</span><span><b>${esc(a.name)}</b><small>${esc(a.desc)}</small></span>${a.key === app ? `<span class="as-here">${iconSvg('check', { size: 14 })}</span>` : ''}</a>`).join('')}</div>` : ''}`;
   const groups = nav.filter(g => g.items.length).map(g => `<div class="as-group">${g.group}</div>` + g.items.map(it =>

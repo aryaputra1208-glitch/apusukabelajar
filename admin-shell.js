@@ -5,7 +5,7 @@
 // Admin harus lolos DUA cek: profil users/{uid}.role === 'admin' DAN email ada di whitelist admins.
 
 import { db, onAuth } from './firebase-shared.js?v=20261204b';
-import { SHELL_CSS, sidebarHtml, appsFor } from './nav-shell.js?v=20261218d';
+import { SHELL_CSS, sidebarHtml, appsFor } from './nav-shell.js?v=20261218e';
 import { doc, getDoc, collection, getDocs, query, where, limit } from "./fb/firebase-firestore.js?v=20261204a";
 
 const CACHE_KEY = 'lmsNavCache';
@@ -70,7 +70,7 @@ function render(nav, roleLabel, ctx = {}) {
   const sig = String(inner.length) + ':' + inner.slice(-200);
   const html = `<nav class="admin-sidebar" aria-label="LMS menu">${inner}</nav>`;
   try { sessionStorage.setItem(CACHE_KEY, JSON.stringify({ html, css: CSS, sig })); } catch {}
-  if (!document.getElementById('lms-shell-css')) { const st = document.createElement('style'); st.id = 'lms-shell-css'; st.textContent = CSS; document.head.appendChild(st); }
+  { let st = document.getElementById('lms-shell-css'); if (!st) { st = document.createElement('style'); st.id = 'lms-shell-css'; document.head.appendChild(st); } if (st.textContent !== CSS) st.textContent = CSS; } // CSS dari cache bisa versi lama → selalu disamakan
   let aside = document.querySelector('.admin-sidebar');
   if (!aside) { aside = document.createElement('nav'); aside.className = 'admin-sidebar'; aside.setAttribute('aria-label', 'LMS menu'); document.body.prepend(aside); }
   // sidebar dari cache dipertahankan; isinya hanya diganti kalau menu berubah (tanpa kedip, lensa animasi tetap)
